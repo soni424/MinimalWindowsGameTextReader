@@ -1,8 +1,8 @@
 """Scores OCR and Auto-Read result files.  score.py ocr a.json [b.json] | score.py auto a.json [b.json]"""
-import json, re, sys
+import json, os, re, sys
 from collections import defaultdict
 from pathlib import Path
-DATA = Path(__file__).parent / "data"
+DATA = Path(os.environ.get("GTR_DATA", Path(__file__).parent / "data"))
 
 
 def norm(s): return re.sub(r"\s+", " ", s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace("—", "-").replace("–", "-").replace("…", "...")).strip()

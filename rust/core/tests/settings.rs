@@ -174,7 +174,7 @@ fn a_new_owner_starts_with_enhanced_recognition_and_an_earlier_one_keeps_standar
     assert_eq!(Store::open(file.clone(), &[]).1.current_extraction(), Extraction::Enhanced);
     let old = folder.join("old.json");
     std::fs::write(&old, "{\"volume\": 40}").unwrap();
-    let (_, settings, _) = Store::open(file.clone(), &[old.clone()]);
+    let (_, settings, _) = Store::open(file.clone(), std::slice::from_ref(&old));
     assert_eq!((settings.current_extraction(), settings.volume), (Extraction::Standard, 40.0));
     std::fs::rename(&old, &file).unwrap();
     assert_eq!(Store::open(file, &[]).1.current_extraction(), Extraction::Standard);
