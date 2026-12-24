@@ -139,6 +139,11 @@ impl<'a> Canvas<'a> {
     pub fn unclip(&mut self, old: [i32; 4]) {
         self.clip = old;
     }
+    /// The part that can currently be drawn on.
+    pub fn limits(&self) -> R {
+        let [l, t, r, b] = self.clip.map(|v| v as f32 / self.scale);
+        R::new(l, t, (r - l).max(0.0), (b - t).max(0.0))
+    }
     /// Whether anything drawn in this rectangle could be seen.
     pub fn shows(&self, r: &R) -> bool {
         let e = self.edges(r);

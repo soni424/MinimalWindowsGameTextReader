@@ -77,8 +77,16 @@ pub struct Settings {
     pub speech_mode: SpeechMode,
     pub max_overlap: usize,
     pub reader_rate: f64,
+    /// Use the reading speed for captured game text as well.
+    pub speed_for_captures: bool,
     pub auto_speed: AutoSpeed,
     pub start_with_windows: bool,
+    /// Closing the window keeps the app beside the clock.
+    pub close_to_tray: bool,
+    /// The owner was told where the app goes when its window closes.
+    pub knows_tray: bool,
+    /// Short messages over the game when something needs attention.
+    pub notices: bool,
     pub window: Window,
     pub compact_position: Option<(i32, i32)>,
     pub profiles: Vec<Profile>,
@@ -177,7 +185,7 @@ impl Settings {
         }
     }
     fn from_map(raw: Map<String, Value>) -> Settings {
-        let (speech, ocr, window, keys) = (section(&raw, "speech"), section(&raw, "ocr"), section(&raw, "window"), section(&raw, "hotkeys"));
+        let (speech, ocr, window, keys, desktop) = (section(&raw, "speech"), section(&raw, "ocr"), section(&raw, "window"), section(&raw, "hotkeys"), section(&raw, "desktop"));
         let mut profiles: Vec<Profile> = Vec::new();
         for map in raw.get("capture_profiles").and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_object).take(100) {
             let Some(id) = text(map.get("id"), 80).filter(|id| !profiles.iter().any(|p| p.id == *id)) else { continue };
@@ -217,8 +225,12 @@ impl Settings {
             speech_mode: SpeechMode::read(speech.get("capture_mode")).unwrap_or_default(),
             max_overlap: number(speech, "max_overlap", 2.0, 2.0, 4.0) as usize,
             reader_rate: (number(speech, "reader_playback_rate", 1.0, 0.5, 2.0) * 10.0).round() / 10.0,
+            speed_for_captures: flag(speech, "speed_for_captures", false),
             auto_speed: AutoSpeed::read(section(&raw, "auto_read").get("speed")).unwrap_or_default(),
             start_with_windows: flag(section(&raw, "startup"), "enabled", false),
+            close_to_tray: flag(desktop, "close_to_tray", true),
+            knows_tray: flag(desktop, "knows_tray", false),
+            notices: flag(desktop, "notices", true),
             window: Window { width: number(window, "width", 1200.0, 480.0, 10_000.0) as i32, height: number(window, "height", 860.0, 420.0, 10_000.0) as i32, position: position(window), maximized: window.get("state").and_then(Value::as_str) == Some("maximized") },
             compact_position: position(section(&raw, "compact")),
             selected,
@@ -261,9 +273,13 @@ impl Settings {
         put("speech", "capture_mode", json!(self.speech_mode.key()));
         put("speech", "max_overlap", json!(self.max_overlap));
         put("speech", "reader_playback_rate", json!(self.reader_rate));
+        put("speech", "speed_for_captures", json!(self.speed_for_captures));
         put("auto_read", "speed", json!(self.auto_speed.key()));
         put("startup", "enabled", json!(self.start_with_windows));
         put("", "fixed_box", self.profile().area.as_ref().map_or(Value::Null, |a| write_rect(&a.rect)));
+        put("desktop", "close_to_tray", json!(self.close_to_tray));
+        put("desktop", "knows_tray", json!(self.knows_tray));
+        put("desktop", "notices", json!(self.notices));
         put("window", "width", json!(self.window.width));
         put("window", "height", json!(self.window.height));
         put("window", "x", json!(self.window.position.map(|p| p.0)));

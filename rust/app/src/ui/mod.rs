@@ -114,6 +114,14 @@ pub struct Input {
     /// A screen reader asked for these.
     pub invoke: Option<Id>,
     pub focus: Option<Id>,
+    pub set: Option<(Id, Value)>,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub enum Value {
+    Text(String),
+    Number(f64),
+    /// One step up or down.
+    Step(f64),
 }
 impl Input {
     /// Prepares for the next event: momentary things end, held things stay.
@@ -225,8 +233,23 @@ pub struct Memory {
     next_top: u8,
     rested: Option<(Id, Instant)>,
     last: Option<Instant>,
+    /// The places that react to the mouse, from the last drawing, and the ones found so far in this one.
+    spots: Vec<(Id, R)>,
+    next_spots: Vec<(Id, R)>,
+    /// Something under the mouse changes with every movement, such as links in a text.
+    follow_mouse: bool,
+    /// Another window has the keyboard, so no caret blinks here.
+    pub asleep: bool,
 }
 impl Memory {
+    /// The topmost control at a place.
+    pub fn spot_at(&self, x: f32, y: f32) -> Option<Id> {
+        self.spots.iter().rev().find(|s| s.1.contains(x, y)).map(|s| s.0)
+    }
+    /// Whether moving the mouse there would look different, so that idle movements cost nothing.
+    pub fn cares_about(&self, x: f32, y: f32) -> bool {
+        self.follow_mouse || self.active.is_some() || self.spot_at(x, y) != self.hot
+    }
     pub fn popup_open(&self) -> bool {
         self.popup.is_some()
     }
@@ -259,7 +282,7 @@ pub struct Ui<'a, 'p> {
     pub memory: &'a mut Memory,
     pub nodes: Vec<Node>,
     pub cursor: Cursor,
-    /// Another drawing is needed right away because a choice was made.
+    /// Another drawing is needed right away: something was used, and parts drawn before that show the old state.
     pub again: bool,
     /// Something is still moving; draw again after this many milliseconds.
     pub wake: Option<u32>,
@@ -282,10 +305,18 @@ pub struct Touch {
 
 impl<'a, 'p> Ui<'a, 'p> {
     pub fn new(canvas: Canvas<'p>, fonts: Rc<Fonts>, theme: Theme, input: Input, memory: &'a mut Memory, animate: bool) -> Ui<'a, 'p> {
+        let mut ui = Ui::over_picture(canvas, fonts, theme, input, memory, animate);
+        ui.canvas.fill(&ui.canvas.size(), theme.back);
+        ui
+    }
+    /// Like `new`, but leaves what is on the canvas.
+    pub fn over_picture(canvas: Canvas<'p>, fonts: Rc<Fonts>, theme: Theme, input: Input, memory: &'a mut Memory, animate: bool) -> Ui<'a, 'p> {
         let now = Instant::now();
         let step = memory.last.replace(now).map_or(1.0, |t| (now - t).as_secs_f32().min(0.05));
         memory.next_order.clear();
+        memory.next_spots.clear();
         memory.next_top = 0;
+        memory.follow_mouse = false;
         if input.pressed {
             memory.keyboard = false;
         }
@@ -296,7 +327,6 @@ impl<'a, 'p> Ui<'a, 'p> {
         ui.move_focus();
         ui.memory.hot = None;
         ui.fonts.tick();
-        ui.canvas.fill(&ui.canvas.size(), theme.back);
         ui
     }
     /// Tab and Shift+Tab walk through the controls of the last drawing.
@@ -335,13 +365,23 @@ impl<'a, 'p> Ui<'a, 'p> {
         result
     }
     pub fn over(&self, area: &R) -> bool {
-        self.live() && self.input.mouse.is_some_and(|(x, y)| area.contains(x, y))
+        self.live() && self.input.mouse.is_some_and(|(x, y)| area.contains(x, y) && self.canvas.limits().contains(x, y))
+    }
+    /// Remembers a place that looks different while the mouse is over it.
+    pub fn spot(&mut self, id: Id, area: &R) {
+        if self.live() {
+            self.memory.next_spots.push((id, area.overlap(&self.canvas.limits())));
+        }
+    }
+    pub fn follow_mouse(&mut self) {
+        self.memory.follow_mouse = true;
     }
     /// Takes a key press if it is among those waiting.
     pub fn key(&mut self, code: u16) -> bool {
         match self.input.keys.iter().position(|k| *k == code) {
             Some(i) if self.live() => {
                 self.input.keys.remove(i);
+                self.again = true;
                 true
             }
             _ => false,
@@ -374,6 +414,7 @@ impl<'a, 'p> Ui<'a, 'p> {
         let live = self.live() && enabled;
         if enabled {
             self.memory.next_order.push(id);
+            self.spot(id, area);
         }
         let over = live && self.over(area) && self.memory.active.is_none_or(|a| a == id);
         if over {
@@ -397,6 +438,7 @@ impl<'a, 'p> Ui<'a, 'p> {
             self.input.invoke = None;
             clicked = true;
         }
+        self.again |= clicked;
         Touch { over, held: held && self.input.down, clicked, focused }
     }
     /// Describes a control to screen readers.
@@ -441,7 +483,9 @@ impl<'a, 'p> Ui<'a, 'p> {
         self.memory.popup.as_ref().is_some_and(|p| p.owner == owner)
     }
     pub fn picked(&mut self, owner: Id) -> Option<usize> {
-        self.memory.picked.take_if(|p| p.0 == owner).map(|p| p.1)
+        let choice = self.memory.picked.take_if(|p| p.0 == owner).map(|p| p.1);
+        self.again |= choice.is_some();
+        choice
     }
     /// Draws what lies above everything: the open menu and the tip. Call last.
     pub fn finish(mut self) -> Finished {
@@ -466,6 +510,7 @@ impl<'a, 'p> Ui<'a, 'p> {
             self.again = true;
         }
         self.memory.order = std::mem::take(&mut self.memory.next_order);
+        std::mem::swap(&mut self.memory.spots, &mut self.memory.next_spots);
         Finished { nodes: self.nodes, cursor: self.cursor, again: self.again, wake: self.wake, caret: self.caret }
     }
 }

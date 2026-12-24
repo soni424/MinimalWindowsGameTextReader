@@ -440,6 +440,11 @@ impl Editor {
         if !ui.input.down {
             self.selecting = false;
         }
+        if let Some((_, super::Value::Text(text))) = ui.input.set.take_if(|s| s.0 == id) {
+            self.replace(0..self.len(), &text);
+            events.changed = true;
+            self.measure(ui);
+        }
         let focused = ui.has_focus(id);
         if focused {
             let (caret, version) = (self.caret, self.done.len());
@@ -526,7 +531,7 @@ impl Editor {
                 ui.canvas.unclip(limit);
             }
         }
-        if focused {
+        if focused && !ui.memory.asleep {
             let place = self.place_of(ui, self.caret).shift(ox, oy);
             ui.caret = Some(place);
             let period = u128::from(blink_time());

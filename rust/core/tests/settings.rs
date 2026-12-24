@@ -48,7 +48,10 @@ fn a_csharp_file_loads_completely_and_keeps_unknown_keys() {
     assert!(s.window.maximized && s.window.position == Some((372, 8)));
     let before: serde_json::Value = serde_json::from_str(CSHARP).unwrap();
     let after: serde_json::Value = serde_json::from_str(&s.to_json()).unwrap();
-    for key in ["theme", "voice", "rate", "volume", "reader_font_size", "speech", "auto_read", "startup", "fixed_box", "window", "capture_profiles", "selected_profile_id", "something_new"] {
+    for key in ["capture_mode", "max_overlap", "reader_playback_rate"] {
+        assert_eq!(after["speech"][key], before["speech"][key], "{key}");
+    }
+    for key in ["theme", "voice", "rate", "volume", "reader_font_size", "auto_read", "startup", "fixed_box", "window", "capture_profiles", "selected_profile_id", "something_new"] {
         assert_eq!(after[key], before[key], "{key}");
     }
     assert_eq!(after["ocr"], before["ocr"]);

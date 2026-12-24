@@ -7,6 +7,7 @@ pub mod markdown;
 pub mod mixer;
 pub mod ocr_text;
 pub mod pixels;
+pub mod selection;
 pub mod settings;
 pub mod speech_text;
 pub mod stretch;

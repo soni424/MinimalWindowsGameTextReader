@@ -154,7 +154,9 @@ impl<'a> Button<'a> {
             ui.focus_ring(area, RADIUS);
         }
         ui.tip(id, area, self.tip);
-        ui.describe(Node { id, role: Role::Button, name: self.name.into(), value: None, area: *area, enabled: self.enabled, focusable: true, on: self.on.then_some(true), number: None });
+        // A button that shows only a symbol is named by its explanation.
+        let name = if self.name.is_empty() { self.tip } else { self.name };
+        ui.describe(Node { id, role: Role::Button, name: name.into(), value: None, area: *area, enabled: self.enabled, focusable: true, on: self.on.then_some(true), number: None });
         t.clicked && self.enabled
     }
 }
@@ -195,12 +197,19 @@ impl Ui<'_, '_> {
 
     /// An on/off switch with its label. Returns true when it was flipped.
     pub fn switch(&mut self, key: impl Hash, label: &str, on: bool, area: &R) -> bool {
+        let (fonts, color) = (self.fonts.clone(), self.theme.text);
+        let mut inner = *area;
+        inner.take_right(40.0, 12.0);
+        self.canvas.text(&fonts, label, BODY, &inner, 0.0, color);
+        self.toggle(key, label, on, area)
+    }
+    /// A switch whose meaning is clear from what is beside it. `name` is for screen readers.
+    pub fn toggle(&mut self, key: impl Hash, name: &str, on: bool, area: &R) -> bool {
         let id = id(key);
         let t = self.touch(id, area, true, Cursor::Hand);
         let theme = self.theme;
         let part = self.glide(id, if on { 1.0 } else { 0.0 });
-        let mut inner = *area;
-        let place = inner.take_right(40.0, 12.0).center(40.0, 22.0);
+        let place = area.clone().take_right(40.0, 0.0).center(40.0, 22.0);
         let track = theme.raised.mix(theme.accent, part);
         self.canvas.round(&place, 11.0, track);
         if part < 1.0 {
@@ -208,12 +217,10 @@ impl Ui<'_, '_> {
         }
         let knob = theme.muted.mix(theme.on_accent, part);
         self.canvas.circle(place.x + 11.0 + 18.0 * part, place.y + 11.0, if t.over { 8.0 } else { 7.0 }, knob);
-        let fonts = self.fonts.clone();
-        self.canvas.text(&fonts, label, BODY, &inner, 0.0, theme.text);
         if self.shows_focus(t.focused) {
             self.focus_ring(&place, 11.0);
         }
-        self.describe(Node { id, role: Role::Switch, name: label.into(), value: None, area: *area, enabled: true, focusable: true, on: Some(on), number: None });
+        self.describe(Node { id, role: Role::Switch, name: name.into(), value: None, area: *area, enabled: true, focusable: true, on: Some(on), number: None });
         t.clicked
     }
 
@@ -289,6 +296,11 @@ impl Ui<'_, '_> {
                 new = high;
             }
         }
+        match self.input.set.take_if(|s| s.0 == id).map(|s| s.1) {
+            Some(super::Value::Number(v)) => new = snap(v),
+            Some(super::Value::Step(by)) => new = snap(new + by * step),
+            _ => {}
+        }
         let part = ((new - low) / (high - low)) as f32;
         self.canvas.round(&line, 2.0, theme.text.fade(0.2));
         self.canvas.round(&R::new(line.x, line.y, line.w * part, line.h), 2.0, theme.accent);
@@ -300,7 +312,9 @@ impl Ui<'_, '_> {
             self.focus_ring(&R::new(knob.0 - 9.0, knob.1 - 9.0, 18.0, 18.0), 9.0);
         }
         self.describe(Node { id, role: Role::Slider, name: name.into(), value: None, area: *area, enabled: true, focusable: true, on: None, number: Some((new, low, high)) });
-        ((new - value).abs() > 1e-9).then_some(new)
+        let changed = (new - value).abs() > 1e-9;
+        self.again |= changed;
+        changed.then_some(new)
     }
 
     /// A field that opens a list. Returns the new choice.
@@ -350,6 +364,7 @@ impl Ui<'_, '_> {
         let events = editor.show(self, id, name, &inner, None);
         if events.changed {
             *text = editor.text();
+            self.again = true;
         }
         self.memory.fields.insert(id, editor);
         events.changed
@@ -368,6 +383,7 @@ impl Ui<'_, '_> {
     pub fn scroll_bar(&mut self, id: Id, area: &R, height: f32) -> f32 {
         let limit = (height - area.h).max(0.0);
         let mut s = self.memory.scrolls.remove(&id).unwrap_or_default();
+        let before = s.now;
         if self.over(area) && self.input.wheel != 0.0 && !self.input.ctrl {
             s.goal += self.input.wheel * 40.0;
             self.input.wheel = 0.0;
@@ -408,6 +424,8 @@ impl Ui<'_, '_> {
             self.keep_moving();
         }
         s.now = s.now.clamp(0.0, limit);
+        // The content was drawn before the bar.
+        self.again |= !self.animate && s.now != before;
         let now = s.now;
         self.memory.scrolls.insert(id, s);
         now
@@ -450,7 +468,7 @@ pub(super) fn popup(ui: &mut Ui) {
     let width_of = |i: &Item| fonts.width(&i.label, BODY) + if i.hint.is_empty() { 0.0 } else { fonts.width(&i.hint, SMALL) + 24.0 };
     let symbols = p.items.iter().any(|i| !i.icon.is_empty() || i.chosen);
     let lines = p.items.iter().filter(|i| i.divided).count() as f32 * 9.0;
-    let content = p.items.iter().map(width_of).fold(0.0, f32::max) + 28.0 + if symbols { 26.0 } else { 0.0 };
+    let content = p.items.iter().map(width_of).fold(0.0, f32::max) + 32.0 + if symbols { 26.0 } else { 0.0 };
     let width = content.max(if p.wide { p.anchor.w } else { 170.0 }).min(window.w - 16.0);
     let full = p.items.len() as f32 * ROW + lines + 10.0;
     let (below, above) = (window.h - p.anchor.bottom() - 12.0, p.anchor.y - 12.0);
@@ -509,15 +527,17 @@ pub(super) fn popup(ui: &mut Ui) {
         if !ui.canvas.shows(&row) {
             continue;
         }
-        let over = ui.over(&row) && ui.over(&inner);
+        let own = p.owner.wrapping_add(1000 + n as u64) | 1 << 63;
+        ui.spot(own, &row);
+        let over = ui.over(&row);
         if over && item.enabled {
+            ui.memory.hot = Some(own);
             p.marked = Some(n);
             ui.cursor = Cursor::Hand;
             if ui.input.released {
                 chosen = Some(n);
             }
         }
-        let own = p.owner.wrapping_add(1000 + n as u64) | 1 << 63;
         if ui.input.invoke == Some(own) && item.enabled {
             chosen = Some(n);
         }

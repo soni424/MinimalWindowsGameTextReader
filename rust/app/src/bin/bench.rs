@@ -266,5 +266,5 @@ fn preview(file: &Path, output: &Path) -> Value {
         }
     }
     image::save(output, &pixels, 2 * w, h).unwrap();
-    Value::Null
+    serde_json::Value::Null
 }

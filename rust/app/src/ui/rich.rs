@@ -224,14 +224,16 @@ impl Preview {
                         ui.canvas.unclip(limit);
                     }
                     let Some((mx, my)) = ui.input.mouse.filter(|(mx, my)| ui.over(area) && R::new(x, y, p.size.0, p.size.1).contains(*mx, *my)) else { continue };
+                    if !p.links.is_empty() { ui.follow_mouse() }
                     let (lx, ly) = (mx - x, my - y);
                     if !p.layout.covers(lx, ly) {
                         continue;
                     }
                     let at = p.layout.at(lx, ly);
                     if let Some(link) = p.links.iter().find(|l| l.0.start <= at && at <= l.0.end) {
-                        ui.cursor = Cursor::Hand;
-                        ui.tip(id(("link", i, link.0.start)), &R::new(mx, my, 1.0, 14.0), &link.1);
+                        let own = id(("link", i, link.0.start));
+                        (ui.cursor, ui.memory.hot) = (Cursor::Hand, Some(own));
+                        ui.tip(own, &R::new(mx, my, 1.0, 14.0), &link.1);
                         if t.clicked && ui.input.clicks < 2 {
                             events.link = Some(link.1.clone());
                         }

@@ -313,7 +313,7 @@ pub fn correct(raw: &str, options: &Options) -> Correction {
     }
     let mut suggestions = Vec::new();
     if options.enabled {
-        let sure = analyze(&text.text, options).into_iter().filter(|c| c.automatic).chain(lost_spaces(&text.text)).collect();
+        let sure = analyze(&text.text, options).into_iter().filter(|c| c.automatic).chain(lost_spaces(&text.text)).chain(digits_in_words(&text.text, options)).collect();
         apply_all(&mut text, &mut changes, sure);
         if options.strength != Strength::Conservative {
             let repairs = dictionary_repairs(&text.text, options);
@@ -476,6 +476,48 @@ fn repair_tokens(text: &str) -> Vec<(usize, usize)> {
     }
     found
 }
+/// Letters that game fonts make look like a digit.
+fn letters_like(digit: char) -> &'static str {
+    match digit {
+        '0' => "o",
+        '1' => "li",
+        '3' => "e",
+        '4' => "a",
+        '5' => "s",
+        '6' => "bg",
+        '8' => "b",
+        '9' => "g",
+        _ => "",
+    }
+}
+/// "p1ace", "c10ck": digits inside a word that is common once they are read as the letters they look like.
+fn digits_in_words(text: &str, options: &Options) -> Vec<Candidate> {
+    let protected = protected_ranges(text, options);
+    let mut found = Vec::new();
+    for (a, b) in repair_tokens(text) {
+        // A capital may begin a name that is written this way on purpose, such as "N0va".
+        if options.strength == Strength::Conservative && text[a..b].chars().any(char::is_uppercase) {
+            continue;
+        }
+        let word = text[a..b].to_lowercase();
+        let digits: Vec<usize> = word.char_indices().filter(|c| c.1.is_ascii_digit()).map(|c| c.0).collect();
+        if digits.is_empty() || digits.len() > 2 || word.len() - digits.len() < 3 || protected.iter().any(|&(c, d)| overlaps(a, b, c, d)) {
+            continue;
+        }
+        let mut readings = vec![word.clone()];
+        for at in digits {
+            let looks = letters_like(word.as_bytes()[at] as char);
+            readings = readings.iter().flat_map(|r| looks.chars().map(move |l| format!("{}{l}{}", &r[..at], &r[at + 1..]))).collect();
+        }
+        let best = readings.into_iter().map(|r| (dictionary::frequency(&r), r)).max_by(|x, y| x.0.total_cmp(&y.0));
+        // "Area1" and "Phase2" are a word and a number.
+        let alone = dictionary::frequency(word.trim_matches(|c: char| c.is_ascii_digit()));
+        if let Some((_, reading)) = best.filter(|b| b.0 >= 10_000.0 && b.0 > alone) {
+            found.push(Candidate { start: a, end: b, replacement: match_case(&text[a..b], &reading), reason: "a digit that looks like a letter", confidence: 0.96, automatic: true });
+        }
+    }
+    found
+}
 fn dictionary_repairs(text: &str, options: &Options) -> Vec<Candidate> {
     let protected = protected_ranges(text, options);
     let limit = if options.strength == Strength::Strong { 2 } else { 1 };
@@ -493,7 +535,9 @@ fn dictionary_repairs(text: &str, options: &Options) -> Vec<Candidate> {
         let nearby: String = text[..a].chars().rev().take(15).collect::<Vec<_>>().into_iter().rev().collect::<String>().to_lowercase();
         let before = TOKEN_PLAIN.find_iter(&nearby).last().map_or("", |m| m.as_str());
         if let Some(s) = dictionary::lookup(&lower, limit).first().filter(|s| s.distance > 0 && s.count >= 10_000.0) {
-            let digit_fix = one_digit && s.distance == 1 && s.word.chars().all(char::is_alphabetic);
+            // At an end of the word the digit may be a number, as in "Phase2".
+            let inside = lower.starts_with(|c: char| c.is_alphabetic()) && lower.ends_with(|c: char| c.is_alphabetic());
+            let digit_fix = one_digit && inside && s.distance == 1 && s.word.chars().all(char::is_alphabetic);
             let shape_fix = !one_digit && dictionary::pair_frequency(before, s.word) > 10_000.0 && [("l", "i"), ("rn", "m"), ("cl", "d"), ("vv", "w")].iter().any(|(from, to)| lower.find(from).is_some_and(|i| format!("{}{to}{}", &lower[..i], &lower[i + from.len()..]) == s.word));
             if digit_fix || shape_fix {
                 found.push(Candidate { start: a, end: b, replacement: match_case(word, s.word), reason: "dictionary word with one misread letter", confidence: 0.92, automatic: true });
@@ -591,6 +635,17 @@ mod tests {
     #[test]
     fn a_lost_space_between_sentences_returns() {
         assert_eq!(run("Quiet.Something moved!It is 3.Five e.g.This", Strength::Conservative, &[], &[]).text, "Quiet. Something moved!It is 3.Five e.g.This");
+    }
+    #[test]
+    fn digits_become_the_letters_they_look_like() {
+        for strength in [Strength::Conservative, Strength::Balanced, Strength::Strong] {
+            let result = run("This p1ace fel1 when the c1ock struck. A w0r1d of 5tars and St0ne.", strength, &[], &[]);
+            let name = if strength == Strength::Conservative { "St0ne" } else { "Stone" };
+            assert_eq!(result.text, format!("This place fell when the clock struck. A world of stars and {name}."));
+            let numbers = "Phase2, Area1, the 10th and 20th, 1080p, B52s, MP3s, R2D2, room3, 4ever, v1.2, 100th";
+            assert_eq!(run(numbers, strength, &[], &[]).text, numbers);
+            assert_eq!(run("Meet p1ace.", strength, &[], &["p1ace"]).text, "Meet p1ace.");
+        }
     }
     #[test]
     fn odd_input_is_safe() {

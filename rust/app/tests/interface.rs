@@ -1,0 +1,214 @@
+//! Works the interface like a person would and checks what follows from it.
+mod stage;
+use gtr::{app::*, ui::{key, Input, Role}, views::Caption};
+use gtr_core::settings::{SpeechMode, Theme};
+use stage::Stage;
+
+#[test]
+fn every_control_has_a_name_and_a_place_at_every_size() {
+    let mut s = Stage::new("names");
+    s.app.settings.profile_mut().game = Some("game.exe".into());
+    s.app.settings.protected.push("Kaelith".into());
+    s.app.settings.rules.push(Default::default());
+    s.app.set_text("One. Two.", false);
+    for (w, h, scale) in [(560.0, 440.0, 1.0), (560.0, 440.0, 2.0), (700.0, 500.0, 1.25), (820.0, 560.0, 1.5), (1200.0, 860.0, 1.0), (2560.0, 1400.0, 1.0)] {
+        s.size(w, h, scale);
+        for page in Page::ALL {
+            s.app.page = page;
+            s.draw();
+            let window = s.window();
+            let controls: Vec<_> = s.nodes.iter().filter(|n| n.focusable).collect();
+            assert!(controls.len() > 10);
+            for n in &controls {
+                assert!(!n.name.trim().is_empty(), "{page:?}: a nameless {:?} at {:?}", n.role, n.area);
+                assert!(n.area.x >= -0.5 && n.area.right() <= window.w + 0.5 && n.area.w >= 8.0, "{page:?} {w}x{h}: {} leaves the window: {:?}", n.name, n.area);
+            }
+            for (i, a) in controls.iter().enumerate() {
+                for b in &controls[i + 1..] {
+                    let shared = a.area.overlap(&b.area);
+                    assert!(shared.w <= 1.0 || shared.h <= 1.0, "{page:?} {w}x{h}: {} and {} overlap", a.name, b.name);
+                }
+            }
+        }
+    }
+}
+#[test]
+fn the_keyboard_reaches_every_control_and_always_shows_where_it_is() {
+    let mut s = Stage::new("tab");
+    s.app.set_text("One. Two.", false);
+    for page in Page::ALL {
+        s.app.page = page;
+        s.memory.focus = None;
+        s.draw();
+        // The other choices of a group are reached with the arrow keys.
+        let wanted: Vec<_> = s.nodes.iter().filter(|n| n.focusable && n.enabled && !(n.role == Role::Radio && n.on == Some(false))).map(|n| (n.id, n.name.clone())).collect();
+        let mut seen = Vec::new();
+        for _ in 0..wanted.len() + 5 {
+            s.key(key::TAB);
+            seen.push(s.memory.focus.unwrap());
+        }
+        for (id, name) in wanted {
+            assert!(seen.contains(&id), "{page:?}: Tab never reaches {name}");
+        }
+        assert!(s.memory.keyboard);
+    }
+}
+#[test]
+fn a_rule_can_be_made_tested_changed_deleted_and_restored() {
+    let mut s = Stage::new("rules");
+    s.app.page = Page::Corrections;
+    s.click("New rule");
+    s.write("Kae1ith");
+    s.key(key::TAB);
+    s.key(key::TAB);
+    s.write("Kaelith");
+    s.key(key::ENTER);
+    assert!(s.app.dialog.is_none());
+    let rule = &s.app.settings.rules[0];
+    assert_eq!((rule.original.as_str(), rule.replacement.as_str(), rule.enabled, rule.whole_word), ("Kae1ith", "Kaelith", true, true));
+    s.click("New rule");
+    s.write("kae1ith");
+    assert!(s.shows("There is already a rule for this text."));
+    s.key(key::ENTER);
+    assert!(s.app.dialog.is_some(), "a rule that cannot work is not saved");
+    s.key(key::ESCAPE);
+    assert_eq!(s.app.settings.rules.len(), 1);
+    s.click("Edit the rule for Kae1ith");
+    s.write("Kaelith the Second");
+    s.click("Save rule");
+    assert_eq!(s.app.settings.rules[0].replacement, "Kaelith the Second");
+    s.click("Delete the rule for Kae1ith");
+    assert!(s.app.settings.rules.is_empty() && s.shows("was deleted"));
+    s.click("Undo");
+    assert_eq!(s.app.settings.rules.len(), 1);
+}
+#[test]
+fn profiles_can_be_added_renamed_and_removed_but_names_stay_unique() {
+    let mut s = Stage::new("profiles");
+    s.app.settings.profile_mut().name = "First".into();
+    let menu = |s: &mut Stage, item: &str| { s.click("Profile actions"); s.click(item) };
+    menu(&mut s, "New profile…");
+    s.write("first");
+    s.key(key::ENTER);
+    assert!(s.app.dialog.is_some(), "this name is taken");
+    s.ctrl(b'A' as u16);
+    s.write("Second");
+    s.key(key::ENTER);
+    assert_eq!((s.app.settings.profiles.len(), s.app.settings.profile().name.as_str()), (2, "Second"));
+    menu(&mut s, "Rename…");
+    s.write("Third");
+    s.click("Rename");
+    assert_eq!(s.app.settings.profile().name, "Third");
+    menu(&mut s, "Delete");
+    assert_eq!((s.app.settings.profiles.len(), s.app.settings.profile().name.as_str()), (1, "First"));
+    s.click("Undo");
+    assert_eq!((s.app.settings.profiles.len(), s.app.settings.profile().name.as_str()), (2, "Third"));
+    s.click("Profile");
+    s.click("First");
+    assert_eq!(s.app.settings.profile().name, "First");
+}
+#[test]
+fn choices_sliders_and_switches_change_the_settings() {
+    let mut s = Stage::new("choices");
+    s.app.page = Page::Voice;
+    s.click("New captures: Queue");
+    assert_eq!(s.app.settings.speech_mode, SpeechMode::Queue);
+    s.click("New captures: Overlap");
+    s.click("Most voices at once: 4");
+    assert_eq!((s.app.settings.speech_mode, s.app.settings.max_overlap), (SpeechMode::Overlap, 4));
+    let area = s.node("Volume").area;
+    s.click_at(area.x + area.w / 2.0, area.y + area.h / 2.0);
+    assert_eq!(s.app.settings.volume, 50.0);
+    s.key(key::RIGHT);
+    s.key(key::PAGE_DOWN);
+    assert_eq!(s.app.settings.volume, 46.0);
+    s.app.page = Page::Settings;
+    s.click("Appearance: Light");
+    assert_eq!(s.app.settings.theme, Theme::Light);
+    assert!(s.app.effects.contains(&Effect::ApplyTheme));
+    let on = s.app.settings.close_to_tray;
+    s.click("Keep running when I close the window");
+    assert_eq!(s.app.settings.close_to_tray, !on);
+}
+#[test]
+fn a_shortcut_is_recorded_checked_and_explained() {
+    let mut s = Stage::new("keys");
+    s.app.page = Page::Voice;
+    s.click("Shortcut for Stop reading");
+    assert_eq!(s.app.recording, Some(5));
+    let (alt, shift) = (gtr_core::hotkey::ALT, gtr_core::hotkey::SHIFT);
+    s.app.record(0, b'K' as u32);
+    s.draw();
+    assert!(s.shows("Hold Ctrl, Alt, Shift or Win"));
+    s.app.record(shift, b'K' as u32);
+    s.draw();
+    assert!(s.shows("With Shift alone"));
+    s.app.record(alt, b'Z' as u32);
+    s.draw();
+    assert!(s.shows("Alt+Z is already used for “Read the box”."));
+    s.app.record(alt, b'K' as u32);
+    assert_eq!((s.app.recording, s.app.settings.hotkeys[5].as_str()), (None, "Alt+K"));
+    // Another program owns the new keys: the old ones stay.
+    s.app.set_hotkey(0, "Alt+J".into());
+    assert!(s.app.keep_old_hotkey(0, "Alt+J is already used by another program."));
+    assert_eq!((s.app.settings.hotkeys[0].as_str(), s.app.hotkey_problems[0].as_str()), ("Alt+Z", "Alt+J is already used by another program. Alt+Z was kept."));
+    assert!(!s.app.keep_old_hotkey(0, "again"), "keys that were already in use before are only reported");
+    s.draw();
+    s.click("Remove the shortcut for Stop reading");
+    assert_eq!(s.app.settings.hotkeys[5], "");
+}
+#[test]
+fn text_is_typed_cleared_and_brought_back() {
+    let mut s = Stage::new("text");
+    let area = s.window();
+    s.draw();
+    s.click_at(area.w * 0.7, area.h * 0.4);
+    s.write("Hello there");
+    s.key(key::ENTER);
+    s.write("General");
+    assert_eq!(s.app.editor.text(), "Hello there\nGeneral");
+    s.click("Clear the text");
+    assert!(s.app.text_is_empty() && s.shows("Text cleared."));
+    s.click("Undo");
+    assert_eq!(s.app.editor.text(), "Hello there\nGeneral");
+    s.click("View: Preview");
+    assert_eq!(s.app.tab, Tab::Preview);
+    s.app.clear();
+    assert_eq!(s.app.tab, Tab::Edit);
+}
+#[test]
+fn hidden_parts_of_a_long_page_do_not_react() {
+    let mut s = Stage::new("hidden");
+    s.size(560.0, 440.0, 1.0);
+    s.app.page = Page::Voice;
+    s.mouse = Some((280.0, 300.0));
+    s.draw();
+    for _ in 0..4 {
+        s.send(Input { wheel: 3.0, ..Input::default() });
+    }
+    // The page was scrolled, so its first controls now lie behind the title bar.
+    let volume = s.node("Volume").area;
+    assert!(volume.y < 60.0, "{volume:?}");
+    let before = s.app.settings.volume;
+    for x in [60.0, 150.0, 300.0] {
+        s.click_at(x, volume.y.clamp(2.0, 40.0));
+    }
+    assert_eq!(s.app.settings.volume, before);
+}
+#[test]
+fn the_window_buttons_answer() {
+    let mut s = Stage::new("caption");
+    s.click("Minimize");
+    assert_eq!(s.caption, Some(Caption::Minimize));
+    s.click("Close");
+    assert_eq!(s.caption, Some(Caption::Close));
+}
+#[test]
+fn idle_mouse_movement_needs_no_drawing() {
+    let mut s = Stage::new("idle");
+    s.mouse = Some((640.0, 300.0));
+    s.draw();
+    assert!(!s.memory.cares_about(650.0, 310.0), "still the same text field");
+    let play = s.node("View: Preview").area;
+    assert!(s.memory.cares_about(play.x + 5.0, play.y + 5.0));
+}
