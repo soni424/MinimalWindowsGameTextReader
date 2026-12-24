@@ -18,7 +18,12 @@ try {
     if (git status --porcelain -- .) { $revision += '-dirty' }
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ')
     $env:GTR_BUILD = "build $stamp-$revision"
-    Invoke-Step 'Release build' { cargo build --release --locked --bin GameTextReader }
+    # The compiler writes the folders of its sources into the program, and with them the name of whoever builds it.
+    $home_folder = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE '.cargo' }
+    $neutral = "target.x86_64-pc-windows-msvc.rustflags=['--remap-path-prefix=$home_folder=cargo', '--remap-path-prefix=$PSScriptRoot=source']"
+    Invoke-Step 'Release build' { cargo build --release --locked --bin GameTextReader --config $neutral }
+    $content = [Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes("$PSScriptRoot\target\release\GameTextReader.exe"))
+    if ($content.IndexOf($env:USERPROFILE, [StringComparison]::OrdinalIgnoreCase) -ge 0) { throw 'The program contains the path of your user folder; nothing was packed.' }
 
     $folder = Join-Path $PSScriptRoot "dist\$stamp\GameTextReader"
     New-Item -ItemType Directory -Force $folder | Out-Null
