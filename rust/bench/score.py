@@ -39,7 +39,7 @@ def ocr(paths):
 def auto(paths):
     for path in paths:
         print(f"\n{Path(path).stem}")
-        print(f"{'speed':9}{'scenario':20}{'read':>6}{'missed':>8}{'partial':>9}{'extra':>7}{'delay ms (median)':>19}")
+        print(f"{'speed':9}{'scenario':20}{'read':>6}{'missed':>8}{'partial':>9}{'extra':>7}{'starts after ms':>17}{'readings':>10}")
         for run in json.loads(Path(path).read_text(encoding="utf-8")):
             sums = [0, 0, 0, 0]; delays = []
             for s in run["scenarios"]:
@@ -50,12 +50,12 @@ def auto(paths):
                     for i, w in enumerate(want):
                         full = norm(w["text"]).lower()
                         if i not in used and line["t"] >= w["t"] - 60 and dist(full, got) <= max(2, len(full) * .08): hit = i; break
-                    if hit is not None: used.add(hit); own.append(line["t"] - want[hit]["t"])
+                    if hit is not None: used.add(hit); own.append(line.get("first", line["t"]) - want[hit]["t"])
                     elif any(len(got) < len(norm(w["text"])) and dist(norm(w["text"]).lower()[:len(got)], got) <= max(2, len(got) * .12) for w in want): partial += 1
                     else: extra += 1
                 delays += own; row = [len(used), len(want) - len(used), partial, extra]; sums = [a + b for a, b in zip(sums, row)]
-                print(f"{run['speed']:9}{s['scenario']:20}{row[0]:>4}/{len(want)}{row[1]:>7}{row[2]:>9}{row[3]:>7}{pct(own, .5):>19.0f}")
-            print(f"{run['speed']:9}{'TOTAL':20}{sums[0]:>6}{sums[1]:>7}{sums[2]:>9}{sums[3]:>7}{pct(delays, .5):>19.0f}   cpu {run['cpuPercentPerWatcher']}% of a core")
+                print(f"{run['speed']:9}{s['scenario']:20}{row[0]:>4}/{len(want)}{row[1]:>7}{row[2]:>9}{row[3]:>7}{pct(own, .5):>17.0f}{s.get('reads', ''):>10}")
+            print(f"{run['speed']:9}{'TOTAL':20}{sums[0]:>6}{sums[1]:>7}{sums[2]:>9}{sums[3]:>7}{pct(delays, .5):>17.0f}   cpu {run['cpuPercentPerWatcher']}% of a core")
 
 
 if __name__ == "__main__": (ocr if sys.argv[1] == "ocr" else auto)(sys.argv[2:])

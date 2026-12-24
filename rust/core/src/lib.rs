@@ -1,3 +1,4 @@
+pub mod auto_read;
 pub mod corrector;
 pub mod dictionary;
 pub mod geometry;
@@ -6,3 +7,4 @@ pub mod ocr_text;
 pub mod pixels;
 pub mod settings;
 pub mod speech_text;
+pub mod watch;
