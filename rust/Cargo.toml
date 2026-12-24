@@ -1,0 +1,19 @@
+[workspace]
+members = ["core"]
+resolver = "2"
+
+[workspace.package]
+version = "3.0.0"
+edition = "2021"
+license = "MIT"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Tests decode images and audio; plain debug builds are too slow for that.
+[profile.dev]
+opt-level = 1

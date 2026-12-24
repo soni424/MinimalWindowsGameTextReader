@@ -1,0 +1,66 @@
+[
+  {
+    "voice": "Microsoft Zira (Windows)",
+    "coldMs": 565,
+    "shortLine": {
+      "median": 45,
+      "p95": 46.41,
+      "max": 115.48,
+      "n": 6
+    },
+    "longLine": {
+      "median": 49.75,
+      "p95": 50.1,
+      "max": 50.12,
+      "n": 6
+    }
+  },
+  {
+    "voice": "Microsoft David Desktop - English (United States) (SAPI)",
+    "coldMs": 277,
+    "shortLine": {
+      "median": 57.03,
+      "p95": 57.6,
+      "max": 58.07,
+      "n": 6
+    },
+    "longLine": {
+      "median": 60.99,
+      "p95": 61.83,
+      "max": 62.71,
+      "n": 6
+    }
+  },
+  {
+    "voice": "Microsoft Aria (Natural) - English (United States) (SAPI)",
+    "coldMs": 617,
+    "shortLine": {
+      "median": 119.57,
+      "p95": 122.09,
+      "max": 135.05,
+      "n": 6
+    },
+    "longLine": {
+      "median": 151.41,
+      "p95": 152.96,
+      "max": 167.33,
+      "n": 6
+    }
+  },
+  {
+    "voice": "Microsoft Ava (Natural HD) - English (United States) (SAPI)",
+    "coldMs": 769,
+    "shortLine": {
+      "median": 134.61,
+      "p95": 134.9,
+      "max": 152.62,
+      "n": 6
+    },
+    "longLine": {
+      "median": 183.51,
+      "p95": 184.14,
+      "max": 197.66,
+      "n": 6
+    }
+  }
+]
