@@ -42,6 +42,10 @@ try {
     [IO.File]::WriteAllText((Join-Path $folder 'THIRD-PARTY-NOTICES.txt'), ($notices -join ''))
 
     if (!$SkipTests) { Invoke-Step 'A walk through the packed program' { & "$PSScriptRoot\bench\ui-smoke.ps1" -Exe (Join-Path $folder 'GameTextReader.exe') } }
+    # A virus scanner may hold the program for a moment after it ran.
+    for ($i = 0; $i -lt 40; $i++) {
+        try { [IO.File]::Open((Join-Path $folder 'GameTextReader.exe'), 'Open', 'Read', 'None').Close(); break } catch { Start-Sleep -Milliseconds 500 }
+    }
     $zip = Join-Path $PSScriptRoot "dist\GameTextReader-$version-$stamp-$revision-win-x64.zip"
     Compress-Archive -LiteralPath $folder -DestinationPath $zip -CompressionLevel Optimal
     Write-Output "Version: $version ($env:GTR_BUILD)"

@@ -101,10 +101,11 @@ fn auto_read(data: &Path) -> Value {
     }).collect();
     engine.recognize(&scenes[0].1[0].1, true, || false).unwrap();
     let mut runs = Vec::new();
-    for speed in AutoSpeed::ALL {
+    // Whether a look falls just before or after a new letter is chance, so every scene is played from several moments.
+    for (speed, phase) in AutoSpeed::ALL.iter().flat_map(|s| [0.0, 7.0, 13.0, 20.0, 27.0, 34.0].map(|p| (s, p))) {
         let (mut used, mut length, mut results) = (0.0, 0.0, Vec::new());
         for (name, frames, end) in &scenes {
-            let (mut watch, mut reader, mut now, mut spoken, mut looks, mut reads) = (Watch::default(), Reader::new(*speed), 0.0, Vec::<Value>::new(), 0, 0);
+            let (mut watch, mut reader, mut now, mut spoken, mut looks, mut reads) = (Watch::default(), Reader::new(*speed), phase, Vec::<Value>::new(), 0, 0);
             let before = processor_ms();
             while now < *end {
                 looks += 1;
@@ -136,7 +137,7 @@ fn auto_read(data: &Path) -> Value {
             length += end;
             results.push(json!({ "scenario": name, "speed": speed.key(), "spoken": spoken, "grabs": looks, "reads": reads }));
         }
-        runs.push(json!({ "speed": speed.key(), "cpuPercentPerWatcher": (used / length * 1e4).round() / 100.0, "scenarios": results }));
+        runs.push(json!({ "speed": speed.key(), "phase": phase, "cpuPercentPerWatcher": (used / length * 1e4).round() / 100.0, "scenarios": results }));
     }
     runs.into()
 }

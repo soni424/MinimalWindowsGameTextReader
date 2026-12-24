@@ -216,6 +216,21 @@ fn a_letter_recognised_late_does_not_split_a_word() {
     assert_eq!(said.iter().map(|s| &s.text[s.start..s.end]).collect::<Vec<_>>(), ["I can't promise you'll be safe."]);
 }
 #[test]
+fn a_word_that_may_still_grow_waits_longer_than_a_finished_sentence() {
+    for speed in [AutoSpeed::Fast, AutoSpeed::Instant] {
+        let mut reader = Reader::new(speed);
+        for t in [0, 35, 70, 105, 140, 175, 210] {
+            reader.look(1000 + t, Look { moved: true, ..Default::default() });
+        }
+        assert_eq!(reader.read(1220, "I can"), None);
+        // The apostrophe of "can't" is too small to be noticed, so the letters seem to stand still.
+        let still = Look { moved: true, same_text: true, ..Default::default() };
+        assert!(matches!(reader.look(1300, still), Next::Wait(_)) && matches!(reader.look(1380, still), Next::Wait(_)), "{speed:?}");
+        let Next::Say(say) = reader.look(1500, still) else { panic!("{speed:?}: a short answer without a full stop is still said") };
+        assert_eq!(&say.text[say.start..say.end], "I can");
+    }
+}
+#[test]
 fn a_repeated_word_further_on_does_not_hide_that_the_line_grew() {
     let mut reader = Reader::new(AutoSpeed::Normal);
     let mut show = |now: u64, text: &str| {

@@ -290,7 +290,8 @@ impl Reader {
             self.held = Held { say: Some(part(if ready { limit } else { end })), since, until: now };
             return self.take();
         }
-        let wait = if steady { self.timing.unfinished } else { self.timing.confirm };
+        // Without a closing mark the last word may still be growing: "can" on its way to "can't".
+        let wait = if steady || !finished { self.timing.unfinished } else { self.timing.confirm };
         self.held = Held { say: Some(part(limit)), since, until: now + wait };
         None
     }
