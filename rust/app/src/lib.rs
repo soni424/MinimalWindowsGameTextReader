@@ -1,7 +1,10 @@
 pub mod audio;
 pub mod capture;
+pub mod clipboard;
 pub mod desktop;
+pub mod eyes;
 pub mod image;
 pub mod ocr;
 pub mod speech;
+pub mod ui;
 pub mod voice;

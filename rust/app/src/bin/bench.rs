@@ -13,9 +13,12 @@ fn main() {
         "auto" => auto_read(data),
         "pipeline" => pipeline(),
         "voices" => voices(),
+        "draw" => draw(Path::new(output)),
         other => panic!("unknown command {other}"),
     };
-    std::fs::write(output, serde_json::to_string_pretty(&result).unwrap()).unwrap();
+    if !result.is_null() {
+        std::fs::write(output, serde_json::to_string_pretty(&result).unwrap()).unwrap();
+    }
 }
 fn ms(clock: Instant) -> f64 {
     (clock.elapsed().as_secs_f64() * 1e5).round() / 100.0
@@ -169,4 +172,68 @@ fn voices() -> Value {
         rows.push(json!({ "voice": info.name, "id": info.id, "language": info.language, "loadMs": load, "firstUse": warm, "short": short, "long": long, "cancelledAfter60ms": cancelled["totalMs"] }));
     }
     rows.into()
+}
+
+/// Draws samples of text and shapes, to judge the drawing itself.
+fn draw(output: &Path) -> Value {
+    use gtr::ui::{canvas::*, text::*};
+    let fonts = Fonts::new().unwrap();
+    let (scale, w, h) = (1.25f32, 1100usize, 620usize);
+    let mut pixels = vec![0u32; w * h];
+    let mut c = Canvas::new(&mut pixels, w, h, scale);
+    c.fill(&c.size(), Color::new(0x0F1218));
+    c.fill(&R::new(440.0, 0.0, 440.0, 500.0), Color::new(0xF3F5F9));
+    for (x, card, text, muted, accent) in [(12.0, 0x171B23, 0xEEF1F6, 0x9AA6B8, 0x4F8BFF), (452.0, 0xFFFFFF, 0x1A2230, 0x5A6678, 0x2563EB)] {
+        let mut r = R::new(x, 12.0, 416.0, 470.0);
+        c.shadow(&r, 10.0, 0.25);
+        c.round(&r, 10.0, Color::new(card));
+        c.outline(&r, 10.0, 1.0, Color::new(muted).fade(0.3));
+        r = r.inset(18.0);
+        c.text(&fonts, "Game Text Reader", Font::ui(20).bold(), &r.take_top(28.0, 6.0), 0.0, Color::new(text));
+        c.text(&fonts, "Reads game text aloud. 1,234 characters \u{b7} 12 lines", Font::ui(12), &r.take_top(18.0, 10.0), 0.0, Color::new(muted));
+        let mut row = r.take_top(38.0, 12.0);
+        for (i, (icon, label)) in [("\u{E768}", "Read box"), ("\u{E7A8}", "Snippet"), ("\u{E71A}", "Stop")].iter().enumerate() {
+            let b = row.take_left(112.0, 8.0);
+            c.round(&b, 8.0, if i == 0 { Color::new(accent) } else { Color::new(muted).fade(0.18) });
+            let ink = if i == 0 { Color::new(0xFFFFFF) } else { Color::new(text) };
+            c.text(&fonts, icon, Font::icon(15), &R::new(b.x + 14.0, b.y, 18.0, b.h), 0.0, ink);
+            c.text(&fonts, label, Font::ui(14).bold(), &R::new(b.x + 38.0, b.y, 80.0, b.h), 0.0, ink);
+        }
+        let body: Vec<u16> = "It isn\u{2019}t magic. It\u{2019}s just a very old machine that nobody understands anymore. \u{1F331}\u{1F52C} Caf\u{e9}, na\u{ef}ve, \u{6c34}\u{3068}\u{706b}, \u{0645}\u{0631}\u{062d}\u{0628}\u{0627}. The bold words and a link stand out, and code too.".encode_utf16().collect();
+        let layout = fonts.layout(&body, Font::ui(16), r.w, Flow::Wrap);
+        let place = |t: &str| { let s = String::from_utf16_lossy(&body); let i = s[..s.find(t).unwrap()].encode_utf16().count() as u32; i..i + t.encode_utf16().count() as u32 };
+        layout.set_font(&fonts, &place("bold words"), Font::ui(16).bold());
+        layout.set_color(&place("link"), Color::new(accent));
+        layout.underline(&place("link"));
+        layout.set_font(&fonts, &place("code"), Font::ui(15).with(Family::Mono));
+        for a in layout.areas(&place("machine")) {
+            c.fill(&R::new(r.x - 6.0, r.y + a.y, r.w + 12.0, a.h), Color::new(accent).fade(0.16));
+        }
+        c.draw(&fonts, &layout, r.x, r.y, Color::new(text), false);
+        for a in layout.areas(&place("machine")) {
+            let word = R::new(r.x + a.x - 1.0, r.y + a.y, a.w + 2.0, a.h);
+            c.round(&word, 3.0, Color::new(0xF9CF41));
+            let old = c.clip(&word);
+            c.draw(&fonts, &layout, r.x, r.y, Color::new(0x161D26), true);
+            c.unclip(old);
+        }
+        r.take_top(layout.size().1, 14.0);
+        for size in [11, 12, 13, 14, 18, 24, 32] {
+            c.text(&fonts, "Kaelith... you came back. 0123", Font::ui(size), &r.take_top(f32::from(size) * 1.5, 0.0), 0.0, Color::new(text));
+        }
+    }
+    let clock = Instant::now();
+    let long: Vec<u16> = "It isn\u{2019}t magic. It\u{2019}s just a very old machine that nobody understands anymore. ".repeat(50).encode_utf16().collect();
+    let layout = fonts.layout(&long, Font::ui(16), 860.0, Flow::Wrap);
+    let made = ms(clock);
+    let clock = Instant::now();
+    for _ in 0..50 { c.draw(&fonts, &layout, 5000.0, 0.0, Color::new(0), false); }
+    let walk = ms(clock) / 50.0;
+    let mut other = vec![0xFFFFFFu32; w * 900];
+    let mut d = Canvas::new(&mut other, w, 900, scale);
+    let clock = Instant::now();
+    for _ in 0..50 { d.draw(&fonts, &layout, 5.0, 0.0, Color::new(0x101010), false); }
+    println!("{} letters: arranged in {made} ms, walked in {walk:.2} ms, drawn in {:.2} ms", long.len(), ms(clock) / 50.0);
+    image::save(output, &pixels, w, h).unwrap();
+    Value::Null
 }
