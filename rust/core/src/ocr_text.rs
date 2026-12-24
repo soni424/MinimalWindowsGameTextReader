@@ -205,7 +205,7 @@ mod tests {
         let whole = line("Listen carefully: once the bell rings, you'll have about ninety seconds.", 0.0);
         let mut pieces = vec![Line { words: whole.words[..6].to_vec() }, Line { words: whole.words[8..].to_vec() }];
         assert_eq!(join_rows(pieces.clone()).len(), 2, "still apart while words are missing");
-        merge(&mut pieces, &[whole.clone()]);
+        merge(&mut pieces, std::slice::from_ref(&whole));
         assert_eq!(pieces, [whole]);
     }
     #[test]

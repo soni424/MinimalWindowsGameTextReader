@@ -108,7 +108,7 @@ mod tests {
     #[test]
     fn areas_follow_their_monitor_by_name_and_proportion() {
         let old = monitor("DISPLAY2", 1920, 0, 3840, 1080, 96);
-        let area = Area::new(Rect::new(2020, 100, 3020, 300), &[old.clone()]);
+        let area = Area::new(Rect::new(2020, 100, 3020, 300), std::slice::from_ref(&old));
         assert_eq!(area.resolve(&[monitor("display2", 0, -1440, 2560, 0, 144)]), Ok(Rect::new(133, -1307, 1467, -1040)));
         assert_eq!(area.resolve(&[old]), Ok(Rect::new(2020, 100, 3020, 300)));
         assert!(area.resolve(&[monitor("other", 1920, 0, 3840, 1080, 96)]).unwrap_err().contains("not connected"));

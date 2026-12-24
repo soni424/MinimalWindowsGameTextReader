@@ -3,7 +3,7 @@ name = "gtr-core"
 description = "Game Text Reader logic that does not touch Windows: settings, corrections, speech text, Auto-Read decisions."
 version.workspace = true
 edition.workspace = true
-license.workspace = true
+publish = false
 
 [dependencies]
 serde_json = { version = "1", features = ["preserve_order"] }

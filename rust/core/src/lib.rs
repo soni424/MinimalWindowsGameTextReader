@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 pub mod auto_read;
 pub mod corrector;
 pub mod dictionary;

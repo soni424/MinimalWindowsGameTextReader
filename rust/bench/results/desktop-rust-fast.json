@@ -1,0 +1,79 @@
+{
+ "speed": "fast",
+ "visible": false,
+ "shortcuts registered": [
+  true,
+  true,
+  true
+ ],
+ "cpu by thread": {
+  "eyes": 1.61,
+  "main": 0.36,
+  "?": 0.36,
+  "sound": 0.36,
+  "voice": 0.36
+ },
+ "memory MB (working set, private)": [
+  70.8,
+  23.6
+ ],
+ "cpu % of one core": 3.04,
+ "game was in front": [
+  "True"
+ ],
+ "lines": [
+  {
+   "line": "The gate opens only once a year. Are you ready to go?",
+   "first words found after begin ms": 930,
+   "voice after begin ms": 941,
+   "last part found after complete ms": 88,
+   "steps": 2,
+   "right": null,
+   "shown": null
+  },
+  {
+   "line": "I counted seven lanterns on the bridge, but only six of them were lit.",
+   "first words found after begin ms": 1667,
+   "voice after begin ms": 1679,
+   "last part found after complete ms": 129,
+   "steps": 1,
+   "right": null,
+   "shown": null
+  },
+  {
+   "line": "Nobody told me the captain was already gone.",
+   "first words found after begin ms": 1084,
+   "voice after begin ms": 1102,
+   "last part found after complete ms": 2331,
+   "steps": 2,
+   "right": null,
+   "shown": null
+  },
+  {
+   "line": "Take this map. It shows every road between here and the northern lake, and the safest places to rest.",
+   "first words found after begin ms": 331,
+   "voice after begin ms": 339,
+   "last part found after complete ms": 2294,
+   "steps": 3,
+   "right": null,
+   "shown": null
+  },
+  {
+   "line": "Wait! Someone is behind that door.",
+   "first words found after begin ms": 287,
+   "voice after begin ms": 294,
+   "last part found after complete ms": 131,
+   "steps": 2,
+   "right": null,
+   "shown": null
+  }
+ ],
+ "log": [
+  "Shortcut auto_read",
+  "Status: Auto-Read is on. Switch to your game.",
+  "Status: Reading",
+  "Status: Finished",
+  "Status: Reading",
+  "Status: Auto-Read stopped. The game was closed."
+ ]
+}

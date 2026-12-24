@@ -2,6 +2,7 @@
 //!
 //! Nothing here touches a window. What a window has to do is collected in `effects` and carried out by the shell after
 //! the change is complete, so a message sent by Windows can never arrive in the middle of one.
+#![forbid(unsafe_code)]
 use crate::{
     audio::Output,
     desktop::{self, Target},
@@ -98,6 +99,8 @@ pub struct Reading {
 pub struct AutoRead {
     pub session: u64,
     pub state: Watching,
+    /// File name of the program being watched.
+    pub program: String,
 }
 pub struct Toast {
     pub text: String,
@@ -660,7 +663,7 @@ impl App {
                 let markdown = kind.starts_with('m') || looks_like_markdown(&text);
                 self.page = Page::Reader;
                 self.set_text(&text, markdown);
-                self.say_status(format!("Opened {}.", path.file_name().unwrap_or_default().to_string_lossy()), Mood::Good);
+                self.say_status(format!("Opened “{}”.", path.file_name().unwrap_or_default().to_string_lossy()), Mood::Good);
             }
             Err(e) => self.say_status(format!("The file could not be opened: {e}"), Mood::Problem),
         }
@@ -877,8 +880,9 @@ impl App {
         let session = self.number();
         let profile = self.settings.profile();
         self.eyes.watch(WatchRequest { session, area: profile.area.clone().expect("checked above"), speed: self.settings.current_auto_speed(), game: profile.game.clone() });
-        self.auto = Some(AutoRead { session, state: Watching::Searching });
-        self.say_status("Auto-Read is on. Switch to your game.", Mood::Good);
+        self.auto = Some(AutoRead { session, state: Watching::Searching, program: String::new() });
+        let in_game = !self.active && Target::foreground().is_some();
+        self.say_status(if in_game { "Auto-Read is on." } else { "Auto-Read is on. Switch to your game." }, Mood::Good);
     }
     pub fn stop_auto(&mut self) {
         if self.auto.take().is_some() {
@@ -908,6 +912,11 @@ impl App {
             Report::State(session, state) => {
                 if let Some(a) = self.auto.as_mut().filter(|a| a.session == session) {
                     a.state = state;
+                }
+            }
+            Report::Found(session, program) => {
+                if let Some(a) = self.auto.as_mut().filter(|a| a.session == session) {
+                    a.program = program;
                 }
             }
             Report::Stopped(session, reason) => {

@@ -31,7 +31,10 @@ fn download(address: &str) -> Result<Vec<u8>> {
         let (mut status, mut size) = (0u32, 4u32);
         WinHttpQueryHeaders(request.0, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, None, Some(&mut status as *mut _ as *mut _), &mut size, std::ptr::null_mut())?;
         let mut data = Vec::new();
-        while status == 200 {
+        if status != 200 {
+            return Err(windows::Win32::Foundation::E_FAIL.into());
+        }
+        loop {
             let (start, mut read) = (data.len(), 0);
             data.resize(start + 65536, 0);
             WinHttpReadData(request.0, data[start..].as_mut_ptr().cast(), 65536, &mut read)?;

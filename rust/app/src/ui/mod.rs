@@ -72,6 +72,14 @@ pub const LIGHT: Theme = Theme {
     on_mark: Color::new(0x161D26),
 };
 
+impl Theme {
+    /// Made of the few colours of a contrast theme of Windows.
+    pub fn contrast(back: Color, text: Color, accent: Color, on_accent: Color, link: Color) -> Theme {
+        let dark = back.channels().iter().map(|c| u32::from(*c)).sum::<u32>() < 384;
+        Theme { dark, back, card: back, raised: back.mix(text, 0.14), line: text, text, muted: text, accent, on_accent, good: text, warn: link, bad: link, mark: accent, on_mark: on_accent }
+    }
+}
+
 /// Windows virtual-key codes used by controls.
 pub mod key {
     pub const BACK: u16 = 0x08;

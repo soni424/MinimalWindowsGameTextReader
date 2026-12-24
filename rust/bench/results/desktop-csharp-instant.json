@@ -1,0 +1,68 @@
+{
+ "speed": "instant",
+ "visible": false,
+ "cpu by thread": {
+  ".NET Tiered Compilation Worker": 24.88,
+  "?": 7.46,
+  ".NET TP Worker": 4.12,
+  "Windows speech": 2.56,
+  ".NET BGC": 0.5,
+  ".NET Timer": 0.07
+ },
+ "memory MB (working set, private)": [
+  496.2,
+  350.2
+ ],
+ "cpu % of one core": 40.59,
+ "game was in front": [
+  "True"
+ ],
+ "lines": [
+  {
+   "line": "The gate opens only once a year. Are you ready to go?",
+   "first words found after begin ms": 434,
+   "voice after begin ms": 2007,
+   "last part found after complete ms": 2124,
+   "steps": 3,
+   "right": null,
+   "shown": null
+  },
+  {
+   "line": "I counted seven lanterns on the bridge, but only six of them were lit.",
+   "first words found after begin ms": 115,
+   "voice after begin ms": 201,
+   "last part found after complete ms": 2154,
+   "steps": 3,
+   "right": null,
+   "shown": null
+  },
+  {
+   "line": "Nobody told me the captain was already gone.",
+   "first words found after begin ms": 142,
+   "voice after begin ms": 214,
+   "last part found after complete ms": 2209,
+   "steps": 3,
+   "right": null,
+   "shown": null
+  },
+  {
+   "line": "Take this map. It shows every road between here and the northern lake, and the safest places to rest.",
+   "first words found after begin ms": 207,
+   "voice after begin ms": 276,
+   "last part found after complete ms": 2156,
+   "steps": 3,
+   "right": null,
+   "shown": null
+  },
+  {
+   "line": "Wait! Someone is behind that door.",
+   "first words found after begin ms": 148,
+   "voice after begin ms": 226,
+   "last part found after complete ms": 404,
+   "steps": 2,
+   "right": null,
+   "shown": null
+  }
+ ],
+ "log": []
+}

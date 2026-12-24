@@ -268,7 +268,7 @@ impl<'a> Canvas<'a> {
                     }
                 }
                 let n = n.max(1);
-                self.pixels[y as usize * self.width + x as usize] = (sum[0] / n) << 16 | (sum[1] / n) << 8 | sum[2] / n;
+                self.pixels[y as usize * self.width + x as usize] = (sum[0] / n) << 16 | (sum[1] / n) << 8 | (sum[2] / n);
             }
         }
     }

@@ -7,7 +7,18 @@ static FILE: Mutex<Option<PathBuf>> = Mutex::new(None);
 pub fn keep(file: Option<PathBuf>) {
     *FILE.lock().unwrap_or_else(|e| e.into_inner()) = file;
 }
+/// What stands in “quotes” in a message is the owner's: names of profiles, files and words. It stays out of the log.
+fn without_names(text: &str) -> String {
+    let mut parts = text.split('“');
+    let mut clean = parts.next().unwrap_or("").to_string();
+    for part in parts {
+        clean += "“…”";
+        clean += part.split_once('”').map_or("", |p| p.1);
+    }
+    clean
+}
 pub fn note(text: &str) {
+    let text = without_names(text);
     let guard = FILE.lock().unwrap_or_else(|e| e.into_inner());
     let Some(path) = guard.as_ref() else { return };
     if fs::metadata(path).is_ok_and(|m| m.len() > LIMIT) {
@@ -22,6 +33,11 @@ pub fn note(text: &str) {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn names_are_left_out() {
+        assert_eq!(super::without_names("Switched to “My game”. Rule “a” was deleted."), "Switched to “…”. Rule “…” was deleted.");
+        assert_eq!((super::without_names("plain"), super::without_names("cut “off")), ("plain".into(), "cut “…”".into()));
+    }
     #[test]
     fn the_log_stays_small_and_can_be_off() {
         let folder = std::env::temp_dir().join(format!("gtr-log-{}", std::process::id()));

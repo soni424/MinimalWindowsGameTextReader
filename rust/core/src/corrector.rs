@@ -70,9 +70,11 @@ pub struct Correction {
     pub suggestions: Vec<Suggestion>,
 }
 
+/// Start and end, in bytes.
+pub type Span = (usize, usize);
 impl Correction {
     /// Where each change stands: in the raw text, and in the corrected text if it can still be found there.
-    pub fn places(&self) -> Vec<((usize, usize), Option<(usize, usize)>)> {
+    pub fn places(&self) -> Vec<(Span, Option<Span>)> {
         let (mut from, mut to) = (0, 0);
         self.changes
             .iter()

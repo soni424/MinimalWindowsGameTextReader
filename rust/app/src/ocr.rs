@@ -54,6 +54,7 @@ impl Engine {
         }
         let dark = frame.darkest();
         let color = std::cell::LazyCell::new(|| frame.stroke_color(4, 40));
+        #[allow(clippy::type_complexity)]
         let steps: [(&'static str, f32, &dyn Fn() -> Option<Gray>); 5] = [
             ("strokes", 1.0, &|| Some(dark.thin_bright(4).stretched())),
             ("color", 1.0, &|| color.map(|c| frame.near_color(c, 120))),

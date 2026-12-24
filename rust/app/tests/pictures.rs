@@ -53,6 +53,15 @@ fn every_view_can_be_drawn() {
         s.picture(&format!("compact-{theme}"));
         s.compact = false;
     }
+    let color = gtr::ui::canvas::Color::new;
+    s.size(1100.0, 700.0, 1.25);
+    s.theme = Some(gtr::ui::Theme::contrast(color(0), color(0xFFFFFF), color(0x1AEBFF), color(0), color(0xFFFF00)));
+    for (page, name) in Page::ALL.into_iter().zip(["reader", "corrections", "voice", "settings"]) {
+        s.app.page = page;
+        s.draw();
+        s.picture(&format!("{name}-contrast"));
+    }
+    s.theme = None;
     s.dark = true;
     for (w, h, scale) in [(560.0, 440.0, 1.0), (760.0, 520.0, 1.5), (820.0, 560.0, 1.0), (1536.0, 816.0, 1.25)] {
         s.size(w, h, scale);
@@ -95,7 +104,7 @@ fn dialogs_menus_and_states_can_be_drawn() {
     s.app.settings.profile_mut().area = None;
     s.app.settings.profile_mut().game = None;
     s.picture("reader-first-start");
-    s.app.auto = Some(AutoRead { session: 1, state: Watching::Active });
+    s.app.auto = Some(AutoRead { session: 1, state: Watching::Active, program: "StarRail.exe".into() });
     s.app.message = ("The screen could not be read: access denied".into(), Mood::Problem);
     s.picture("reader-auto-problem");
     s.compact = true;

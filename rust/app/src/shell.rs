@@ -161,7 +161,7 @@ impl Shell {
             log::note(&format!("Status: {}", self.said));
             let (text, mood) = self.app.message.clone();
             // In a game nobody sees our window, so problems and switches are shown there for a moment.
-            if self.app.settings.notices && mood != Mood::Calm && !self.app.active && !self.app.no_integrations && !overlay::is_open() {
+            if self.app.settings.notices && mood != Mood::Calm && !self.app.active && self.small.is_none() && !self.app.no_integrations && !overlay::is_open() {
                 self.app.effects.push(Effect::Notice(text, mood));
             }
         }
@@ -284,9 +284,7 @@ fn current_theme(choice: settings::Theme) -> Theme {
     let _ = unsafe { SystemParametersInfoW(SPI_GETHIGHCONTRAST, contrast.cbSize, Some(&mut contrast as *mut _ as *mut _), Default::default()) };
     if contrast.dwFlags.contains(HCF_HIGHCONTRASTON) {
         let color = |index| { let c = unsafe { GetSysColor(index) }; Color::new((c & 0xFF) << 16 | c & 0xFF00 | c >> 16 & 0xFF) };
-        let (back, text, accent, on_accent, link) = (color(COLOR_WINDOW), color(COLOR_WINDOWTEXT), color(COLOR_HIGHLIGHT), color(COLOR_HIGHLIGHTTEXT), color(COLOR_HOTLIGHT));
-        let dark = back.channels().iter().map(|c| u32::from(*c)).sum::<u32>() < 384;
-        return Theme { dark, back, card: back, raised: back.mix(text, 0.12), line: text, text, muted: text, accent, on_accent, good: text, warn: link, bad: link, mark: accent, on_mark: on_accent };
+        return Theme::contrast(color(COLOR_WINDOW), color(COLOR_WINDOWTEXT), color(COLOR_HIGHLIGHT), color(COLOR_HIGHLIGHTTEXT), color(COLOR_HOTLIGHT));
     }
     let dark = match choice { settings::Theme::System => desktop::prefers_dark(), settings::Theme::Dark => true, settings::Theme::Light => false };
     if dark { DARK } else { LIGHT }
@@ -1003,6 +1001,11 @@ pub fn run(options: Options) -> i32 {
     };
     let _ = unsafe { UnhookWinEvent(hook) };
     MAIN.store(0, Ordering::Release);
+    // Everything is saved. A voice engine that hangs must not keep the program alive unseen.
+    std::thread::spawn(|| {
+        std::thread::sleep(Duration::from_secs(3));
+        let _ = unsafe { windows::Win32::System::Threading::TerminateProcess(windows::Win32::System::Threading::GetCurrentProcess(), 0) };
+    });
     // Ends the speech and capture threads.
     drop(SHELL.with(|s| s.borrow_mut().take()));
     unsafe { OleUninitialize() };

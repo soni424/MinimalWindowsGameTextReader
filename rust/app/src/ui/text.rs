@@ -71,12 +71,14 @@ struct GlyphKey {
 type Table = Rc<[[u16; 256]; 3]>;
 
 /// Fonts, measured labels and rasterised letters shared by all windows.
+type LabelKey = (String, Font, u32, Flow);
 pub struct Fonts {
     factory: IDWriteFactory2,
     params: IDWriteRenderingParams,
     names: [HSTRING; 4],
     formats: RefCell<HashMap<(Font, Flow), IDWriteTextFormat>>,
-    labels: RefCell<HashMap<(String, Font, u32, Flow), (Rc<Layout>, u32)>>,
+    /// Layouts of short texts by text, font, width and flow, with the drawing that used them last.
+    labels: RefCell<HashMap<LabelKey, (Rc<Layout>, u32)>>,
     glyphs: RefCell<HashMap<GlyphKey, Rc<Glyph>>>,
     faces: RefCell<HashMap<usize, (IDWriteFontFace, bool)>>,
     tables: RefCell<HashMap<(u32, bool), Table>>,

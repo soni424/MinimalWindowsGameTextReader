@@ -17,7 +17,7 @@ fn main() {
         .set("ProductName", "Game Text Reader")
         .set("FileDescription", "Game Text Reader")
         .set("OriginalFilename", "GameTextReader.exe")
-        .set("LegalCopyright", "MIT License")
+        .set("LegalCopyright", "")
         .set("Comments", &build);
     resources.compile().expect("the Windows SDK compiles the icon and version details");
 }

@@ -536,7 +536,7 @@ impl Editor {
             ui.caret = Some(place);
             let period = u128::from(blink_time());
             let phase = self.blink.elapsed().as_millis();
-            if phase / period % 2 == 0 || ui.memory.keyboard && period > 100_000 {
+            if (phase / period).is_multiple_of(2) || ui.memory.keyboard && period > 100_000 {
                 ui.canvas.fill(&R::new(place.x - 0.5, place.y + 1.0, 1.4, place.h - 2.0), theme.text);
             }
             let next = (period - phase % period) as u32;

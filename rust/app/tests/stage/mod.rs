@@ -11,6 +11,7 @@ pub struct Stage {
     pub height: usize,
     pub scale: f32,
     pub dark: bool,
+    pub theme: Option<Theme>,
     pub compact: bool,
     pub pixels: Vec<u32>,
     pub nodes: Vec<Node>,
@@ -37,7 +38,7 @@ impl Stage {
         std::fs::create_dir_all(&folder).unwrap();
         let mut app = App::new(folder.join("config.json"), &[], Output::Nowhere, true, |_| {}, |_| {});
         app.voices_found(voices());
-        Stage { app, memory: Memory::default(), fonts: Fonts::new().unwrap(), width: 1100, height: 700, scale: 1.0, dark: true, compact: false, pixels: Vec::new(), nodes: Vec::new(), caption: None, mouse: None, folder }
+        Stage { app, memory: Memory::default(), fonts: Fonts::new().unwrap(), width: 1100, height: 700, scale: 1.0, dark: true, theme: None, compact: false, pixels: Vec::new(), nodes: Vec::new(), caption: None, mouse: None, folder }
     }
     pub fn folder(&self) -> &PathBuf {
         &self.folder
@@ -57,7 +58,7 @@ impl Stage {
             }
             self.pixels.resize(self.width * self.height, 0);
             let canvas = Canvas::new(&mut self.pixels, self.width, self.height, self.scale);
-            let theme = if self.dark { DARK } else { LIGHT };
+            let theme = self.theme.unwrap_or(if self.dark { DARK } else { LIGHT });
             let mut ui = Ui::new(canvas, self.fonts.clone(), theme, input.clone(), &mut self.memory, false);
             let caption = if self.compact {
                 compact_window(&mut self.app, &mut ui);

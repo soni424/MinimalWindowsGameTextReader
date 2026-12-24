@@ -44,6 +44,8 @@ pub enum Report {
     /// Auto-Read found something to say. The first number identifies the Auto-Read session.
     Line(u64, Capture, Say),
     State(u64, Watching),
+    /// The program that Auto-Read will watch.
+    Found(u64, String),
     /// Auto-Read ended by itself.
     Stopped(u64, String),
 }
@@ -121,6 +123,8 @@ struct Session {
     reader: Reader,
     watch: Watch,
     target: Option<Target>,
+    /// A window that may be the game, and since when it has been in front.
+    candidate: Option<(Target, Instant)>,
     state: Option<Watching>,
     started: Instant,
     due: Instant,
@@ -140,6 +144,8 @@ struct Worker {
     /// Commands taken out of the queue while looking for more urgent ones.
     pending: std::collections::VecDeque<Command>,
 }
+/// Passing over another window with Alt+Tab must not make it the game.
+const DWELL: Duration = Duration::from_millis(700);
 /// Without a known game, give up when no suitable window comes to the front in this time.
 const SEARCH: Duration = Duration::from_secs(120);
 
@@ -202,7 +208,7 @@ impl Worker {
             Command::Watch(request) => {
                 let now = Instant::now();
                 self.monitors = desktop::monitors();
-                self.session = Some(Session { reader: Reader::new(request.speed), request, watch: Watch::default(), target: None, state: None, started: now, due: now, errors: 0, last: Capture::default() });
+                self.session = Some(Session { reader: Reader::new(request.speed), request, watch: Watch::default(), target: None, candidate: None, state: None, started: now, due: now, errors: 0, last: Capture::default() });
             }
             Command::Speed(speed) => {
                 if let Some(s) = &mut self.session {
@@ -283,7 +289,16 @@ impl Worker {
             return Ok(front.as_ref() == Some(game));
         }
         let suitable = front.filter(|t| t.bounds().is_some_and(|b| b.covers(area)) && s.request.game.as_ref().is_none_or(|g| t.program().is_some_and(|p| p.eq_ignore_ascii_case(g))));
-        s.target = suitable;
+        let known = s.request.game.is_some();
+        match suitable {
+            Some(t) if s.candidate.as_ref().is_none_or(|c| c.0 != t) => s.candidate = Some((t, Instant::now())),
+            Some(_) => {}
+            None => s.candidate = None,
+        }
+        s.target = s.candidate.as_ref().filter(|c| known || c.1.elapsed() >= DWELL).map(|c| c.0.clone());
+        if let Some(t) = &s.target {
+            (self.notify)(Report::Found(s.request.session, t.program().unwrap_or_default()));
+        }
         if s.target.is_none() && s.request.game.is_none() && s.started.elapsed() > SEARCH {
             return Err("No game came to the front, so Auto-Read was switched off.".into());
         }

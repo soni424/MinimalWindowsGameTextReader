@@ -18,6 +18,7 @@ fn main() {
         "views" => views(),
         "unload" => unload(&args[1]),
         "long" => long(),
+        "soak" => soak(data, args.get(3).map_or(600, |s| s.parse().unwrap())),
         other => panic!("unknown command {other}"),
     };
     if !result.is_null() {
@@ -243,6 +244,76 @@ fn draw(output: &Path) -> Value {
 }
 
 /// Draws a Markdown file as the preview shows it, in both appearances.
+/// Works like an owner in a hurry for many minutes: captures, speech, typing, previews and drawing, all without sound.
+/// Prints memory, handles and threads now and then, which must not keep growing.
+fn soak(data: &Path, seconds: u64) -> Value {
+    use gtr::{app::{App, Page, Tab}, audio::Output, eyes::Report, ui::{canvas::Canvas, text::Fonts, *}, views::{main_window, Frame as Frame_}};
+    use std::sync::mpsc;
+    let folder = std::env::temp_dir().join(format!("gtr-bench-{}", std::process::id()));
+    let (heard, speech) = mpsc::channel();
+    let (seen, eyes) = mpsc::channel();
+    let mut app = App::new(folder.join("config.json"), &[], Output::Nowhere, true, move |e| { let _ = heard.send(e); }, move |r| { let _ = seen.send(r); });
+    app.voices_found(voice::list());
+    let fonts = Fonts::new().unwrap();
+    let frames: Vec<Frame> = std::fs::read_dir(data).unwrap().flatten().filter(|f| f.path().extension().is_some_and(|e| e == "png")).take(40).map(|f| image::load(&f.path()).unwrap()).collect();
+    let sample = include_str!("../../../core/tests/fixtures/science-sample.md");
+    let (w, h) = (1375usize, 875usize);
+    let (mut pixels, mut memory) = (vec![0u32; w * h], Memory::default());
+    let voices: Vec<String> = app.voices.iter().map(|v| v.id.clone()).collect();
+    let (start, mut round, mut next_report, mut read) = (Instant::now(), 0usize, 0, 0usize);
+    let mut rows = Vec::new();
+    while start.elapsed().as_secs() < seconds {
+        app.snippet_chosen(frames[round % frames.len()].clone());
+        if let Ok(Report::Read(id, result)) = eyes.recv_timeout(std::time::Duration::from_secs(20)) {
+            read += usize::from(result.is_ok());
+            app.on_eyes(Report::Read(id, result));
+        }
+        match round % 12 {
+            3 => app.set_text(sample, true),
+            4 => app.play_pause(),
+            5 => app.step_sentence(true),
+            6 => { app.editor.replace(0..0, "More. "); app.text_edited() }
+            7 => app.read_again(),
+            8 => app.show_tab(Tab::Preview),
+            9 => app.stop(),
+            10 if round % 240 == 10 => app.set_voice(voices[round / 240 % voices.len()].clone()),
+            _ => {}
+        }
+        app.page = Page::ALL[round / 7 % 4];
+        for _ in 0..3 {
+            std::thread::sleep(std::time::Duration::from_millis(25));
+            while let Ok(e) = speech.try_recv() {
+                app.on_speech(e);
+            }
+            app.tick();
+            let mut ui = Ui::new(Canvas::new(&mut pixels, w, h, 1.25), fonts.clone(), if round % 100 < 50 { DARK } else { LIGHT }, Input::default(), &mut memory, false);
+            main_window(&mut app, &mut ui, &Frame_ { maximized: false, active: true, over_maximize: false });
+            ui.finish();
+        }
+        app.effects.clear();
+        round += 1;
+        if start.elapsed().as_secs() >= next_report {
+            next_report += seconds / 12;
+            let row = usage();
+            println!("{:>5} s  {round:>6} rounds  {read:>6} read  {row}", start.elapsed().as_secs());
+            rows.push(row);
+        }
+    }
+    let _ = std::fs::remove_dir_all(folder);
+    json!({ "rounds": round, "read": read, "samples": rows })
+}
+/// Private memory, handles, drawing objects and threads of this process.
+fn usage() -> Value {
+    use windows::Win32::System::{ProcessStatus::*, Threading::*};
+    unsafe {
+        let me = GetCurrentProcess();
+        let mut m = PROCESS_MEMORY_COUNTERS_EX { cb: size_of::<PROCESS_MEMORY_COUNTERS_EX>() as u32, ..Default::default() };
+        let _ = GetProcessMemoryInfo(me, &mut m as *mut _ as *mut _, m.cb);
+        let mut handles = 0;
+        let _ = GetProcessHandleCount(me, &mut handles);
+        json!({ "private_mb": (m.PrivateUsage as f64 / 1048576.0 * 10.0).round() / 10.0, "handles": handles, "gdi": GetGuiResources(me, GR_GDIOBJECTS), "user": GetGuiResources(me, GR_USEROBJECTS) })
+    }
+}
 /// What the window thread has to do for long texts.
 fn long() -> Value {
     use gtr::{app::{App, Tab}, audio::Output, ui::{canvas::Canvas, text::Fonts, *}, views::*};

@@ -1,4 +1,5 @@
 //! What the windows show. Each function draws a part and acts on what the owner does with it.
+#![forbid(unsafe_code)]
 use crate::{
     app::*,
     eyes::Watching,
@@ -246,13 +247,16 @@ fn profile_dropdown(app: &mut App, ui: &mut Ui, place: &R) {
         app.select_profile(&id);
     }
 }
-fn auto_state(app: &App) -> (&'static str, Option<Watching>) {
-    match app.auto.as_ref().map(|a| a.state) {
-        None => ("Reads new dialogue by itself", None),
-        Some(Watching::Active) => ("Watching the box", Some(Watching::Active)),
-        Some(Watching::Paused) => ("Paused until the game is in front", Some(Watching::Paused)),
-        Some(Watching::Searching) => ("Switch to your game to begin", Some(Watching::Searching)),
-    }
+fn auto_state(app: &App) -> (String, Option<Watching>) {
+    let Some(a) = &app.auto else { return ("Reads new dialogue by itself".into(), None) };
+    // The name shows at once when the wrong window was taken for the game.
+    let name = if a.program.is_empty() { "the game" } else { &a.program };
+    let text = match a.state {
+        Watching::Active => format!("Watching {name}"),
+        Watching::Paused => format!("Paused until {name} is in front"),
+        Watching::Searching => "Switch to your game to begin".into(),
+    };
+    (text, Some(a.state))
 }
 const AUTO_NOTES: [&str; 3] = [
     "Waits for the complete line. Best intonation.",
@@ -332,7 +336,7 @@ fn side_panel(app: &mut App, ui: &mut Ui, place: R) -> f32 {
         let dot = line.take_left(8.0, 7.0);
         ui.canvas.circle(dot.x + 4.0, dot.y + 9.0, 4.0, if w == Watching::Active { theme.good } else { theme.warn });
     }
-    ui.label(state, SMALL, &line, 0.0, if on { theme.text } else { theme.muted });
+    ui.label(&state, SMALL, &line, 0.0, if on { theme.text } else { theme.muted });
     if let Some(i) = ui.choices("auto speed", "Auto-Read speed", &["Normal", "Fast", "Instant"], speed, &a.take_top(CONTROL, 8.0)) {
         app.set_auto_speed(AutoSpeed::ALL[i]);
     }
@@ -350,7 +354,7 @@ fn side_strip(app: &mut App, ui: &mut Ui, strip: R) {
         let w = button.width(ui);
         button.show(ui, key, &row.take_right(w, 6.0))
     };
-    if add(ui, Button::new(icon::EYE, if labels { "Auto-Read" } else { "" }).look(if auto { Look::Main } else { Look::Normal }).tip(auto_state(app).0), "strip auto") { app.toggle_auto() }
+    if add(ui, Button::new(icon::EYE, if labels { "Auto-Read" } else { "" }).look(if auto { Look::Main } else { Look::Normal }).tip(&auto_state(app).0), "strip auto") { app.toggle_auto() }
     if add(ui, Button::new(icon::SNIP, if labels { "Snippet" } else { "" }).tip("Select a snippet"), "strip snippet") { app.effects.push(Effect::SelectSnippet) }
     if add(ui, Button::new(icon::PLAY, "Read box").look(Look::Main).when(fine), "strip box") { app.read_box() }
     if add(ui, Button::new(icon::BOX, "").tip("Set the box"), "strip area") { app.edit_area() }
@@ -844,6 +848,7 @@ fn grow(ui: &mut Ui, key: &str, at: R, draw: impl FnOnce(&mut Ui, &mut R)) -> f3
     }
     height
 }
+#[allow(clippy::too_many_arguments)]
 fn slider_row(ui: &mut Ui, a: &mut R, key: &str, name: &str, shown: &str, value: f64, range: (f64, f64), step: f64) -> Option<f64> {
     let theme = ui.theme;
     let mut head = a.take_top(20.0, 2.0);

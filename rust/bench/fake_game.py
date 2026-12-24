@@ -1,5 +1,5 @@
 """A stand-in for a game: a borderless window with dialogue that appears letter by letter over a moving scene.
-`fake_game.py <x> <y> <width> <height> <log> [letters per second] [seconds between lines] [plain|scene]`
+`fake_game.py <x> <y> <width> <height> <log> [letters per second] [seconds between lines] [plain|scene] [seconds before the first line]`
 The log gets one line per event: time in seconds, event, text."""
 import ctypes, random, sys, time, tkinter as tk
 
@@ -13,6 +13,8 @@ x, y, width, height = map(int, sys.argv[1:5])
 log = open(sys.argv[5], "a", encoding="utf-8", buffering=1)
 speed = float(sys.argv[6]) if len(sys.argv) > 6 else 45
 pause = float(sys.argv[7]) if len(sys.argv) > 7 else 2.0
+before = float(sys.argv[9]) if len(sys.argv) > 9 else 2.5
+born = time.time()
 scene = len(sys.argv) <= 8 or sys.argv[8] == "scene"
 note = lambda event, text="": log.write(f"{time.time():.3f}\t{event}\t{text}\n")
 
@@ -61,10 +63,13 @@ def front():
     ctypes.windll.user32.mouse_event(1, 0, 0, 0, 0)
     root.focus_force()
     ctypes.windll.user32.SetForegroundWindow(ctypes.windll.user32.GetParent(root.winfo_id()) or root.winfo_id())
+    if time.time() - born < before - 0.6:
+        root.after(400, front)
+        return
     note("front", str(ctypes.windll.user32.GetForegroundWindow() in (root.winfo_id(), ctypes.windll.user32.GetParent(root.winfo_id()))))
 
 
 move()
 root.after(300, front)
-root.after(2500, say)
+root.after(int(before * 1000), say)
 root.mainloop()
