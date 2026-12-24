@@ -167,6 +167,9 @@ impl ISequentialStream_Impl for Sink_Impl {
         if self.cancelled.load(Ordering::Relaxed) {
             return E_ABORT;
         }
+        if data.is_null() || size == 0 {
+            return S_OK;
+        }
         let bytes = unsafe { std::slice::from_raw_parts(data as *const u8, size as usize) };
         self.track.push(bytes.chunks_exact(2).map(|b| i16::from_le_bytes([b[0], b[1]])));
         self.length.fetch_add(u64::from(size), Ordering::Relaxed);

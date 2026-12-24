@@ -223,6 +223,82 @@ fn the_menu_of_the_text_turns_a_word_into_a_rule() {
     assert_eq!(s.app.settings.protected, ["Kaelith"]);
 }
 #[test]
+fn links_open_outside_and_pictures_wait_for_consent() {
+    let mut s = Stage::new("links");
+    s.app.set_text("[The guide](https://example.com/guide)\n\n![A map](https://example.com/map.png)\n\n[bad](javascript:alert(1))", true);
+    s.draw();
+    let area = s.node("Preview").area;
+    s.click_at(area.x + 20.0, area.y + 10.0);
+    assert_eq!(s.app.effects, [Effect::OpenAddress("https://example.com/guide".into())]);
+    s.app.effects.clear();
+    // Nothing is loaded before the owner agrees, not even by looking.
+    assert!(s.app.has_unloaded_pictures());
+    s.click("Load pictures");
+    s.click("Cancel");
+    assert!(s.app.effects.is_empty() && s.app.has_unloaded_pictures());
+    s.click("Load pictures");
+    s.click("Load");
+    assert_eq!(s.app.effects, [Effect::LoadPictures]);
+    assert_eq!(s.app.pictures_to_load(), ["https://example.com/map.png"]);
+    s.app.picture_loaded("https://example.com/map.png", Some((vec![0xFF0000; 4], 2, 2)));
+    s.draw();
+    assert!(!s.app.has_unloaded_pictures());
+}
+#[test]
+fn the_keys_of_the_reader_work() {
+    let mut s = Stage::new("reader-keys");
+    s.app.set_text("One two. Three four. Five six.", false);
+    s.draw();
+    s.ctrl(key::ENTER);
+    assert_eq!(s.app.activity(), Activity::Preparing);
+    let word = |s: &Stage| s.app.reading.as_ref().and_then(|r| r.word);
+    s.app.reading.as_mut().unwrap().word = Some(0);
+    let alt = |s: &mut Stage, code| s.send(Input { keys: vec![code], alt: true, ..Input::default() });
+    alt(&mut s, key::RIGHT);
+    assert_eq!(word(&s), Some(2));
+    alt(&mut s, key::RIGHT);
+    alt(&mut s, key::RIGHT);
+    assert_eq!(word(&s), Some(4), "the last sentence is the end");
+    alt(&mut s, key::LEFT);
+    assert_eq!(word(&s), Some(2));
+    s.ctrl(key::ENTER);
+    assert_eq!(s.app.activity(), Activity::Paused);
+    s.key(key::F5);
+    assert_eq!(s.app.activity(), Activity::Preparing);
+    s.key(key::ESCAPE);
+    assert_eq!((s.app.activity(), s.app.reading.is_none()), (Activity::Idle, true));
+
+    let size = |s: &Stage| s.app.settings.text_size;
+    s.ctrl(0xBB);
+    s.ctrl(0x6B);
+    assert_eq!(size(&s), 18.0);
+    s.ctrl(0xBD);
+    assert_eq!(size(&s), 17.0);
+    let area = s.node("Text").area;
+    s.mouse = Some((area.x + 50.0, area.y + 50.0));
+    s.send(Input { wheel: -3.0, ctrl: true, ..Input::default() });
+    assert_eq!(size(&s), 18.0);
+    s.ctrl(0x30);
+    assert_eq!(size(&s), 16.0);
+    for (code, page) in [(0x32, Page::Corrections), (0x33, Page::Voice), (0x34, Page::Settings), (0x31, Page::Reader)] {
+        s.ctrl(code);
+        assert_eq!(s.app.page, page);
+    }
+}
+#[test]
+fn double_clicking_a_word_reads_from_there() {
+    let mut s = Stage::new("double");
+    s.app.set_text("One two three four five six", false);
+    s.draw();
+    let area = s.node("Text").area;
+    s.mouse = Some((area.x + 120.0, area.y + 12.0));
+    s.draw();
+    s.send(Input { down: true, pressed: true, clicks: 2, ..Input::default() });
+    let reading = s.app.reading.as_ref().expect("reading began");
+    let word = &reading.document.words[reading.word.unwrap()];
+    assert!(word.source.start > 4 && word.source.end < 27, "{word:?}");
+}
+#[test]
 fn hidden_parts_of_a_long_page_do_not_react() {
     let mut s = Stage::new("hidden");
     s.size(560.0, 440.0, 1.0);

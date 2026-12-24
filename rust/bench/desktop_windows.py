@@ -139,6 +139,16 @@ try:
         user.PostMessageW(menu[0], 0x0100, 0x0D, 0)
     check("Quit really ends the program", until(lambda: app.poll() is not None, 6))
     check("it ends without an error", app.poll() == 0, app.poll())
+    place = (json.loads(settings.read_text(encoding="utf-8")))["window"]
+    app = subprocess.Popen([exe, "--settings", str(settings), "--silent", "--no-integrations"])
+    again = until(lambda: (m := find("Main")) and m[3] and m)
+    check("the window returns to its place", again and list(again[4]) == [place["x"], place["y"], place["x"] + place["width"], place["y"] + place["height"]], (again, place))
+    user.ShowWindow(again[0], 3)
+    time.sleep(0.5)
+    window.picture(again[0]).save(pictures / "maximised.png")
+    user.PostMessageW(again[0], 0x0010, 0, 0)
+    check("without an icon beside the clock, closing ends the program", until(lambda: app.poll() is not None, 6))
+    check("the maximised state is remembered", json.loads(settings.read_text(encoding="utf-8"))["window"] == {**place, "state": "maximized"}, settings.read_text(encoding="utf-8")[:400])
 finally:
     if game and game.poll() is None:
         game.kill()

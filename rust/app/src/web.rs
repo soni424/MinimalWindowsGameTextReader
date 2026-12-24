@@ -15,12 +15,18 @@ fn some(handle: *mut c_void) -> Result<Handle> {
     if handle.is_null() { Err(Error::from_thread()) } else { Ok(Handle(handle)) }
 }
 fn download(address: &str) -> Result<Vec<u8>> {
+    // Windows takes an empty address for one without a known length and would read past its end.
+    if address.len() <= "https://".len() || !address.starts_with("https://") {
+        return Err(windows::Win32::Foundation::E_INVALIDARG.into());
+    }
     let wide: Vec<u16> = address.encode_utf16().collect();
     unsafe {
         let mut parts = URL_COMPONENTS { dwStructSize: size_of::<URL_COMPONENTS>() as u32, dwHostNameLength: u32::MAX, dwUrlPathLength: u32::MAX, dwExtraInfoLength: u32::MAX, ..Default::default() };
         WinHttpCrackUrl(&wide, 0, &mut parts)?;
-        let host = HSTRING::from_wide(std::slice::from_raw_parts(parts.lpszHostName.0, parts.dwHostNameLength as usize));
-        let path = HSTRING::from_wide(std::slice::from_raw_parts(parts.lpszUrlPath.0, (parts.dwUrlPathLength + parts.dwExtraInfoLength) as usize));
+        let text = |start: PWSTR, length: u32| if start.is_null() { HSTRING::new() } else { HSTRING::from_wide(std::slice::from_raw_parts(start.0, length as usize)) };
+        let host = text(parts.lpszHostName, parts.dwHostNameLength);
+        // Path and question part follow each other in the address.
+        let path = text(parts.lpszUrlPath, parts.dwUrlPathLength + parts.dwExtraInfoLength);
         let session = some(WinHttpOpen(w!("Mozilla/5.0"), WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, None, None, 0))?;
         WinHttpSetTimeouts(session.0, 5000, 5000, 8000, 10000)?;
         let connection = some(WinHttpConnect(session.0, &host, parts.nPort, 0))?;
@@ -76,6 +82,16 @@ pub fn picture(address: &str) -> Option<(Vec<u32>, usize, usize)> {
 
 #[cfg(test)]
 mod tests {
+    /// Uses the internet: `cargo test -- --ignored`.
+    #[test]
+    #[ignore]
+    fn a_real_picture_arrives_and_others_do_not() {
+        let (pixels, w, h) = super::picture("https://www.python.org/static/img/python-logo.png").expect("a picture");
+        assert!(w > 50 && h > 20 && pixels.len() == w * h);
+        for bad in ["http://www.python.org/static/img/python-logo.png", "https://www.python.org/no-such-picture.png", "https://www.python.org/", "https://localhost:1/x.png", "https://www.python.org", "https://", "https:///x", "file:///C:/Windows/win.ini", "x", ""] {
+            assert!(super::picture(bad).is_none(), "{bad}");
+        }
+    }
     #[test]
     fn pictures_are_decoded_on_white_and_made_smaller() {
         let _ = unsafe { windows::Win32::System::Com::CoInitializeEx(None, windows::Win32::System::Com::COINIT_MULTITHREADED) };

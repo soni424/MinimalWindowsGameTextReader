@@ -9,18 +9,22 @@ const RUN_NAME: PCWSTR = w!("GameTextReader");
 fn startup_command(program: &Path) -> String {
     format!("\"{}\" --startup", program.display())
 }
-fn startup_entry() -> Option<String> {
+fn entry(name: PCWSTR) -> Option<String> {
     let mut buffer = [0u16; 2048];
     let mut size = size_of_val(&buffer) as u32;
-    let status = unsafe { RegGetValueW(HKEY_CURRENT_USER, RUN, RUN_NAME, RRF_RT_REG_SZ, None, Some(buffer.as_mut_ptr().cast()), Some(&mut size)) };
+    let status = unsafe { RegGetValueW(HKEY_CURRENT_USER, RUN, name, RRF_RT_REG_SZ, None, Some(buffer.as_mut_ptr().cast()), Some(&mut size)) };
     status.is_ok().then(|| String::from_utf16_lossy(&buffer[..(size as usize / 2).saturating_sub(1)]))
 }
 pub fn set_startup(enabled: bool) -> io::Result<()> {
-    let status = if enabled {
-        let command: Vec<u16> = startup_command(&std::env::current_exe()?).encode_utf16().chain([0]).collect();
-        unsafe { RegSetKeyValueW(HKEY_CURRENT_USER, RUN, RUN_NAME, REG_SZ.0, Some(command.as_ptr().cast()), command.len() as u32 * 2) }
+    let program = std::env::current_exe()?;
+    set_entry(RUN_NAME, enabled.then(|| startup_command(&program)).as_deref())
+}
+fn set_entry(name: PCWSTR, command: Option<&str>) -> io::Result<()> {
+    let status = if let Some(command) = command {
+        let command: Vec<u16> = command.encode_utf16().chain([0]).collect();
+        unsafe { RegSetKeyValueW(HKEY_CURRENT_USER, RUN, name, REG_SZ.0, Some(command.as_ptr().cast()), command.len() as u32 * 2) }
     } else {
-        match unsafe { RegDeleteKeyValueW(HKEY_CURRENT_USER, RUN, RUN_NAME) } {
+        match unsafe { RegDeleteKeyValueW(HKEY_CURRENT_USER, RUN, name) } {
             ERROR_FILE_NOT_FOUND => ERROR_SUCCESS,
             other => other,
         }
@@ -37,7 +41,7 @@ pub enum Startup {
     Broken,
 }
 pub fn startup_state() -> Startup {
-    let Some(entry) = startup_entry() else { return Startup::Off };
+    let Some(entry) = entry(RUN_NAME) else { return Startup::Off };
     if std::env::current_exe().is_ok_and(|p| entry.eq_ignore_ascii_case(&startup_command(&p))) {
         return Startup::On;
     }
@@ -107,6 +111,17 @@ pub fn dropped_file(drop: HDROP) -> Option<PathBuf> {
 
 #[cfg(test)]
 mod tests {
+    use super::*;
+    #[test]
+    fn a_startup_entry_can_be_written_read_and_removed() {
+        // Another name than the real one, so the owner's entry stays as it is.
+        let name = w!("GameTextReader.Test");
+        set_entry(name, Some("\"C:\\With space\\é.exe\" --startup")).unwrap();
+        assert_eq!(entry(name).as_deref(), Some("\"C:\\With space\\é.exe\" --startup"));
+        set_entry(name, None).unwrap();
+        assert_eq!(entry(name), None);
+        set_entry(name, None).unwrap(); // nothing to remove is fine
+    }
     #[test]
     fn the_startup_entry_survives_spaces_in_the_path() {
         assert_eq!(super::startup_command(std::path::Path::new(r"D:\Program Files\Game Text Reader\GameTextReader.exe")), r#""D:\Program Files\Game Text Reader\GameTextReader.exe" --startup"#);
