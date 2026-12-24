@@ -444,6 +444,7 @@ impl Ui<'_, '_> {
     /// A panel in the middle of a dimmed window. Returns what `draw` returns; `Escape` is left to it.
     pub fn dialog<T>(&mut self, name: &str, width: f32, height: f32, draw: impl FnOnce(&mut Self, R) -> T) -> T {
         self.above(|ui| {
+            ui.nodes.clear(); // what lies below cannot be used now
             let window = ui.size();
             ui.canvas.fill(&window, Color::new(0).fade(if ui.theme.dark { 0.55 } else { 0.35 }));
             let area = window.center(width.min(window.w - 24.0), height.min(window.h - 24.0));
@@ -527,7 +528,7 @@ pub(super) fn popup(ui: &mut Ui) {
         if !ui.canvas.shows(&row) {
             continue;
         }
-        let own = p.owner.wrapping_add(1000 + n as u64) | 1 << 63;
+        let own = p.entry(n);
         ui.spot(own, &row);
         let over = ui.over(&row);
         if over && item.enabled {

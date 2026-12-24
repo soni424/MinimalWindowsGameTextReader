@@ -8,7 +8,7 @@ use crate::{
     desktop, eyes::Report, log, overlay,
     speech, system::{self, Single}, tray,
     ui::{canvas::Color, text::Fonts, Theme, DARK, LIGHT},
-    views::{self, Caption, Frame, COMPACT_SIZE, TITLE_BAR},
+    views::{self, Caption, Frame, CAPTION_BUTTON, COMPACT_SIZE, TITLE_BAR},
     voice::{self, VoiceInfo},
     web,
     window::{self, Reaction, Surface, DRAW_TIMER},
@@ -96,6 +96,7 @@ struct Shell {
     capturing: Option<(u64, Rect)>,
     /// The message shown last, to notice new ones.
     said: String,
+    logging: bool,
     raise: Vec<QueuedEvents>,
     quitting: bool,
 }
@@ -153,6 +154,11 @@ impl Shell {
             None => unsafe { let _ = KillTimer(Some(window), TICK_TIMER); },
         }
         self.hide_own_windows();
+        if self.app.settings.debug_log != self.logging {
+            self.logging = self.app.settings.debug_log;
+            log::keep(self.logging.then(|| self.app.store.path.with_file_name("ocr_debug.log")));
+            log::note(&format!("Game Text Reader {} ({})", env!("CARGO_PKG_VERSION"), crate::BUILD));
+        }
         if self.app.message.0 != self.said {
             self.said = self.app.message.0.clone();
             log::note(&format!("Status: {}", self.said));
@@ -166,6 +172,9 @@ impl Shell {
     /// Keeps our windows out of a picture that is being taken of the place where they are.
     /// Returns whether a window just disappeared from captures.
     fn hide_own_windows(&mut self) -> bool {
+        if self.capturing.is_none() && self.app.auto.is_none() && !self.main.hidden_from_captures && self.small.as_ref().is_none_or(|s| !s.hidden_from_captures) {
+            return false;
+        }
         let watched = if self.app.auto.is_some() { self.app.area().ok() } else { None };
         let areas: Vec<Rect> = self.capturing.map(|c| c.1).into_iter().chain(watched).collect();
         let mut hidden = false;
@@ -659,7 +668,7 @@ fn hit_test(window: HWND, l: LPARAM) -> u32 {
         let mut client = RECT::default();
         let _ = unsafe { GetClientRect(window, &mut client) };
         let from_right = client.right as f32 / s.main.scale - x;
-        if y >= TITLE_BAR { HTCLIENT } else if (46.0..92.0).contains(&from_right) { HTMAXBUTTON } else if s.main.memory.spot_at(x, y).is_some() { HTCLIENT } else { HTCAPTION }
+        if y >= TITLE_BAR { HTCLIENT } else if (CAPTION_BUTTON..2.0 * CAPTION_BUTTON).contains(&from_right) { HTMAXBUTTON } else if s.main.memory.spot_at(x, y).is_some() { HTCLIENT } else { HTCAPTION }
     }).unwrap_or(HTCLIENT)
 }
 
@@ -793,7 +802,7 @@ unsafe extern "system" fn main_procedure(window: HWND, message: u32, w: WPARAM, 
         }
         WM_SETTINGCHANGE | WM_SYSCOLORCHANGE => carry_out(Effect::ApplyTheme),
         WM_DISPLAYCHANGE => handle(|s| {
-            s.app.eyes.screens_changed();
+            s.app.screens_changed();
             true
         }),
         WM_DROPFILES => {
@@ -947,7 +956,7 @@ pub fn run(options: Options) -> i32 {
     MAIN.store(window.0 as isize, Ordering::Release);
     let main = surface(window, "Game Text Reader");
     let theme = current_theme(app.settings.theme);
-    SHELL.with(|s| *s.borrow_mut() = Some(Shell { app, fonts, theme, animate: true, main, small: None, notice: None, active: false, over_maximize: false, pressed_maximize: false, normal: Some(place), capturing: None, said: "Ready".into(), raise: Vec::new(), quitting: false }));
+    SHELL.with(|s| *s.borrow_mut() = Some(Shell { app, fonts, theme, animate: true, main, small: None, notice: None, active: false, over_maximize: false, pressed_maximize: false, normal: Some(place), capturing: None, said: "Ready".into(), logging: false, raise: Vec::new(), quitting: false }));
     unsafe {
         // Makes Windows ask again for the size of the title bar, which is ours now.
         let _ = SetWindowPos(window, None, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
@@ -961,7 +970,7 @@ pub fn run(options: Options) -> i32 {
             // The switch shows what Windows really does. An entry of a copy that was moved or removed is repaired.
             use system::Startup::*;
             let state = system::startup_state();
-            s.app.settings.start_with_windows = state == On || state == Broken && system::set_startup(true).is_ok();
+            s.app.settings.start_with_windows = state == On || state == Broken && shared && system::set_startup(true).is_ok();
             s.app.other_startup = if let Other(program) = state { Some(program) } else { None };
             false
         });

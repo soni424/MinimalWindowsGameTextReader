@@ -15,6 +15,7 @@ fn main() {
         "voices" => voices(),
         "draw" => draw(Path::new(output)),
         "preview" => preview(data, Path::new(output)),
+        "views" => views(),
         other => panic!("unknown command {other}"),
     };
     if !result.is_null() {
@@ -240,6 +241,37 @@ fn draw(output: &Path) -> Value {
 }
 
 /// Draws a Markdown file as the preview shows it, in both appearances.
+/// How long one picture of each view takes.
+fn views() -> Value {
+    use gtr::{app::{App, Page, Tab}, audio::Output, ui::{canvas::Canvas, text::Fonts, *}, views::*};
+    let folder = std::env::temp_dir().join(format!("gtr-bench-{}", std::process::id()));
+    let mut app = App::new(folder.join("config.json"), &[], Output::Nowhere, true, |_| {}, |_| {});
+    let long = include_str!("../../../core/tests/fixtures/science-sample.md");
+    let fonts = Fonts::new().unwrap();
+    let mut results = serde_json::Map::new();
+    for (w, h, scale) in [(1375usize, 875usize, 1.25f32), (2560, 1400, 1.5)] {
+        let (mut pixels, mut memory) = (vec![0u32; w * h], Memory::default());
+        for (name, page, text, tab) in [("reader", Page::Reader, "Kaelith... you came back.", Tab::Edit), ("reader long text", Page::Reader, long, Tab::Edit), ("reader preview", Page::Reader, long, Tab::Preview), ("corrections", Page::Corrections, "", Tab::Edit), ("voice", Page::Voice, "", Tab::Edit), ("settings", Page::Settings, "", Tab::Edit)] {
+            app.set_text(text, tab == Tab::Preview);
+            app.page = page;
+            let mut times: Vec<f64> = (0..60)
+                .map(|_| {
+                    let clock = Instant::now();
+                    let mut ui = Ui::new(Canvas::new(&mut pixels, w, h, scale), fonts.clone(), DARK, Input::default(), &mut memory, false);
+                    main_window(&mut app, &mut ui, &Frame { maximized: false, active: true, over_maximize: false });
+                    ui.finish();
+                    ms(clock)
+                })
+                .collect();
+            let first = times.remove(0);
+            times.sort_by(f64::total_cmp);
+            println!("{w}x{h} {name}: first {first:.2} ms, median {:.2} ms, p95 {:.2} ms", times[29], times[56]);
+            results.insert(format!("{w}x{h} {name}"), serde_json::json!({ "first_ms": first, "median_ms": times[29], "p95_ms": times[56] }));
+        }
+    }
+    let _ = std::fs::remove_dir_all(folder);
+    serde_json::Value::Object(results)
+}
 fn preview(file: &Path, output: &Path) -> Value {
     use gtr::ui::{canvas::*, rich::Preview, text::Fonts, *};
     let source = std::fs::read_to_string(file).unwrap();

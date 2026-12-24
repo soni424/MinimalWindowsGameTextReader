@@ -7,6 +7,7 @@ use crate::{
 use gtr_core::{corrector::{Rule, Source, Strength}, geometry::friendly_device, settings::{AutoSpeed, Extraction, SpeechMode, Theme, ACTIONS}, speech_text::looks_like_markdown};
 
 pub const TITLE_BAR: f32 = 46.0;
+pub const CAPTION_BUTTON: f32 = 46.0;
 const STATUS_BAR: f32 = 30.0;
 const GAP: f32 = 12.0;
 /// Below this width the side panel becomes a strip above the text.
@@ -28,8 +29,9 @@ pub struct Frame {
 
 pub fn main_window(app: &mut App, ui: &mut Ui, frame: &Frame) -> Option<Caption> {
     let mut area = ui.size();
-    let bar = area.take_top(TITLE_BAR, 0.0);
-    let caption = title_bar(app, ui, bar, frame);
+    let mut bar = area.take_top(TITLE_BAR, 0.0);
+    let corner = bar.take_right(3.0 * CAPTION_BUTTON, 6.0);
+    title_bar(app, ui, bar, frame);
     let status = area.take_bottom(STATUS_BAR, 0.0);
     let inner = area.pad(14.0, 0.0);
     match app.page {
@@ -42,16 +44,15 @@ pub fn main_window(app: &mut App, ui: &mut Ui, frame: &Frame) -> Option<Caption>
     dialogs(app, ui);
     toast(app, ui);
     shortcuts(app, ui);
-    caption
+    ui.always(|ui| caption_buttons(ui, corner, frame))
 }
 
-fn title_bar(app: &mut App, ui: &mut Ui, mut bar: R, frame: &Frame) -> Option<Caption> {
+fn caption_buttons(ui: &mut Ui, mut bar: R, frame: &Frame) -> Option<Caption> {
     let theme = ui.theme;
-    let wide = bar.w;
     let mut result = None;
-    // Caption buttons reach into the corner, so the mouse cannot miss them.
+    // They reach into the corner, so the mouse cannot miss them.
     for (symbol, name, what) in [(icon::CLOSE_WINDOW, "Close", Caption::Close), (if frame.maximized { icon::RESTORE } else { icon::MAXIMIZE }, "Maximize", Caption::Maximize), (icon::MINIMIZE, "Minimize", Caption::Minimize)] {
-        let place = bar.take_right(46.0, 0.0);
+        let place = bar.take_right(CAPTION_BUTTON, 0.0);
         let own = id(("caption", name));
         let keep = ui.memory.focus;
         let t = ui.touch(own, &place, true, Cursor::Arrow);
@@ -69,7 +70,11 @@ fn title_bar(app: &mut App, ui: &mut Ui, mut bar: R, frame: &Frame) -> Option<Ca
             result = Some(what);
         }
     }
-    bar.take_right(6.0, 0.0);
+    result
+}
+fn title_bar(app: &mut App, ui: &mut Ui, mut bar: R, frame: &Frame) {
+    let theme = ui.theme;
+    let wide = ui.size().w;
     let mut tool = |ui: &mut Ui, symbol, name: &str| {
         let place = bar.take_right(34.0, 4.0).center(34.0, 32.0);
         Button::symbol(symbol, name).show(ui, name, &place)
@@ -121,7 +126,6 @@ fn title_bar(app: &mut App, ui: &mut Ui, mut bar: R, frame: &Frame) -> Option<Ca
             ui.again = true;
         }
     }
-    result
 }
 /// The mark of the app: a speech bubble with two lines of text.
 pub fn draw_logo(ui: &mut Ui, r: &R) {
@@ -1204,8 +1208,9 @@ fn current_sentence(app: &App) -> (String, Option<std::ops::Range<u32>>) {
         let w = r.document.words.get(word)?;
         Some((r, r.document.sentences[r.document.sentence_at(w.source.start)]))
     }) else {
-        let text = app.editor.text();
-        return (text.split('\n').find(|l| !l.trim().is_empty()).unwrap_or("").trim().chars().take(300).collect(), None);
+        // Nothing is read: show how the text begins, without formatting when that is known.
+        let text = app.known_document().map_or_else(|| app.editor.text(), |d| d.spoken.clone());
+        return (text.split('\n').find(|l| !l.trim().is_empty()).unwrap_or("").trim().chars().take(200).collect(), None);
     };
     // Spoken text reads better here than the source, which may contain formatting.
     let units: Vec<u16> = r.document.spoken.encode_utf16().skip(span.spoken.start as usize).take((span.spoken.end - span.spoken.start + 1) as usize).collect();

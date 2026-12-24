@@ -280,7 +280,7 @@ fn panel_view(ui: &mut Ui, panel: &R, adjustable: bool, usable: bool) -> Option<
     let mut a = panel.pad(18.0, 14.0);
     ui.heading("Set the capture box", &a.take_top(22.0, 4.0));
     let mut note = a.take_top(18.0, 8.0);
-    ui.note("Drag to draw a new box, move it or pull its sides. Arrow keys move it, with Shift by 10.", Font::ui(12), &mut note, 0.0, theme.muted);
+    ui.note("Drag to draw, move or resize it. Arrow keys move it by 1, with Shift by 10.", Font::ui(12), &mut note, 0.0, theme.muted);
     let mut row = a.take_bottom(32.0, 0.0);
     let save = Button::new(icon::CHECK, "Save box").look(Look::Main).when(usable).hint("Enter");
     let w = save.width(ui);

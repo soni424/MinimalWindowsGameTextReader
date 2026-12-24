@@ -5,6 +5,7 @@
 use crate::{
     audio::Output,
     desktop::{self, Target},
+    log,
     eyes::{Capture, Eyes, Report, Treatment, WatchRequest, Watching},
     speech::{Event, Id as SpeechId, Purpose, Request, Speech},
     ui::{edit::Editor, rich::{Picture, Preview}, text::Font},
@@ -13,7 +14,7 @@ use crate::{
 use gtr_core::{
     auto_read::Say,
     corrector::Rule,
-    geometry::{Area, Rect},
+    geometry::{Area, Monitor, Rect},
     hotkey::{self, Hotkey},
     markdown,
     pixels::Frame,
@@ -172,6 +173,8 @@ pub struct App {
     pub other_startup: Option<String>,
     /// The game that was in front last.
     pub game: Option<String>,
+    /// The connected screens, as of the last change.
+    monitors: Vec<Monitor>,
     pub effects: Vec<Effect>,
     pub no_integrations: bool,
 }
@@ -217,6 +220,7 @@ impl App {
             tray: false,
             other_startup: None,
             game: None,
+            monitors: desktop::monitors(),
             effects: Vec::new(),
             no_integrations,
             settings,
@@ -749,6 +753,7 @@ impl App {
         let current = |id: SpeechId| self.reading.as_ref().is_some_and(|r| r.id == id);
         match event {
             Event::Started(id) if current(id) => {
+                log::note("The voice started");
                 self.reading.as_mut().expect("checked").started = true;
                 if self.message.1 != Mood::Problem {
                     self.message = ("Reading".into(), Mood::Calm);
@@ -785,7 +790,12 @@ impl App {
     // ---- captures ----
 
     pub fn area(&self) -> Result<Rect, String> {
-        self.settings.profile().area.as_ref().ok_or_else(|| "No box is set for this profile yet.".to_string()).and_then(|a| a.resolve(&desktop::monitors()))
+        self.settings.profile().area.as_ref().ok_or_else(|| "No box is set for this profile yet.".to_string()).and_then(|a| a.resolve(&self.monitors))
+    }
+    /// Screens were connected, removed or changed.
+    pub fn screens_changed(&mut self) {
+        self.monitors = desktop::monitors();
+        self.eyes.screens_changed();
     }
     pub fn read_box(&mut self) {
         self.follow_game();
@@ -803,7 +813,7 @@ impl App {
         self.effects.push(Effect::EditArea(self.area().ok()));
     }
     pub fn area_chosen(&mut self, area: Rect) {
-        self.settings.profile_mut().area = Some(Area::new(area, &desktop::monitors()));
+        self.settings.profile_mut().area = Some(Area::new(area, &self.monitors));
         self.say_status("Box saved.", Mood::Good);
         self.changed();
     }
@@ -889,6 +899,7 @@ impl App {
     }
     /// Auto-Read found a new line or more of the current one.
     fn line_appeared(&mut self, capture: Capture, say: Say) {
+        log::note(&format!("Auto-Read found {} letters of {}", say.end - say.start, if say.new_line { "a new line" } else { "the same line" }));
         let (from, to) = (units(&say.text, say.start), units(&say.text, say.end));
         let speaking = self.reading.as_ref().filter(|r| r.automatic).map(|r| r.id);
         if self.editor.text() != say.text {

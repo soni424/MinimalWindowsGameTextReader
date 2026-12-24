@@ -212,3 +212,28 @@ fn idle_mouse_movement_needs_no_drawing() {
     let play = s.node("View: Preview").area;
     assert!(s.memory.cares_about(play.x + 5.0, play.y + 5.0));
 }
+#[test]
+fn the_window_buttons_work_above_a_dialog_and_nothing_else_does() {
+    let mut s = Stage::new("modal");
+    s.app.page = Page::Corrections;
+    s.click("New rule");
+    assert!(s.find("Search").is_none() && s.find("Settings").is_none(), "screen readers only see the dialog");
+    s.click_at(s.window().w * 0.9, s.window().h * 0.9);
+    assert!(s.app.dialog.is_some());
+    s.click("Minimize");
+    assert_eq!(s.caption, Some(Caption::Minimize));
+}
+#[test]
+fn a_screen_reader_can_leave_an_open_menu_and_set_values() {
+    let mut s = Stage::new("reader");
+    s.app.page = Page::Voice;
+    s.click("Voice");
+    assert!(s.memory.popup_open());
+    let settings = s.node("Settings").id;
+    s.send(Input { invoke: Some(settings), ..Input::default() });
+    assert_eq!((s.app.page, s.memory.popup_open()), (Page::Settings, false));
+    let size = s.node("Text size").id;
+    s.send(Input { set: Some((size, gtr::ui::Value::Number(24.0))), ..Input::default() });
+    s.send(Input { set: Some((size, gtr::ui::Value::Step(-1.0))), ..Input::default() });
+    assert_eq!(s.app.settings.text_size, 23.0);
+}

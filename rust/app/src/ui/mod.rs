@@ -194,6 +194,12 @@ impl Item {
         self
     }
 }
+impl Popup {
+    /// The identifier of an entry.
+    fn entry(&self, n: usize) -> Id {
+        self.owner.wrapping_add(1000 + n as u64) | 1 << 63
+    }
+}
 pub(crate) struct Popup {
     owner: Id,
     anchor: R,
@@ -323,6 +329,13 @@ impl<'a, 'p> Ui<'a, 'p> {
         if let Some(id) = input.focus {
             memory.focus = Some(id);
         }
+        // Using a control beside an open menu closes the menu, like a click would.
+        if let (Some(id), Some(p)) = (input.invoke, &memory.popup) {
+            if (0..p.items.len()).all(|n| p.entry(n) != id) {
+                memory.popup = None;
+                memory.top = memory.top.saturating_sub(1);
+            }
+        }
         let mut ui = Ui { canvas, fonts, theme, input, memory, nodes: Vec::new(), cursor: Cursor::Arrow, again: false, wake: None, caret: None, layer: 0, tip: None, step, animate };
         ui.move_focus();
         ui.memory.hot = None;
@@ -362,6 +375,14 @@ impl<'a, 'p> Ui<'a, 'p> {
         self.memory.next_order.clear(); // Tab stays inside
         let result = draw(self);
         self.layer -= 1;
+        result
+    }
+    /// Draws controls that work no matter what lies above them, such as the buttons of the window.
+    pub fn always<T>(&mut self, draw: impl FnOnce(&mut Self) -> T) -> T {
+        let (layer, order) = (std::mem::replace(&mut self.layer, u8::MAX), self.memory.next_order.len());
+        let result = draw(self);
+        self.memory.next_order.truncate(order); // Tab passes them by, as in other windows
+        self.layer = layer;
         result
     }
     pub fn over(&self, area: &R) -> bool {

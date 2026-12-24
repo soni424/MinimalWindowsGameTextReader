@@ -102,6 +102,31 @@ fn dialogs_menus_and_states_can_be_drawn() {
     s.picture("compact-watching");
 }
 #[test]
+fn the_box_overlay_and_notices_can_be_drawn() {
+    // A made-up game scene: a sky, some hills and a dialogue box.
+    let (w, h) = (1600usize, 900usize);
+    let pixel = |x: usize, y: usize| if (240..1360).contains(&x) && (660..840).contains(&y) { [40, 30, 26, 255] } else if y > 520 + (x / 9 % 60) { [70, 120, 60, 255] } else { [(220 - y / 8) as u8, 150, 90, 255] };
+    let mut scene = Frame { width: w, height: h, data: (0..w * h).flat_map(|i| pixel(i % w, i / w)).collect() };
+    let mut pixels: Vec<u32> = scene.data.chunks_exact(4).map(|p| u32::from_le_bytes([p[0], p[1], p[2], 0])).collect();
+    let fonts = gtr::ui::text::Fonts::new().unwrap();
+    let mut canvas = gtr::ui::canvas::Canvas::new(&mut pixels, w, h, 1.0);
+    canvas.text(&fonts, "“The gate opens only once a year. Are you ready?”", gtr::ui::text::Font::ui(26), &gtr::ui::canvas::R::new(280.0, 690.0, 1040.0, 60.0), 0.0, gtr::ui::canvas::Color::new(0xF4F0E4));
+    scene.data = pixels.iter().flat_map(|p| p.to_le_bytes()).collect();
+    for (name, area, adjustable) in [("overlay-box", Some(Rect::new(240, 660, 1360, 840)), true), ("overlay-snippet", None, false), ("overlay-top", Some(Rect::new(300, 10, 1300, 200)), true)] {
+        let drawn = gtr::overlay::drawn(&scene, area, adjustable, 120);
+        assert_eq!(drawn.len(), w * h);
+        if let Some(a) = area {
+            // Inside the box the picture is untouched, outside it is darker.
+            let at = |x: i32, y: i32| y as usize * w + x as usize;
+            assert_eq!(drawn[at(a.left + 30, a.top + 30)], pixels[at(a.left + 30, a.top + 30)]);
+            assert_ne!(drawn[at(20, 450)], pixels[at(20, 450)]);
+        }
+        if let Ok(folder) = std::env::var("GTR_PICTURES") {
+            gtr::image::save(&std::path::Path::new(&folder).join(format!("{name}.png")), &drawn, w, h).unwrap();
+        }
+    }
+}
+#[test]
 fn a_long_formatted_text_can_be_drawn() {
     let mut s = Stage::new("long");
     let source = include_str!("../../core/tests/fixtures/science-sample.md");
