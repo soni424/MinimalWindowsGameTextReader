@@ -117,6 +117,36 @@ public class UiTests
         finally { CloseFixture(window, folder); }
     }
     [Test]
+    public void ReaderControlsFitTrackEmptyTextAndSavePreferences()
+    {
+        EnsureApplication(); var folder = Path.Combine(Path.GetTempPath(), "gtr-polish-test-" + Guid.NewGuid()); Directory.CreateDirectory(folder);
+        var path = Path.Combine(folder, "config.json"); var store = new ConfigStore(path); store.Save(store.Load());
+        var window = new MainWindow(path, true) { Width = 1400, Height = 900 }; window.Show();
+        try
+        {
+            Button Named(string name) => (Button)window.FindName(name);
+            var sidebar = (FrameworkElement)window.FindName("CaptureSidebar"); PumpUntil(() => VisualChildren<Button>(sidebar).All(b => b.Content is StackPanel));
+            foreach (var button in VisualChildren<Button>(sidebar))
+            {
+                var content = (FrameworkElement)button.Content; content.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                Assert.That(content.DesiredSize.Width + button.Padding.Left + button.Padding.Right + 2, Is.LessThanOrEqualTo(button.ActualWidth + .5), ButtonLabel(button) + " must not be clipped.");
+            }
+            window.UpdateLayout();
+            window.SetText("", false); Assert.That(new[] { "PlayButton", "ReadAgainButton", "CopyButton", "ClearButton" }.All(n => !Named(n).IsEnabled), Is.True, "Text actions must be disabled without text.");
+            Assert.That(Named("ResetSpeedButton").IsEnabled, Is.False, "Reset is disabled at 1.0x.");
+            window.SetText("Hello there. This is a test.", false); Assert.That(new[] { "PlayButton", "ReadAgainButton", "CopyButton", "ClearButton" }.All(n => Named(n).IsEnabled), Is.True);
+            ((Slider)window.FindName("ReaderSpeed")).Value = 1.5; Assert.That(Named("ResetSpeedButton").IsEnabled, Is.True);
+            Named("ResetSpeedButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Assert.That(((Slider)window.FindName("ReaderSpeed")).Value, Is.EqualTo(1));
+            typeof(MainWindow).GetMethod("SetReaderFontSize", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(window, [40d]);
+            Assert.That(((ICSharpCode.AvalonEdit.TextEditor)window.FindName("Editor")).FontSize, Is.EqualTo(36), "Text size is clamped."); Assert.That(new ConfigStore(path).Load().ReaderFontSize, Is.EqualTo(36));
+            var terms = (TextBox)window.FindName("ProtectedTerms"); terms.Text = "Xion\r\nYohan"; terms.RaiseEvent(new RoutedEventArgs(UIElement.LostFocusEvent));
+            Assert.That(new ConfigStore(path).Load().Ocr.ProtectedWords, Is.EqualTo(new[] { "Xion", "Yohan" }), "Leaving the protected terms box saves it.");
+            SaveScreenshot(window, "reader-polish.png"); window.Width = 1200; SaveScreenshot(window, "reader-1200.png"); window.Width = 700; SaveScreenshot(window, "reader-narrow.png");
+        }
+        finally { CloseFixture(window, folder); }
+    }
+    private static string ButtonLabel(Button button) => button.Content is StackPanel panel ? panel.Children.OfType<TextBlock>().LastOrDefault()?.Text ?? "" : button.Content?.ToString() ?? "";
+    [Test]
     public void ReplacementRuleCheckboxSavesEnabledState()
     {
         EnsureApplication(); var folder = Path.Combine(Path.GetTempPath(), "gtr-rule-toggle-test-" + Guid.NewGuid()); Directory.CreateDirectory(folder);
@@ -233,6 +263,95 @@ public class UiTests
             var image = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32); image.Render(window); var png = new PngBitmapEncoder(); png.Frames.Add(BitmapFrame.Create(image)); var artifacts = Path.GetFullPath(Path.Combine(TestContext.CurrentContext.WorkDirectory, "ui-artifacts")); Directory.CreateDirectory(artifacts); using var stream = File.Create(Path.Combine(artifacts, "reader-dark.png")); png.Save(stream); TestContext.Out.WriteLine("UI screenshot: " + artifacts);
         }
         finally { Close(window); for (int attempt = 0; attempt < 50; attempt++) { try { Directory.Delete(folder, true); break; } catch (IOException) { var wait = Task.Delay(100); PumpUntil(() => wait.IsCompleted); } } }
+    }
+    [Test]
+    public void PreviewStillPaintsAfterSwitchingTabsAndHidingTheWindow()
+    {
+        EnsureApplication(); var folder = Path.Combine(Path.GetTempPath(), "gtr-paint-test-" + Guid.NewGuid()); Directory.CreateDirectory(folder);
+        var window = new MainWindow(Path.Combine(folder, "config.json"), true) { Left = 40, Top = 40, Width = 1400, Height = 900 }; window.Show(); window.Activate();
+        try
+        {
+            var tabs = (TabControl)window.FindName("DocumentTabs"); var preview = (WebView2CompositionControl)window.FindName("Preview");
+            window.SetText("# Painted heading\n\n" + string.Join("\n\n", Enumerable.Range(1, 30).Select(i => $"- **Item {i}:** visible words on the page.")), true);
+            PumpUntil(() => preview.CoreWebView2 != null && Script(preview, "document.querySelector('h1')?.textContent") == "\"Painted heading\"");
+            // Bright text pixels prove the composition control drew the page, not just its dark background.
+            int Lit() { window.UpdateLayout(); var image = new RenderTargetBitmap(Math.Max(1, (int)preview.ActualWidth), Math.Max(1, (int)preview.ActualHeight), 96, 96, PixelFormats.Pbgra32); image.Render(preview); var pixels = new byte[image.PixelWidth * image.PixelHeight * 4]; image.CopyPixels(pixels, image.PixelWidth * 4, 0); int lit = 0; for (int i = 0; i < pixels.Length; i += 4) if (pixels[i] + pixels[i + 1] + pixels[i + 2] > 450) lit++; return lit; }
+            void Settle(int ms) { var wait = Task.Delay(ms); PumpUntil(() => wait.IsCompleted); }
+            PumpUntil(() => Lit() > 200, 15000);
+            for (int round = 0; round < 8; round++)
+            {
+                tabs.SelectedIndex = 0; Settle(round % 2 == 0 ? 50 : 400);
+                if (round % 3 == 2) { window.Hide(); Settle(300); window.Show(); }
+                tabs.SelectedIndex = 1; Settle(1500);
+                var lit = Lit(); TestContext.Out.WriteLine($"round {round}: lit={lit} visible={preview.IsVisible} size={preview.ActualWidth}x{preview.ActualHeight}");
+                if (lit <= 200) SaveScreenshot(window, $"blank-preview-{round}.png");
+                Assert.That(lit, Is.GreaterThan(200), $"Preview was blank after tab switch round {round}.");
+            }
+            window.WindowState = WindowState.Minimized; Settle(300); window.SetText("# Captured while minimized\n\nMore **words** here.", true); Settle(1500); window.WindowState = WindowState.Normal; Settle(2000);
+            PumpUntil(() => Script(preview, "document.querySelector('h1')?.textContent") == "\"Captured while minimized\""); Assert.That(Lit(), Is.GreaterThan(200), "Preview was blank after restoring from minimized.");
+            var editor = (TextEditor)window.FindName("Editor"); var big = string.Join("\n", Enumerable.Range(1, 146).Select(i => $"- **Line {i}:** a fairly long captured line of text with `code` and words to read aloud."));
+            window.SetText(big, false); Settle(300);
+            for (int round = 0; round < 6; round++)
+            {
+                tabs.SelectedIndex = 0; editor.CaretOffset = editor.Text.Length; editor.TextArea.PerformTextInput(" x"); Settle(round * 150);
+                tabs.SelectedIndex = 1; Settle(2000);
+                var words = Script(preview, "document.querySelectorAll('[data-reader-word-index]').length"); var lit = Lit();
+                TestContext.Out.WriteLine($"edit round {round}: words={words} lit={lit} error='{((TextBlock)window.FindName("PreviewError")).Text}'");
+                if (lit <= 200 || words == "0") SaveScreenshot(window, $"blank-edit-{round}.png");
+                Assert.That(words, Is.Not.EqualTo("0")); Assert.That(lit, Is.GreaterThan(200), $"Preview was blank after edit round {round}.");
+            }
+        }
+        finally { CloseFixture(window, folder); }
+    }
+    [TestCase(true)]
+    [TestCase(false)]
+    public void PreviewPaintsWhenFirstShownFromTheTray(bool minimized)
+    {
+        EnsureApplication(); var folder = Path.Combine(Path.GetTempPath(), "gtr-tray-test-" + Guid.NewGuid()); Directory.CreateDirectory(folder);
+        var window = new MainWindow(Path.Combine(folder, "config.json"), true) { Left = 40, Top = 40, Width = 1400, Height = 900 };
+        var errors = new List<string>(); DispatcherUnhandledExceptionEventHandler swallow = (_, e) => { errors.Add(e.Exception.Message); e.Handled = true; }; Dispatcher.CurrentDispatcher.UnhandledException += swallow; // the app shows these in a message box
+        if (minimized) { window.WindowState = WindowState.Minimized; window.Show(); } else { window.Show(); window.Hide(); }
+        try
+        {
+            var preview = (WebView2CompositionControl)window.FindName("Preview");
+            void Settle(int ms) { var wait = Task.Delay(ms); PumpUntil(() => wait.IsCompleted); }
+            window.SetText("# Tray heading\n\n" + string.Join("\n\n", Enumerable.Range(1, 30).Select(i => $"- **Item {i}:** visible words.")), true); Settle(3000);
+            window.Show(); window.WindowState = WindowState.Normal; window.Activate(); Settle(3000);
+            PumpUntil(() => preview.CoreWebView2 != null && Script(preview, "document.querySelector('h1')?.textContent") == "\"Tray heading\"", 15000);
+            window.UpdateLayout(); var image = new RenderTargetBitmap(Math.Max(1, (int)preview.ActualWidth), Math.Max(1, (int)preview.ActualHeight), 96, 96, PixelFormats.Pbgra32); image.Render(preview); var pixels = new byte[image.PixelWidth * image.PixelHeight * 4]; image.CopyPixels(pixels, image.PixelWidth * 4, 0); int lit = 0; for (int i = 0; i < pixels.Length; i += 4) if (pixels[i] + pixels[i + 1] + pixels[i + 2] > 450) lit++;
+            TestContext.Out.WriteLine($"tray minimized={minimized}: lit={lit} size={preview.ActualWidth}x{preview.ActualHeight}");
+            var tabs = (TabControl)window.FindName("DocumentTabs"); tabs.SelectedIndex = 0; Settle(500); tabs.SelectedIndex = 1; Settle(2000);
+            window.UpdateLayout(); image = new RenderTargetBitmap(Math.Max(1, (int)preview.ActualWidth), Math.Max(1, (int)preview.ActualHeight), 96, 96, PixelFormats.Pbgra32); image.Render(preview); image.CopyPixels(pixels, image.PixelWidth * 4, 0); int lit2 = 0; for (int i = 0; i < pixels.Length; i += 4) if (pixels[i] + pixels[i + 1] + pixels[i + 2] > 450) lit2++;
+            TestContext.Out.WriteLine($"after tab switch: lit={lit2} errors={string.Join(" | ", errors)}");
+            Assert.That(errors, Is.Empty, "Showing the Preview while minimized must not raise an error.");
+            if (lit <= 200) SaveScreenshot(window, $"blank-tray-{minimized}.png");
+            Assert.That(lit, Is.GreaterThan(200), "Preview was blank after the window was first shown.");
+        }
+        finally { Dispatcher.CurrentDispatcher.UnhandledException -= swallow; CloseFixture(window, folder); }
+    }
+    [Test]
+    public void PreviewRebuildsItsSurfaceAfterLosingIt()
+    {
+        // Seen in a long-running app: Preview visible, page rendered, but the control's image had no surface left.
+        EnsureApplication(); var folder = Path.Combine(Path.GetTempPath(), "gtr-surface-test-" + Guid.NewGuid()); Directory.CreateDirectory(folder);
+        var window = new MainWindow(Path.Combine(folder, "config.json"), true) { Left = 40, Top = 40, Width = 1400, Height = 900 }; window.Show();
+        try
+        {
+            var preview = (WebView2CompositionControl)window.FindName("Preview"); var tabs = (TabControl)window.FindName("DocumentTabs");
+            void Settle(int ms) { var wait = Task.Delay(ms); PumpUntil(() => wait.IsCompleted); }
+            int Lit() { window.UpdateLayout(); var image = new RenderTargetBitmap(Math.Max(1, (int)preview.ActualWidth), Math.Max(1, (int)preview.ActualHeight), 96, 96, PixelFormats.Pbgra32); image.Render(preview); var pixels = new byte[image.PixelWidth * image.PixelHeight * 4]; image.CopyPixels(pixels, image.PixelWidth * 4, 0); int lit = 0; for (int i = 0; i < pixels.Length; i += 4) if (pixels[i] + pixels[i + 1] + pixels[i + 2] > 450) lit++; return lit; }
+            window.SetText("# Surface heading\n\n" + string.Join("\n\n", Enumerable.Range(1, 30).Select(i => $"- **Item {i}:** visible words.")), true);
+            PumpUntil(() => preview.CoreWebView2 != null && Script(preview, "document.querySelector('h1')?.textContent") == "\"Surface heading\"", 15000); Settle(1500);
+            Assert.That(Lit(), Is.GreaterThan(200), "Preview should paint before the surface is lost.");
+            ((System.Windows.Controls.Image)preview.Template.FindName("PART_image", preview)).Source = null; Assert.That(Lit(), Is.LessThanOrEqualTo(200), "Dropping the surface should blank the Preview.");
+            tabs.SelectedIndex = 0; Settle(500); tabs.SelectedIndex = 1; Settle(2500);
+            var lost = preview; preview = (WebView2CompositionControl)window.FindName("Preview"); Assert.That(preview, Is.Not.SameAs(lost), "The Preview with no surface should have been replaced."); PumpUntil(() => preview.CoreWebView2 != null && Script(preview, "document.querySelector('h1')?.textContent") == "\"Surface heading\"", 15000); Settle(1500);
+            var lit = Lit(); TestContext.Out.WriteLine($"after losing the surface: lit={lit}");
+            if (lit <= 200) SaveScreenshot(window, "blank-lost-surface.png");
+            Assert.That(lit, Is.GreaterThan(200), "Reopening Preview must rebuild a lost surface.");
+            Assert.That(Script(preview, "document.querySelector('h1')?.textContent"), Is.EqualTo("\"Surface heading\""));
+        }
+        finally { CloseFixture(window, folder); }
     }
     [TestCase(false)]
     [TestCase(true)]

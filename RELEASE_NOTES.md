@@ -1,5 +1,15 @@
 # Game Text Reader 2.0.0-dev — C# development port
 
+## Reader polish
+
+- Keyboard: Ctrl+Enter plays or pauses, F5 reads again, Alt+Left/Right moves by sentence, and Esc stops speech and Auto-Read while something is playing. Tooltips show these keys.
+- Ctrl+mouse wheel, Ctrl+plus/minus and Ctrl+0 change the Reader text size. Preview follows it, and the size is remembered.
+- Drop a .txt or .md file onto the text to open it; Markdown files open in Preview.
+- Copy, Clear and Corrections moved beside the title, so the playback controls fit on one row. Copy confirms in the status bar. Play, Read Again, Copy and Clear are disabled when there is no text, and the speed Reset button is disabled at 1.0×.
+- Stop audio now sits below Auto-Read instead of at the bottom of the sidebar. The profile buttons are no longer clipped.
+- Protected terms save when you leave the box. Deleting a replacement rule asks first; Delete and Enter work in the rule list.
+- Fixed: Esc now cancels the Record shortcut dialog; F5 in Preview no longer blanks the page; closing the window when the tray icon is unavailable now quits instead of leaving no way to exit; "1 lines" now reads "1 line".
+
 ## Faster start
 
 - Play starts after the first sentence is synthesized instead of the whole document; later sentences are synthesized while earlier ones play. With Microsoft Aria (Natural) a 7 KB document now starts in about 1 s instead of 17 s, and longer documents no longer wait longer. Pieces join at sentence ends with about 0.1 s of extra silence.
