@@ -165,3 +165,18 @@ fn names_stay_unique() {
     assert!(s.check_name("my GAME", None).is_err() && s.check_name(" ", None).is_err());
     assert!(s.check_name("my GAME", Some("f681")).is_ok() && s.check_name("Other", None).is_ok());
 }
+
+#[test]
+fn a_new_owner_starts_with_enhanced_recognition_and_an_earlier_one_keeps_standard() {
+    let folder = std::env::temp_dir().join(format!("gtr-first-{}", std::process::id()));
+    std::fs::create_dir_all(&folder).unwrap();
+    let file = folder.join("config.json");
+    assert_eq!(Store::open(file.clone(), &[]).1.current_extraction(), Extraction::Enhanced);
+    let old = folder.join("old.json");
+    std::fs::write(&old, "{\"volume\": 40}").unwrap();
+    let (_, settings, _) = Store::open(file.clone(), &[old.clone()]);
+    assert_eq!((settings.current_extraction(), settings.volume), (Extraction::Standard, 40.0));
+    std::fs::rename(&old, &file).unwrap();
+    assert_eq!(Store::open(file, &[]).1.current_extraction(), Extraction::Standard);
+    std::fs::remove_dir_all(folder).unwrap();
+}

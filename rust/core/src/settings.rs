@@ -393,7 +393,11 @@ impl Store {
                     Settings::default()
                 }
             },
-            Err(e) if e.kind() == io::ErrorKind::NotFound => older_places.iter().find_map(|p| Settings::parse(&fs::read_to_string(p).ok()?).ok()).unwrap_or_default(),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => {
+                let older = older_places.iter().find_map(|p| Settings::parse(&fs::read_to_string(p).ok()?).ok());
+                // Files of earlier versions without this choice mean Standard; a new owner gets the better recognition.
+                older.unwrap_or_else(|| Settings { extraction: Extraction::Enhanced, ..Settings::default() })
+            }
             Err(e) => {
                 store.unreadable = Some(format!("The settings file could not be opened: {e}"));
                 Settings::default()

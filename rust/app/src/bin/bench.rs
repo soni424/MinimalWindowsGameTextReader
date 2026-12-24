@@ -18,6 +18,7 @@ fn main() {
         "views" => views(),
         "unload" => unload(&args[1]),
         "long" => long(),
+        "leak" => leak(data, &args[2], args.get(3).map_or(20, |s| s.parse().unwrap())),
         "soak" => soak(data, args.get(3).map_or(600, |s| s.parse().unwrap())),
         other => panic!("unknown command {other}"),
     };
@@ -244,6 +245,57 @@ fn draw(output: &Path) -> Value {
 }
 
 /// Draws a Markdown file as the preview shows it, in both appearances.
+/// Repeats one part of the work and prints the memory it leaves behind.
+fn leak(data: &Path, part: &str, seconds: u64) -> Value {
+    use gtr::{audio::Output, speech::*, ui::{canvas::{Canvas, Color}, edit::Editor, rich::Preview, text::*, *}};
+    use gtr_core::{settings::SpeechMode, speech_text::prepare};
+    use std::sync::{mpsc, Arc};
+    let frames: Vec<Frame> = std::fs::read_dir(data).unwrap().flatten().filter(|f| f.path().extension().is_some_and(|e| e == "png")).take(40).map(|f| image::load(&f.path()).unwrap()).collect();
+    let engine = ocr::Engine::new().unwrap();
+    let (events, inbox) = mpsc::channel();
+    let speech = Speech::new(Output::Nowhere, move |e| { let _ = events.send(e); });
+    let voices: Vec<String> = voice::list().into_iter().map(|v| v.id).collect();
+    let fonts = Fonts::new().unwrap();
+    let sample = include_str!("../../../core/tests/fixtures/science-sample.md");
+    let (mut pixels, mut memory, mut preview, mut editor) = (vec![0u32; 1375 * 875], Memory::default(), Preview::default(), Editor::new(Font::ui(16)));
+    let (start, mut round, mut next) = (Instant::now(), 0usize, 2);
+    let speak = |voice: &str, round: usize| {
+        let document = Arc::new(prepare(&format!("Line number {round} is spoken now. It is short."), false));
+        speech.say(Request { words: 0..document.words.len(), document, voice: voice.into(), rate: 0, volume: 50.0, speed: 1.0, purpose: Purpose::Capture, mode: SpeechMode::Replace, max_overlap: 2 })
+    };
+    while start.elapsed().as_secs() < seconds {
+        match part {
+            "ocr" => { engine.recognize(&frames[round % frames.len()], true, || false).unwrap(); }
+            "voice" => { speak(&voices[round % voices.len()], round); std::thread::sleep(std::time::Duration::from_millis(250)); }
+            v if v.starts_with("say") => {
+                speak(&voices[v[3..].parse::<usize>().unwrap()], round);
+                // Wait for its first sound, so that every line is really made.
+                while !matches!(inbox.recv_timeout(std::time::Duration::from_secs(5)), Ok(Event::Started(_)) | Err(_)) {}
+            }
+            _ => {
+                let mut ui = Ui::new(Canvas::new(&mut pixels, 1375, 875, 1.25), fonts.clone(), DARK, Input::default(), &mut memory, false);
+                let area = ui.size();
+                if part == "preview" {
+                    let text = format!("Line {round}\n\n{sample}");
+                    preview.set(gtr_core::markdown::parse(&text, &prepare(&text, true)));
+                    preview.show(&mut ui, 1, &area, 16.0);
+                } else {
+                    editor.set_text(&format!("Line {round} \u{1F331} of text\n{sample}"));
+                    editor.show(&mut ui, 1, "x", &area, Some(1));
+                    ui.label(&format!("label {round}"), Font::ui(12), &area, 0.0, Color::new(0));
+                }
+                ui.finish();
+            }
+        }
+        while inbox.try_recv().is_ok() {}
+        round += 1;
+        if start.elapsed().as_secs() >= next {
+            next += (seconds / 6).max(1);
+            println!("{part:8} {round:>7} rounds {}", usage());
+        }
+    }
+    serde_json::Value::Null
+}
 /// Works like an owner in a hurry for many minutes: captures, speech, typing, previews and drawing, all without sound.
 /// Prints memory, handles and threads now and then, which must not keep growing.
 fn soak(data: &Path, seconds: u64) -> Value {

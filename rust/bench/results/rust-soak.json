@@ -1,0 +1,84 @@
+{
+  "rounds": 6753,
+  "read": 6753,
+  "samples": [
+    {
+      "private_mb": 62.8,
+      "handles": 496,
+      "gdi": 0,
+      "user": 6
+    },
+    {
+      "private_mb": 87.7,
+      "handles": 754,
+      "gdi": 0,
+      "user": 7
+    },
+    {
+      "private_mb": 78.8,
+      "handles": 752,
+      "gdi": 0,
+      "user": 7
+    },
+    {
+      "private_mb": 139.5,
+      "handles": 748,
+      "gdi": 0,
+      "user": 7
+    },
+    {
+      "private_mb": 102.3,
+      "handles": 756,
+      "gdi": 0,
+      "user": 7
+    },
+    {
+      "private_mb": 99.5,
+      "handles": 757,
+      "gdi": 0,
+      "user": 7
+    },
+    {
+      "private_mb": 88.0,
+      "handles": 745,
+      "gdi": 0,
+      "user": 7
+    },
+    {
+      "private_mb": 108.2,
+      "handles": 746,
+      "gdi": 0,
+      "user": 7
+    },
+    {
+      "private_mb": 106.6,
+      "handles": 756,
+      "gdi": 0,
+      "user": 8
+    },
+    {
+      "private_mb": 106.9,
+      "handles": 759,
+      "gdi": 0,
+      "user": 8
+    },
+    {
+      "private_mb": 107.5,
+      "handles": 736,
+      "gdi": 0,
+      "user": 7
+    },
+    {
+      "private_mb": 111.0,
+      "handles": 746,
+      "gdi": 0,
+      "user": 7
+    },
+    {
+      "private_mb": 109.8,
+      "handles": 760,
+      "gdi": 0,
+      "user": 7
+    }
+  ]
+}
