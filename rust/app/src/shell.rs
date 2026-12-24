@@ -96,7 +96,6 @@ struct Shell {
     said: String,
     logging: bool,
     raise: Vec<QueuedEvents>,
-    quitting: bool,
 }
 
 thread_local! { static SHELL: RefCell<Option<Shell>> = const { RefCell::new(None) }; }
@@ -370,7 +369,6 @@ fn carry_out(effect: Effect) {
         Effect::Quit => {
             with(|s| {
                 s.remember_place();
-                s.quitting = true;
                 s.app.stop();
                 s.app.effects.clear();
                 s.app.save_now();
@@ -765,6 +763,8 @@ unsafe extern "system" fn main_procedure(window: HWND, message: u32, w: WPARAM, 
             }
             return done;
         }
+        // The box overlay covers the game, so there is nothing to read meanwhile.
+        WM_HOTKEY if overlay::is_open() => return done,
         WM_HOTKEY => {
             log::note(&format!("Shortcut {}", ACTIONS.get(w.0).map_or("?", |a| a.0)));
             handle(|s| {
@@ -925,7 +925,9 @@ pub fn run(options: Options) -> i32 {
     let shared = options.settings.is_none();
     let _single = if shared {
         let Some(single) = Single::claim() else {
-            show_running();
+            if !options.startup {
+                show_running();
+            }
             return 0;
         };
         if !options.no_integrations && !older_version_is_gone(options.startup) {
@@ -958,7 +960,7 @@ pub fn run(options: Options) -> i32 {
     MAIN.store(window.0 as isize, Ordering::Release);
     let main = surface(window, "Game Text Reader");
     let theme = current_theme(app.settings.theme);
-    SHELL.with(|s| *s.borrow_mut() = Some(Shell { app, fonts, theme, animate: true, main, small: None, notice: None, over_maximize: false, pressed_maximize: false, normal: Some(place), capturing: None, said: "Ready".into(), logging: false, raise: Vec::new(), quitting: false }));
+    SHELL.with(|s| *s.borrow_mut() = Some(Shell { app, fonts, theme, animate: true, main, small: None, notice: None, over_maximize: false, pressed_maximize: false, normal: Some(place), capturing: None, said: "Ready".into(), logging: false, raise: Vec::new() }));
     unsafe {
         // Makes Windows ask again for the size of the title bar, which is ours now.
         let _ = SetWindowPos(window, None, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);

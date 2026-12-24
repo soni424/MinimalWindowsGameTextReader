@@ -5,14 +5,14 @@ use gtr::{app::*, eyes::{Capture, Report, Watching}, speech::Event};
 use gtr_core::{corrector::{correct, Options, Rule, Strength}, geometry::{Area, Rect}, pixels::Frame};
 use stage::Stage;
 
-const LINE: &str = "Kaelith... you came back. I didnt think anyone would return to this p1ace after the gates fel1.\nThe old machine still hums beneath the tower, and the c1ock keeps counting down to something none of us understand.";
+const LINE: &str = "Kaelith... you came back. I dont hove much time, and this p1ace fel1 long ago.\nThe old c1ock still hums beneath the tower. Look for the machine ports,  they were sent on Angel.";
 
 fn filled(name: &str) -> Stage {
     let mut s = Stage::new(name);
     let p = s.app.settings.profile_mut();
     p.name = "Honkai: Star Rail".into();
     p.game = Some("StarRail.exe".into());
-    p.area = Some(Area { rect: Rect::new(300, 760, 1620, 980), anchor: None });
+    p.area = Some(Area { rect: Rect::new(200, 500, 1300, 700), anchor: None });
     p.rules.push(Rule { original: "Herta".into(), replacement: "Hertta".into(), ..Default::default() });
     s.app.settings.hotkeys = ["Alt+Z", "Alt+X", "", "Alt+Q", "", ""].map(String::from);
     for (from, to) in [("AAA", "BAA"), ("Kae1ith", "Kaelith"), ("teh", "the"), ("[Skip]", ""), ("BAA", "sheep"), ("Trailblazer", "Trailblazer Stelle")] {

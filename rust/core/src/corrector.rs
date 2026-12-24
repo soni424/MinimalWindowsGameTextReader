@@ -71,6 +71,26 @@ pub struct Correction {
 }
 
 impl Correction {
+    /// Where each change stands: in the raw text, and in the corrected text if it can still be found there.
+    pub fn places(&self) -> Vec<((usize, usize), Option<(usize, usize)>)> {
+        let (mut from, mut to) = (0, 0);
+        self.changes
+            .iter()
+            .map(|c| {
+                let place = (|| {
+                    // The unchanged text between two changes is the same in both.
+                    let gap = self.raw.get(from..c.start)?;
+                    let start = to + gap.len();
+                    let same = self.text.get(to..start) == Some(gap) && self.text.get(start..)?.starts_with(&c.replacement);
+                    same.then_some((start, start + c.replacement.len()))
+                })();
+                if let Some(p) = place {
+                    (from, to) = (c.end, p.1);
+                }
+                ((c.start, c.end), place)
+            })
+            .collect()
+    }
     /// Accepts or dismisses one suggestion. Returns false when it no longer matches the text.
     pub fn review(&mut self, index: usize, accept: bool) -> bool {
         let Some(s) = self.suggestions.get(index).cloned() else { return false };
@@ -218,6 +238,18 @@ static SPLIT_WORD: LazyLock<Regex> = LazyLock::new(|| build(r"\b([a-z]{2,})[-]?\
 static TOKEN: LazyLock<Regex> = LazyLock::new(|| build(r"[A-Za-z]+(?:['’][A-Za-z]+)*", false));
 static BREAK: LazyLock<Regex> = LazyLock::new(|| build(r"[.!?…:;•]|\n\s*\n", false));
 
+/// Words that lost their apostrophe and mean nothing else without it. "Wont", "cant" and "its" are words of their own.
+const CONTRACTIONS: [(&str, &str); 38] = [
+    ("dont", "don't"), ("doesnt", "doesn't"), ("didnt", "didn't"), ("isnt", "isn't"), ("arent", "aren't"), ("wasnt", "wasn't"),
+    ("werent", "weren't"), ("hasnt", "hasn't"), ("havent", "haven't"), ("hadnt", "hadn't"), ("couldnt", "couldn't"),
+    ("wouldnt", "wouldn't"), ("shouldnt", "shouldn't"), ("mustnt", "mustn't"), ("neednt", "needn't"), ("aint", "ain't"),
+    ("im", "I'm"), ("ive", "I've"), ("youre", "you're"), ("youve", "you've"), ("youll", "you'll"), ("youd", "you'd"),
+    ("theyre", "they're"), ("theyve", "they've"), ("theyll", "they'll"), ("theyd", "they'd"), ("weve", "we've"), ("shes", "she's"),
+    ("thats", "that's"), ("theres", "there's"), ("whats", "what's"), ("wheres", "where's"), ("heres", "here's"), ("itll", "it'll"),
+    ("couldve", "could've"), ("wouldve", "would've"), ("shouldve", "should've"), ("yall", "y'all"),
+];
+static CONTRACTED: LazyLock<Regex> = LazyLock::new(|| build(&format!(r"\b(?:{})\b", CONTRACTIONS.map(|c| c.0).join("|")), true));
+
 /// Shapes that game fonts make look alike.
 const CONFUSIONS: [(&str, &str); 14] = [
     ("o", "a"), ("a", "o"), ("l", "i"), ("i", "l"), ("rn", "m"), ("m", "rn"), ("cl", "d"),
@@ -313,6 +345,9 @@ pub fn correct(raw: &str, options: &Options) -> Correction {
     }
     let mut suggestions = Vec::new();
     if options.enabled {
+        // First what stands alone, because the rules about neighbouring words rely on it.
+        let apostrophes = contractions(&text.text, options);
+        apply_all(&mut text, &mut changes, apostrophes);
         let sure = analyze(&text.text, options).into_iter().filter(|c| c.automatic).chain(lost_spaces(&text.text)).chain(digits_in_words(&text.text, options)).collect();
         apply_all(&mut text, &mut changes, sure);
         if options.strength != Strength::Conservative {
@@ -490,6 +525,20 @@ fn letters_like(digit: char) -> &'static str {
         _ => "",
     }
 }
+fn contractions(text: &str, options: &Options) -> Vec<Candidate> {
+    let protected = protected_ranges(text, options);
+    CONTRACTED
+        .find_iter(text)
+        .filter(|m| !text[..m.start()].ends_with(joins_word) && !text[m.end()..].starts_with(joins_word) && !protected.iter().any(|&(c, d)| overlaps(m.start(), m.end(), c, d)))
+        .filter_map(|m| {
+            let full = CONTRACTIONS.iter().find(|c| c.0.eq_ignore_ascii_case(m.as_str()))?.1;
+            // "Im" and "Ive" begin with a capital either way; "IM" may be an abbreviation.
+            let replacement = if full.starts_with('I') { full.to_string() } else { match_case(m.as_str(), full) };
+            let shouted = m.len() < 4 && m.as_str().chars().all(char::is_uppercase);
+            (!shouted).then_some(Candidate { start: m.start(), end: m.end(), replacement, reason: "lost apostrophe", confidence: 0.97, automatic: true })
+        })
+        .collect()
+}
 /// "p1ace", "c10ck": digits inside a word that is common once they are read as the letters they look like.
 fn digits_in_words(text: &str, options: &Options) -> Vec<Candidate> {
     let protected = protected_ranges(text, options);
@@ -633,8 +682,30 @@ mod tests {
         assert_eq!(result.text, result.raw);
     }
     #[test]
+    fn changes_are_found_in_both_texts() {
+        let mut result = run("Yes. I don't hove to go bock. Take o seat.", Strength::Conservative, &[rule("Yes", "Certainly")], &[]);
+        assert_eq!(result.text, "Certainly. I don't have to go back. Take a seat.");
+        let shown = |c: &Correction| c.places().iter().map(|(r, t)| (c.raw[r.0..r.1].to_string(), t.map(|t| c.text[t.0..t.1].to_string()))).collect::<Vec<_>>();
+        let pair = |a: &str, b: &str| (a.to_string(), Some(b.to_string()));
+        assert_eq!(shown(&result), [pair("Yes", "Certainly"), pair("hove", "have"), pair("bock", "back"), pair("o", "a")]);
+        result.undo(1);
+        assert_eq!(shown(&result), [pair("Yes", "Certainly"), pair("bock", "back"), pair("o", "a")]);
+        // Two rules that act on the same word leave one place without a counterpart instead of a wrong one.
+        let chained = run("abc end", Strength::Conservative, &[rule("abc", "de"), rule("de", "fgh")], &[]);
+        assert!(chained.places().iter().all(|p| p.1.is_none_or(|t| ["fgh", "de"].contains(&&chained.text[t.0..t.1]))));
+    }
+    #[test]
     fn a_lost_space_between_sentences_returns() {
         assert_eq!(run("Quiet.Something moved!It is 3.Five e.g.This", Strength::Conservative, &[], &[]).text, "Quiet. Something moved!It is 3.Five e.g.This");
+    }
+    #[test]
+    fn lost_apostrophes_return_only_where_nothing_else_is_meant() {
+        for strength in [Strength::Conservative, Strength::Balanced, Strength::Strong] {
+            assert_eq!(run("I dont hove time. Didnt you know? Im sure theyre here, thats all. DOESNT MATTER.", strength, &[], &[]).text, "I don't have time. Didn't you know? I'm sure they're here, that's all. DOESN'T MATTER.");
+            let words = "He cant and won't. Its colour. We're well. Send an IM. Dont-care, so she’s in. Let's.";
+            assert_eq!(run(words, strength, &[], &[]).text, words.replace("Dont-care", "Don't-care"));
+            assert_eq!(run("Ask Dont.", strength, &[], &["Dont"]).text, "Ask Dont.");
+        }
     }
     #[test]
     fn digits_become_the_letters_they_look_like() {

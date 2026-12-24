@@ -18,6 +18,8 @@ pub struct Events {
     /// A word was double-clicked.
     pub word: Option<usize>,
     pub link: Option<String>,
+    /// Right click: where to open a menu, and the word there.
+    pub menu: Option<((f32, f32), Option<usize>)>,
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -35,7 +37,12 @@ struct Passage {
     links: Vec<(Range<u32>, String)>,
     code: Vec<Range<u32>>,
     formulas: Vec<Formula>,
+    /// The letters, for copying. Formulas are single placeholders in it; `tex` holds their source.
+    text: Vec<u16>,
+    tex: Vec<(u32, String)>,
 }
+/// A place in the text: the piece and the letter in it.
+type Place = (usize, u32);
 enum Piece {
     Passage(Passage),
     /// A tinted panel behind code.
@@ -64,7 +71,10 @@ impl Piece {
 pub struct Preview {
     rich: Rich,
     pieces: Vec<Piece>,
+    /// How many blocks have been laid out and where they end. Long texts are laid out bit by bit.
+    done: usize,
     height: f32,
+    sections: usize,
     /// Width, text size and appearance the pieces were made for.
     made_for: Option<(f32, f32, bool)>,
     /// Sections the owner opened or closed, by their position in the text.
@@ -75,11 +85,62 @@ pub struct Preview {
     mark: Option<usize>,
     reveal: bool,
     look_around: Option<Instant>,
+    /// Everything as plain text, for screen readers.
+    plain: String,
+    /// Where selecting began and where it is now.
+    selection: Option<(Place, Place)>,
+    selecting: bool,
 }
 impl Preview {
     pub fn set(&mut self, rich: Rich) {
-        self.pictures = vec![Picture::Waiting; rich.images.len()];
-        *self = Preview { pictures: std::mem::take(&mut self.pictures), rich, ..Default::default() };
+        let plain = gtr_core::markdown::texts(&rich.blocks).iter().map(|t| t.text.as_str()).collect::<Vec<_>>().join("\n");
+        *self = Preview { pictures: vec![Picture::Waiting; rich.images.len()], rich, plain, ..Default::default() };
+    }
+    /// The letter nearest to a point.
+    fn place_at(&self, x: f32, y: f32) -> Option<Place> {
+        let distance = |low: f32, size: f32, v: f32| (low - v).max(v - low - size).max(0.0);
+        let passages = self.pieces.iter().enumerate().filter_map(|(i, p)| if let Piece::Passage(p) = p { Some((i, p)) } else { None });
+        let (i, p) = passages.min_by(|(_, a), (_, b)| {
+            let far = |p: &Passage| (distance(p.at.1, p.size.1, y), distance(p.at.0, p.size.0, x));
+            far(a).0.total_cmp(&far(b).0).then(far(a).1.total_cmp(&far(b).1))
+        })?;
+        Some((i, p.layout.at(x - p.at.0, y - p.at.1)))
+    }
+    /// The selected letters of a piece.
+    fn selected_in(&self, i: usize, length: u32) -> Range<u32> {
+        let Some((a, b)) = self.selection.map(|(a, b)| (a.min(b), a.max(b))) else { return 0..0 };
+        let start = if i < a.0 { length } else if i == a.0 { a.1 } else { 0 };
+        let end = if i > b.0 { 0 } else if i == b.0 { b.1 } else { length };
+        start..end.max(start)
+    }
+    pub fn has_selection(&self) -> bool {
+        self.selection.is_some_and(|(a, b)| a != b)
+    }
+    pub fn select_all(&mut self) {
+        self.selection = Some(((0, 0), (usize::MAX, 0)));
+    }
+    pub fn selected_text(&self) -> String {
+        let mut lines = Vec::new();
+        for (i, piece) in self.pieces.iter().enumerate() {
+            let Piece::Passage(p) = piece else { continue };
+            let part = self.selected_in(i, p.text.len() as u32);
+            if part.is_empty() {
+                continue;
+            }
+            let mut line = String::new();
+            let mut from = part.start;
+            for (at, tex) in p.tex.iter().filter(|t| part.contains(&t.0)) {
+                line += &String::from_utf16_lossy(&p.text[from as usize..*at as usize]);
+                line += &format!("${tex}$");
+                from = at + 1;
+            }
+            line += &String::from_utf16_lossy(&p.text[from as usize..part.end as usize]);
+            lines.push(line);
+        }
+        lines.join("\n")
+    }
+    pub fn copy(&self) -> bool {
+        self.has_selection() && crate::clipboard::write(&self.selected_text())
     }
     pub fn image_count(&self) -> usize {
         self.rich.images.len()
@@ -104,16 +165,30 @@ impl Preview {
     pub fn forget_layouts(&mut self) {
         self.pieces = Vec::new();
         self.places = HashMap::new();
+        self.selection = None; // it names pieces
+        (self.done, self.height, self.sections) = (0, 0.0, 0);
         self.made_for = None;
     }
 
-    fn build(&mut self, fonts: &Fonts, width: f32, size: f32, theme: &Theme) {
-        let mut b = Builder { fonts, size, theme, pieces: Vec::new(), toggled: &self.toggled, pictures: &self.pictures, section: 0 };
-        let rich = std::mem::take(&mut self.rich);
-        self.height = b.blocks(&rich.blocks, 0.0, width, 0.0) + 12.0;
-        self.pieces = b.pieces;
-        self.rich = rich;
-        self.places = self.pieces.iter().enumerate().flat_map(|(i, p)| if let Piece::Passage(p) = p { p.words.iter().map(|(r, w)| (*w, (i, r.clone()))).collect() } else { Vec::new() }).collect();
+    /// Lays out more blocks: at least down to `needed`, and further while there is time.
+    fn build(&mut self, fonts: &Fonts, width: f32, size: f32, theme: &Theme, needed: f32) {
+        let clock = Instant::now();
+        let first = self.pieces.len();
+        let mut b = Builder { fonts, size, theme, pieces: std::mem::take(&mut self.pieces), toggled: &self.toggled, pictures: &self.pictures, section: self.sections };
+        while let Some(block) = self.rich.blocks.get(self.done) {
+            if self.height > needed && clock.elapsed() > Duration::from_millis(10) {
+                break;
+            }
+            let gap = b.gap(self.done.checked_sub(1).map(|p| &self.rich.blocks[p]), block);
+            self.height = b.block(block, 0.0, width, self.height + gap);
+            self.done += 1;
+        }
+        (self.pieces, self.sections) = (b.pieces, b.section);
+        for (i, p) in self.pieces.iter().enumerate().skip(first) {
+            if let Piece::Passage(p) = p {
+                self.places.extend(p.words.iter().map(|(r, w)| (*w, (i, r.clone()))));
+            }
+        }
     }
 
     pub fn show(&mut self, ui: &mut Ui, id_: Id, area: &R, size: f32) -> Events {
@@ -121,11 +196,18 @@ impl Preview {
         let theme = ui.theme;
         let wanted = (area.w - 14.0, size, theme.dark);
         if self.made_for != Some(wanted) {
-            let fonts = ui.fonts.clone();
-            self.build(&fonts, wanted.0, size, &theme);
+            self.forget_layouts();
             self.made_for = Some(wanted);
             self.reveal = self.mark.is_some();
         }
+        if self.done < self.rich.blocks.len() {
+            let fonts = ui.fonts.clone();
+            let needed = ui.scrolled(id_) + 2.0 * area.h;
+            self.build(&fonts, wanted.0, size, &theme, needed);
+            ui.keep_moving();
+        }
+        let all_made = self.done == self.rich.blocks.len();
+        let full = self.height + if all_made { 12.0 } else { area.h };
         if ui.over(area) && ui.input.wheel != 0.0 {
             self.look_around = Some(Instant::now());
         }
@@ -134,12 +216,14 @@ impl Preview {
             for (code, by) in [(key::DOWN, 48.0), (key::UP, -48.0), (key::PAGE_DOWN, area.h * 0.9), (key::PAGE_UP, -area.h * 0.9), (key::HOME, -1e9), (key::END, 1e9)] {
                 if ui.key(code) {
                     let now = ui.scrolled(id_);
-                    ui.scroll_to(id_, (now + by).min(self.height), !ui.animate);
+                    ui.scroll_to(id_, (now + by).min(full), !ui.animate);
                     self.look_around = Some(Instant::now());
                 }
             }
         }
-        if std::mem::take(&mut self.reveal) && self.look_around.is_none_or(|t| t.elapsed() > Duration::from_secs(4)) {
+        // A word further down waits until its place is known.
+        let known = self.mark.is_some_and(|m| self.places.contains_key(&m));
+        if (known || all_made) && std::mem::take(&mut self.reveal) && self.look_around.is_none_or(|t| t.elapsed() > Duration::from_secs(4)) {
             if let Some((piece, range)) = self.mark.and_then(|m| self.places.get(&m)) {
                 if let Piece::Passage(p) = &self.pieces[*piece] {
                     if let Some(a) = p.layout.areas(range).first() {
@@ -154,7 +238,34 @@ impl Preview {
                 }
             }
         }
-        let offset = ui.scroll_bar(id_, area, self.height);
+        if t.focused && ui.input.ctrl && !ui.input.alt {
+            if ui.key(0x41) {
+                self.select_all();
+            }
+            if ui.key(0x43) {
+                self.copy();
+            }
+        }
+        if let Some((mx, my)) = ui.input.mouse {
+            let place = self.place_at(mx - area.x, my - area.y + ui.scrolled(id_));
+            if t.over && ui.input.pressed && ui.input.clicks < 2 {
+                self.selecting = true;
+                self.selection = place.map(|p| (p, p));
+            } else if self.selecting && ui.input.down {
+                self.selection = self.selection.zip(place).map(|((from, _), to)| (from, to));
+                // Beyond the edge the text follows.
+                let beyond = (my - area.bottom()).max(0.0) - (area.y - my).max(0.0);
+                if beyond != 0.0 {
+                    let goal = ui.scrolled(id_) + beyond.clamp(-60.0, 60.0) * 0.5;
+                    ui.scroll_to(id_, goal, true);
+                    ui.keep_moving();
+                }
+            }
+        }
+        if !ui.input.down {
+            self.selecting = false;
+        }
+        let offset = ui.scroll_bar(id_, area, full);
         let (ox, oy) = (area.x, area.y - offset);
         let old = ui.canvas.clip(area);
         let fonts = ui.fonts.clone();
@@ -210,6 +321,12 @@ impl Preview {
                     for a in p.code.iter().flat_map(|r| p.layout.areas(r)) {
                         ui.canvas.round(&R::new(x + a.x - 2.0, y + a.y + 1.0, a.w + 4.0, a.h - 2.0), 4.0, theme.text.fade(0.09));
                     }
+                    let chosen = self.selected_in(i, p.text.len() as u32);
+                    if !chosen.is_empty() {
+                        for a in p.layout.areas(&chosen) {
+                            ui.canvas.fill(&R::new(x + a.x, y + a.y, a.w, a.h), theme.accent.fade(0.35));
+                        }
+                    }
                     let color = match p.ink { Ink::Text | Ink::Strong => theme.text, Ink::Muted => theme.muted };
                     for (n, gx, gy) in ui.canvas.draw(&fonts, &p.layout, x, y, color, false) {
                         if let Some(f) = p.formulas.get(n) {
@@ -234,12 +351,16 @@ impl Preview {
                         let own = id(("link", i, link.0.start));
                         (ui.cursor, ui.memory.hot) = (Cursor::Hand, Some(own));
                         ui.tip(own, &R::new(mx, my, 1.0, 14.0), &link.1);
-                        if t.clicked && ui.input.clicks < 2 {
+                        if t.clicked && ui.input.clicks < 2 && !self.has_selection() {
                             events.link = Some(link.1.clone());
                         }
                     }
+                    let word = || p.words.iter().find(|w| w.0.start <= at && at <= w.0.end).map(|w| w.1);
                     if ui.input.pressed && ui.input.clicks == 2 {
-                        events.word = p.words.iter().find(|w| w.0.start <= at && at <= w.0.end).map(|w| w.1);
+                        events.word = word();
+                    }
+                    if ui.input.right_pressed {
+                        events.menu = Some(((mx, my), word()));
                     }
                 }
             }
@@ -253,8 +374,10 @@ impl Preview {
         if ui.shows_focus(t.focused) {
             ui.focus_ring(&area.inset(-4.0), 8.0);
         }
-        let words: String = gtr_core::markdown::texts(&self.rich.blocks).iter().map(|t| t.text.as_str()).collect::<Vec<_>>().join("\n");
-        ui.describe(Node { id: id_, role: Role::Document, name: "Preview".into(), value: Some(words), area: *area, enabled: true, focusable: true, on: None, number: None });
+        if let (true, true, None, Some(at)) = (t.over, ui.input.right_pressed, &events.menu, ui.input.mouse) {
+            events.menu = Some((at, None));
+        }
+        ui.describe(Node { id: id_, role: Role::Document, name: "Preview".into(), value: Some(self.plain.clone()), area: *area, enabled: true, focusable: true, on: None, number: None });
         events
     }
 }
@@ -271,18 +394,23 @@ struct Builder<'a> {
 impl Builder<'_> {
     /// Places blocks one below the other from `y` on and returns where they end.
     fn blocks(&mut self, blocks: &[Block], x: f32, width: f32, y: f32) -> f32 {
-        let (mut y, s) = (y, self.size);
+        let mut y = y;
         for (i, block) in blocks.iter().enumerate() {
-            let gap = match (i.checked_sub(1).map(|p| &blocks[p]), block) {
-                (None, _) => 0.0,
-                (Some(_), Block::Heading(..)) => s * 1.25,
-                (Some(Block::Heading(..)), _) => s * 0.45,
-                (Some(Block::Item { .. }), Block::Item { .. }) => s * 0.3,
-                _ => s * 0.75,
-            };
+            let gap = self.gap(i.checked_sub(1).map(|p| &blocks[p]), block);
             y = self.block(block, x, width.max(60.0), y + gap);
         }
         y
+    }
+    /// The space between two blocks.
+    fn gap(&self, before: Option<&Block>, block: &Block) -> f32 {
+        let s = self.size;
+        match (before, block) {
+            (None, _) => 0.0,
+            (Some(_), Block::Heading(..)) => s * 1.25,
+            (Some(Block::Heading(..)), _) => s * 0.45,
+            (Some(Block::Item { .. }), Block::Item { .. }) => s * 0.3,
+            _ => s * 0.75,
+        }
     }
     fn block(&mut self, block: &Block, x: f32, width: f32, y: f32) -> f32 {
         let s = self.size;
@@ -321,7 +449,7 @@ impl Builder<'_> {
                 let layout = Rc::new(self.fonts.layout(&units, Font::sized(s * 0.86).with(Family::Mono), width - s * 1.8, Flow::Wrap));
                 let size = layout.size();
                 self.pieces.push(Piece::Panel(R::new(x, y, width, size.1 + s * 1.4)));
-                self.pieces.push(Piece::Passage(Passage { layout, at: (x + s * 0.9, y + s * 0.7), size, ink: Ink::Text, words: vec![], links: vec![], code: vec![], formulas: vec![] }));
+                self.pieces.push(Piece::Passage(Passage { layout, at: (x + s * 0.9, y + s * 0.7), size, ink: Ink::Text, words: vec![], links: vec![], code: vec![], formulas: vec![], text: units, tex: vec![] }));
                 y + size.1 + s * 1.4
             }
             Block::Rule => {
@@ -448,7 +576,7 @@ impl Builder<'_> {
         }
         layout.align(match align { Align::Left => 0.0, Align::Center => 0.5, Align::Right => 1.0 });
         let h = layout.size().1;
-        self.pieces.push(Piece::Passage(Passage { layout: Rc::new(layout), at: (x, y), size: (width, h), ink, words: t.words.clone(), links: t.links.clone(), code, formulas }));
+        self.pieces.push(Piece::Passage(Passage { layout: Rc::new(layout), at: (x, y), size: (width, h), ink, words: t.words.clone(), links: t.links.clone(), code, formulas, text: units, tex: t.formulas.clone() }));
         y + h
     }
 }

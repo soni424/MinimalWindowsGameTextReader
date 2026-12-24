@@ -17,6 +17,7 @@ fn main() {
         "preview" => preview(data, Path::new(output)),
         "views" => views(),
         "unload" => unload(&args[1]),
+        "long" => long(),
         other => panic!("unknown command {other}"),
     };
     if !result.is_null() {
@@ -242,6 +243,39 @@ fn draw(output: &Path) -> Value {
 }
 
 /// Draws a Markdown file as the preview shows it, in both appearances.
+/// What the window thread has to do for long texts.
+fn long() -> Value {
+    use gtr::{app::{App, Tab}, audio::Output, ui::{canvas::Canvas, text::Fonts, *}, views::*};
+    let folder = std::env::temp_dir().join(format!("gtr-bench-{}", std::process::id()));
+    let mut app = App::new(folder.join("config.json"), &[], Output::Nowhere, true, |_| {}, |_| {});
+    let fonts = Fonts::new().unwrap();
+    let sample = include_str!("../../../core/tests/fixtures/science-sample.md");
+    let (w, h) = (1375usize, 875usize);
+    let (mut pixels, mut memory) = (vec![0u32; w * h], Memory::default());
+    for copies in [1, 15, 150, 740] {
+        let text = sample.repeat(copies);
+        print!("{:>9} bytes: ", text.len());
+        let mut step = |what: &str, app: &mut App, act: &dyn Fn(&mut App), input: Input| {
+            let clock = Instant::now();
+            act(app);
+            let acted = ms(clock);
+            let clock = Instant::now();
+            let mut ui = Ui::new(Canvas::new(&mut pixels, w, h, 1.25), fonts.clone(), DARK, input, &mut memory, false);
+            main_window(app, &mut ui, &Frame { maximized: false, active: true, over_maximize: false });
+            ui.finish();
+            print!("{what} {acted:.1}+{:.1} ms  ", ms(clock));
+        };
+        step("open", &mut app, &|a| a.set_text(&text, false), Input::default());
+        step("draw", &mut app, &|_| {}, Input::default());
+        step("type", &mut app, &|a| { a.editor.replace(500..500, "x"); a.text_edited() }, Input::default());
+        step("play", &mut app, &|a| { a.document(); }, Input::default());
+        step("preview", &mut app, &|a| a.show_tab(Tab::Preview), Input::default());
+        step("draw preview", &mut app, &|_| {}, Input::default());
+        println!();
+    }
+    let _ = std::fs::remove_dir_all(folder);
+    serde_json::Value::Null
+}
 /// Loads a voice, lets it go and loads it again, pausing so the memory can be read from outside.
 fn unload(id: &str) -> Value {
     let speech = gtr::speech::Speech::new(gtr::audio::Output::Nowhere, |_| {});

@@ -149,6 +149,8 @@ pub struct App {
     pub tab: Tab,
     pub editor: Editor,
     pub preview: Preview,
+    /// The word under the last right click in the preview.
+    pub menu_word: Option<usize>,
     markdown: bool,
     /// The text as it would be spoken, for the current contents.
     document: Option<Arc<Document>>,
@@ -213,6 +215,7 @@ impl App {
             tab: Tab::Edit,
             editor,
             preview: Preview::default(),
+            menu_word: None,
             markdown: false,
             document: None,
             preview_ready: false,

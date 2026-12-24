@@ -177,6 +177,52 @@ fn text_is_typed_cleared_and_brought_back() {
     assert_eq!(s.app.tab, Tab::Edit);
 }
 #[test]
+fn text_in_the_preview_can_be_selected_read_and_copied() {
+    let mut s = Stage::new("select");
+    s.app.set_text("# The gate\n\nIt opens **once** a year, at $x^2$ o'clock.\n\n- first\n- second", true);
+    s.size(1100.0, 700.0, 1.0);
+    s.draw();
+    let area = s.node("Preview").area;
+    s.mouse = Some((area.x + 1.0, area.y + 4.0));
+    s.draw();
+    s.send(Input { down: true, pressed: true, clicks: 1, ..Input::default() });
+    assert!(!s.app.preview.has_selection());
+    s.mouse = Some((area.x + 700.0, area.bottom() - 8.0));
+    s.send(Input { down: true, ..Input::default() });
+    s.send(Input { released: true, ..Input::default() });
+    assert_eq!(s.app.preview.selected_text(), "The gate\nIt opens once a year, at $x^2$ o'clock.\nfirst\nsecond");
+    // A plain click removes the selection.
+    s.click_at(area.x + 300.0, area.bottom() - 20.0);
+    assert!(!s.app.preview.has_selection());
+    s.ctrl(b'A' as u16);
+    assert!(s.app.preview.selected_text().starts_with("The gate\nIt opens"));
+    // The menu reads from the word under the mouse.
+    s.mouse = Some((area.x + 40.0, area.y + 62.0));
+    s.send(Input { right_pressed: true, ..Input::default() });
+    assert!(s.memory.popup_open());
+    s.click("Read from here");
+    let reading = s.app.reading.as_ref().expect("reading began");
+    assert_eq!(reading.document.words[reading.word.unwrap()].source.start, 15, "“opens”");
+}
+#[test]
+fn the_menu_of_the_text_turns_a_word_into_a_rule() {
+    let mut s = Stage::new("menu");
+    s.app.set_text("Kae1ith waits. Kae1ith sleeps.", false);
+    s.draw();
+    let area = s.node("Text").area;
+    s.mouse = Some((area.x + 20.0, area.y + 10.0));
+    s.send(Input { right_pressed: true, ..Input::default() });
+    s.click("Replace this word…");
+    s.write("Kaelith");
+    s.key(key::ENTER);
+    assert_eq!(s.app.editor.text(), "Kaelith waits. Kae1ith sleeps.", "only this one changes now");
+    assert_eq!(s.app.settings.rules[0].original, "Kae1ith");
+    s.mouse = Some((area.x + 20.0, area.y + 10.0));
+    s.send(Input { right_pressed: true, ..Input::default() });
+    s.click("Never change this word");
+    assert_eq!(s.app.settings.protected, ["Kaelith"]);
+}
+#[test]
 fn hidden_parts_of_a_long_page_do_not_react() {
     let mut s = Stage::new("hidden");
     s.size(560.0, 440.0, 1.0);

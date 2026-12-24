@@ -429,6 +429,21 @@ fn text_card(app: &mut App, ui: &mut Ui, area: R) {
         if let Some(link) = events.link {
             app.effects.push(Effect::OpenAddress(link));
         }
+        let own = id("preview menu");
+        if let Some(((x, y), word)) = events.menu {
+            app.menu_word = word;
+            ui.open_menu(own, R::new(x, y - 4.0, 1.0, 1.0), vec![
+                Item::new("Copy").icon(icon::COPY).hint("Ctrl+C").when(app.preview.has_selection()),
+                Item::new("Select all").icon(icon::SELECT_ALL).hint("Ctrl+A"),
+                Item::new("Read from here").icon(icon::PLAY).when(word.is_some()).divided(),
+            ], false);
+        }
+        match ui.picked(own) {
+            Some(0) => { app.preview.copy(); }
+            Some(1) => app.preview.select_all(),
+            Some(2) => app.read_from(app.menu_word.unwrap_or(0)),
+            _ => {}
+        }
     }
     if ui.over(&text) && ui.input.ctrl && ui.input.wheel != 0.0 {
         let step = if ui.input.wheel < 0.0 { 1.0 } else { -1.0 };
@@ -774,9 +789,12 @@ fn capture_card(app: &mut App, ui: &mut Ui, card: R) {
     ui.scroll_area("compare", &a.clone(), |ui, mut p| {
         let top = p.y;
         p.w -= 12.0;
-        for (name, text) in [("Recognised", &c.raw), ("Shown", &c.text)] {
+        let places = c.places();
+        let old = places.iter().map(|(r, _)| (r.0..r.1, theme.bad)).collect::<Vec<_>>();
+        let new = places.iter().filter_map(|(_, t)| t.map(|t| (t.0..t.1, theme.good))).chain(c.suggestions.iter().map(|s| (s.start..s.end, theme.warn))).collect::<Vec<_>>();
+        for (name, text, marks) in [("Recognised", &c.raw, old), ("Shown and read", &c.text, new)] {
             ui.label(name, SMALL.bold(), &p.take_top(18.0, 2.0), 0.0, theme.muted);
-            ui.note(text, Font::ui(13), &mut p, 10.0, theme.text);
+            ui.marked_note(text, Font::ui(13), &mut p, 10.0, theme.text, &marks);
         }
         ui.note(&format!("Read in {:.0} ms, {} pass{}", capture.capture_ms + capture.ocr_ms, capture.passes, if capture.passes == 1 { "" } else { "es" }), SMALL, &mut p, 0.0, theme.muted);
         p.y - top

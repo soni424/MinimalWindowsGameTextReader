@@ -208,6 +208,8 @@ pub(crate) struct Popup {
     scroll: f32,
     /// At least as wide as the control it belongs to.
     wide: bool,
+    /// Opened by the click that is being handled, which must not close it again.
+    fresh: bool,
 }
 
 #[derive(Default)]
@@ -497,7 +499,7 @@ impl<'a, 'p> Ui<'a, 'p> {
     /// Opens a menu. The choice arrives through [`Ui::picked`] in the next drawing.
     pub fn open_menu(&mut self, owner: Id, anchor: R, items: Vec<Item>, wide: bool) {
         let marked = items.iter().position(|i| i.chosen);
-        self.memory.popup = Some(Popup { owner, anchor, items, marked, scroll: 0.0, wide });
+        self.memory.popup = Some(Popup { owner, anchor, items, marked, scroll: 0.0, wide, fresh: true });
         self.again = true;
     }
     pub fn menu_is_open(&self, owner: Id) -> bool {

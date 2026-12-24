@@ -133,7 +133,7 @@ impl<'a> Button<'a> {
         let mut inner = area.pad(if self.label.is_empty() { 0.0 } else { 13.0 }, 0.0);
         let fonts = ui.fonts.clone();
         if self.label.is_empty() {
-            ui.canvas.text(&fonts, self.icon, Font::icon(16), area, 0.5, ink.fade(dim));
+            ui.icon(self.icon, 16, area, ink.fade(dim));
         } else {
             if !self.hint.is_empty() {
                 let hint = inner.take_right(fonts.width(self.hint, SMALL), 8.0);
@@ -146,7 +146,7 @@ impl<'a> Button<'a> {
             }
             if !self.icon.is_empty() {
                 let place = inner.take_left(16.0, 8.0);
-                ui.canvas.text(&fonts, self.icon, Font::icon(16), &place, 0.5, ink.fade(dim));
+                ui.icon(self.icon, 16, &place, ink.fade(dim));
             }
             ui.canvas.text(&fonts, self.label, STRONG, &inner, 0.0, ink.fade(dim));
         }
@@ -171,6 +171,11 @@ impl Ui<'_, '_> {
         w
     }
     pub fn icon(&mut self, symbol: &str, size: u16, area: &R, color: Color) {
+        if symbol == icon::STOP {
+            // The icon font of Windows 10 lacks this one.
+            let side = f32::from(size) * 0.72;
+            return self.canvas.round(&area.center(side, side), side * 0.17, color);
+        }
         let fonts = self.fonts.clone();
         self.canvas.text(&fonts, symbol, Font::icon(size), area, 0.5, color);
     }
@@ -179,6 +184,24 @@ impl Ui<'_, '_> {
         let fonts = self.fonts.clone();
         let h = self.canvas.paragraph(&fonts, text, font, area, color).ceil();
         let place = area.take_top(h, gap);
+        self.describe(Node { id: id((text, place.x as i32, place.y as i32)), role: Role::Label, name: text.into(), value: None, area: place, enabled: true, focusable: false, on: None, number: None });
+    }
+    /// Like `note`, with some parts (as byte ranges) in other colours.
+    pub fn marked_note(&mut self, text: &str, font: Font, area: &mut R, gap: f32, color: Color, marks: &[(std::ops::Range<usize>, Color)]) {
+        let (fonts, theme) = (self.fonts.clone(), self.theme);
+        let units: Vec<u16> = text.encode_utf16().collect();
+        let layout = fonts.layout(&units, font, area.w, Flow::Wrap);
+        let place = area.take_top(layout.size().1.ceil(), gap);
+        for (range, ink) in marks {
+            let Some(before) = text.get(..range.start) else { continue };
+            let start = before.encode_utf16().count() as u32;
+            let part = start..start + text.get(range.clone()).map_or(0, |t| t.encode_utf16().count() as u32);
+            layout.set_color(&part, *ink);
+            for a in layout.areas(&part) {
+                self.canvas.round(&R::new(place.x + a.x - 1.5, place.y + a.y, a.w + 3.0, a.h), 3.0, ink.fade(if theme.dark { 0.16 } else { 0.12 }));
+            }
+        }
+        self.canvas.draw(&fonts, &layout, place.x, place.y, color, false);
         self.describe(Node { id: id((text, place.x as i32, place.y as i32)), role: Role::Label, name: text.into(), value: None, area: place, enabled: true, focusable: false, on: None, number: None });
     }
     pub fn note_height(&self, text: &str, font: Font, width: f32) -> f32 {
@@ -564,7 +587,8 @@ pub(super) fn popup(ui: &mut Ui) {
         ui.again = true;
         return;
     }
-    let outside = (ui.input.pressed || ui.input.right_pressed) && !ui.over(&area);
+    let fresh = std::mem::take(&mut p.fresh);
+    let outside = (ui.input.pressed || ui.input.right_pressed) && !fresh && !ui.over(&area);
     if outside || ui.key(key::ESCAPE) {
         ui.again = true;
         return;
