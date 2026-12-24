@@ -1,0 +1,281 @@
+[
+  {
+    "voice": "Microsoft David",
+    "id": "winrt:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech_OneCore\\Voices\\Tokens\\MSTTS_V110_enUS_DavidM",
+    "language": "en-US",
+    "loadMs": 67.68,
+    "firstUse": {
+      "ok": true,
+      "firstSoundMs": 27.55,
+      "totalMs": 28.17,
+      "seconds": 3.4100680272108845,
+      "words": "7/7",
+      "lastWordAt": 2.2514285714285713
+    },
+    "short": {
+      "ok": true,
+      "firstSoundMs": 8.99,
+      "totalMs": 9.27,
+      "seconds": 3.4100680272108845,
+      "words": "7/7",
+      "lastWordAt": 2.2514285714285713
+    },
+    "long": {
+      "ok": true,
+      "firstSoundMs": 46.51,
+      "totalMs": 47.12,
+      "seconds": 15.620090702947845,
+      "words": "38/38",
+      "lastWordAt": 14.44639455782313
+    },
+    "cancelledAfter60ms": 38.27
+  },
+  {
+    "voice": "Microsoft Zira",
+    "id": "winrt:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech_OneCore\\Voices\\Tokens\\MSTTS_V110_enUS_ZiraM",
+    "language": "en-US",
+    "loadMs": 29.01,
+    "firstUse": {
+      "ok": true,
+      "firstSoundMs": 30.61,
+      "totalMs": 30.9,
+      "seconds": 3.125079365079365,
+      "words": "7/7",
+      "lastWordAt": 1.9663945578231292
+    },
+    "short": {
+      "ok": true,
+      "firstSoundMs": 8.73,
+      "totalMs": 8.91,
+      "seconds": 3.125079365079365,
+      "words": "7/7",
+      "lastWordAt": 1.9663945578231292
+    },
+    "long": {
+      "ok": true,
+      "firstSoundMs": 46.69,
+      "totalMs": 47.45,
+      "seconds": 14.205079365079365,
+      "words": "38/38",
+      "lastWordAt": 12.971428571428572
+    },
+    "cancelledAfter60ms": 59.06
+  },
+  {
+    "voice": "Microsoft Mark",
+    "id": "winrt:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech_OneCore\\Voices\\Tokens\\MSTTS_V110_enUS_MarkM",
+    "language": "en-US",
+    "loadMs": 30.57,
+    "firstUse": {
+      "ok": true,
+      "firstSoundMs": 14.81,
+      "totalMs": 15.01,
+      "seconds": 3.0151020408163265,
+      "words": "7/7",
+      "lastWordAt": 1.9364172335600907
+    },
+    "short": {
+      "ok": true,
+      "firstSoundMs": 9.29,
+      "totalMs": 9.55,
+      "seconds": 3.0151020408163265,
+      "words": "7/7",
+      "lastWordAt": 1.9364172335600907
+    },
+    "long": {
+      "ok": true,
+      "firstSoundMs": 44.39,
+      "totalMs": 45.85,
+      "seconds": 13.390068027210884,
+      "words": "38/38",
+      "lastWordAt": 12.246394557823129
+    },
+    "cancelledAfter60ms": 91.11
+  },
+  {
+    "voice": "Microsoft David Desktop - English (United States)",
+    "id": "sapi:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_DAVID_11.0",
+    "language": "en-US",
+    "loadMs": 5.63,
+    "firstUse": {
+      "ok": true,
+      "firstSoundMs": 54.6,
+      "totalMs": 154.74,
+      "seconds": 3.4091156462585035,
+      "words": "7/7",
+      "lastWordAt": 2.2499773242630385
+    },
+    "short": {
+      "ok": true,
+      "firstSoundMs": 5.68,
+      "totalMs": 26.07,
+      "seconds": 3.4091156462585035,
+      "words": "7/7",
+      "lastWordAt": 2.2499773242630385
+    },
+    "long": {
+      "ok": true,
+      "firstSoundMs": 3.23,
+      "totalMs": 65.52,
+      "seconds": 15.617142857142857,
+      "words": "38/38",
+      "lastWordAt": 14.44498866213152
+    },
+    "cancelledAfter60ms": 70.39
+  },
+  {
+    "voice": "Microsoft Zira Desktop - English (United States)",
+    "id": "sapi:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_ZIRA_11.0",
+    "language": "en-US",
+    "loadMs": 1.75,
+    "firstUse": {
+      "ok": true,
+      "firstSoundMs": 66.12,
+      "totalMs": 81.62,
+      "seconds": 3.2088888888888887,
+      "words": "7/7",
+      "lastWordAt": 2.0699773242630384
+    },
+    "short": {
+      "ok": true,
+      "firstSoundMs": 5.5,
+      "totalMs": 28.36,
+      "seconds": 3.2088888888888887,
+      "words": "7/7",
+      "lastWordAt": 2.0699773242630384
+    },
+    "long": {
+      "ok": true,
+      "firstSoundMs": 10.77,
+      "totalMs": 115.36,
+      "seconds": 15.251791383219954,
+      "words": "38/38",
+      "lastWordAt": 14.034965986394559
+    },
+    "cancelledAfter60ms": 80.02
+  },
+  {
+    "voice": "Microsoft Aria (Natural) - English (United States)",
+    "id": "sapi:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\TokenEnums\\NaturalVoiceEnumerator\\Local-Aria",
+    "language": "en-US",
+    "loadMs": 1.27,
+    "firstUse": {
+      "ok": true,
+      "firstSoundMs": 320.47,
+      "totalMs": 417.56,
+      "seconds": 2.5375,
+      "words": "7/7",
+      "lastWordAt": 1.9875
+    },
+    "short": {
+      "ok": true,
+      "firstSoundMs": 40.68,
+      "totalMs": 129.09,
+      "seconds": 2.5375,
+      "words": "7/7",
+      "lastWordAt": 1.9875
+    },
+    "long": {
+      "ok": true,
+      "firstSoundMs": 15.79,
+      "totalMs": 562.91,
+      "seconds": 11.7625,
+      "words": "38/38",
+      "lastWordAt": 11.1125
+    },
+    "cancelledAfter60ms": 85.91
+  },
+  {
+    "voice": "Microsoft Ava (Natural HD) - English (United States)",
+    "id": "sapi:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\TokenEnums\\NaturalVoiceEnumerator\\MicrosoftWindows.Voice.en-US.AvaHD.1",
+    "language": "en-US",
+    "loadMs": 1.27,
+    "firstUse": {
+      "ok": true,
+      "firstSoundMs": 1029.73,
+      "totalMs": 1149.07,
+      "seconds": 2.5875,
+      "words": "7/7",
+      "lastWordAt": 1.9875
+    },
+    "short": {
+      "ok": true,
+      "firstSoundMs": 37.11,
+      "totalMs": 190.36,
+      "seconds": 2.5875,
+      "words": "7/7",
+      "lastWordAt": 1.9875
+    },
+    "long": {
+      "ok": true,
+      "firstSoundMs": 61.23,
+      "totalMs": 846.4,
+      "seconds": 11.9125,
+      "words": "38/38",
+      "lastWordAt": 11.325
+    },
+    "cancelledAfter60ms": 110.94
+  },
+  {
+    "voice": "Microsoft Guy(Natural) - English (United States)",
+    "id": "sapi:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\TokenEnums\\NaturalVoiceEnumerator\\Local-Guy",
+    "language": "en-US",
+    "loadMs": 1.38,
+    "firstUse": {
+      "ok": true,
+      "firstSoundMs": 633.43,
+      "totalMs": 752.16,
+      "seconds": 2.5125,
+      "words": "7/7",
+      "lastWordAt": 1.975
+    },
+    "short": {
+      "ok": true,
+      "firstSoundMs": 58.53,
+      "totalMs": 180.83,
+      "seconds": 2.5125,
+      "words": "7/7",
+      "lastWordAt": 1.975
+    },
+    "long": {
+      "ok": true,
+      "firstSoundMs": 62.66,
+      "totalMs": 669.45,
+      "seconds": 11.55,
+      "words": "38/38",
+      "lastWordAt": 10.9625
+    },
+    "cancelledAfter60ms": 96.08
+  },
+  {
+    "voice": "Microsoft Jenny(Natural) - English (United States)",
+    "id": "sapi:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\TokenEnums\\NaturalVoiceEnumerator\\Local-Jenny",
+    "language": "en-US",
+    "loadMs": 1.17,
+    "firstUse": {
+      "ok": true,
+      "firstSoundMs": 648.79,
+      "totalMs": 741.94,
+      "seconds": 2.175,
+      "words": "7/7",
+      "lastWordAt": 1.7125
+    },
+    "short": {
+      "ok": true,
+      "firstSoundMs": 46.28,
+      "totalMs": 149.01,
+      "seconds": 2.175,
+      "words": "7/7",
+      "lastWordAt": 1.7125
+    },
+    "long": {
+      "ok": true,
+      "firstSoundMs": 51.24,
+      "totalMs": 491.45,
+      "seconds": 9.8625,
+      "words": "38/38",
+      "lastWordAt": 9.2875
+    },
+    "cancelledAfter60ms": 105.41
+  }
+]

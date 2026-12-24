@@ -1,6 +1,6 @@
 //! Measurements used to compare versions of the app. Not shipped.
-use gtr::{image, ocr};
-use gtr_core::{auto_read::{Next, Reader}, corrector::{correct, warm_up, Options, Strength}, settings::AutoSpeed, watch::Watch};
+use gtr::{capture::Camera, desktop, image, ocr, voice};
+use gtr_core::{geometry::Rect, pixels::Frame, auto_read::{Next, Reader}, corrector::{correct, warm_up, Options, Strength}, settings::AutoSpeed, watch::Watch};
 use serde_json::{json, Value};
 use std::{path::Path, time::Instant};
 
@@ -11,12 +11,41 @@ fn main() {
     let result = match args[0].as_str() {
         "ocr" => read_all(data),
         "auto" => auto_read(data),
+        "pipeline" => pipeline(),
+        "voices" => voices(),
         other => panic!("unknown command {other}"),
     };
     std::fs::write(output, serde_json::to_string_pretty(&result).unwrap()).unwrap();
 }
 fn ms(clock: Instant) -> f64 {
     (clock.elapsed().as_secs_f64() * 1e5).round() / 100.0
+}
+fn stats(mut values: Vec<f64>) -> Value {
+    values.sort_by(f64::total_cmp);
+    let n = values.len();
+    json!({ "median": values[n / 2], "p95": values[(n - 1) * 95 / 100], "max": values[n - 1], "n": n })
+}
+/// Times screen capture and change detection on every screen.
+fn pipeline() -> Value {
+    unsafe { windows::Win32::UI::HiDpi::SetProcessDpiAwarenessContext(windows::Win32::UI::HiDpi::DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2).unwrap() };
+    let (mut camera, mut frame, mut rows) = (Camera::default(), Frame::default(), Vec::new());
+    for m in desktop::monitors() {
+        for (w, h) in [(917, 155), (1366, 248), (1900, 1000)] {
+            let area = Rect::new(m.bounds.left + 10, m.bounds.top + 10, m.bounds.left + 10 + w, m.bounds.top + 10 + h);
+            let (mut grabs, mut looks, mut watch) = (Vec::new(), Vec::new(), Watch::default());
+            let before = processor_ms();
+            for _ in 0..60 {
+                let clock = Instant::now();
+                camera.capture(&area, &mut frame).unwrap();
+                grabs.push(ms(clock));
+                let clock = Instant::now();
+                watch.look(&frame.luma());
+                looks.push(ms(clock));
+            }
+            rows.push(json!({ "screen": m.device, "size": format!("{w}x{h}"), "captureMs": stats(grabs), "lookMs": stats(looks), "cpuMsEach": (processor_ms() - before) / 60.0 }));
+        }
+    }
+    rows.into()
 }
 /// Reads every picture of the OCR test set in both modes.
 fn read_all(data: &Path) -> Value {
@@ -101,4 +130,43 @@ fn auto_read(data: &Path) -> Value {
         runs.push(json!({ "speed": speed.key(), "cpuPercentPerWatcher": (used / length * 1e4).round() / 100.0, "scenarios": results }));
     }
     runs.into()
+}
+
+/// Times every voice into memory. Nothing is played.
+fn voices() -> Value {
+    use gtr_core::{mixer::Track, speech_text::prepare};
+    use std::sync::{atomic::{AtomicBool, Ordering}, Arc};
+    let texts = ["You always were a terrible liar, Orin.", "They call it Wyrmblood fever. No one has ever recovered from it. If Valdris falls, the whole valley burns. Is that what you want? I can't promise you'll be safe, but I can promise you won't be alone."];
+    let mut rows = Vec::new();
+    for info in voice::list() {
+        let mut synthesizer = voice::Synthesizer::default();
+        let clock = Instant::now();
+        synthesizer.prepare(&info.id).unwrap();
+        let load = ms(clock);
+        let mut run = |text: &str, cancel_at: Option<f64>| {
+            let document = Arc::new(prepare(text, false));
+            let job = Arc::new(voice::Job { words: 0..document.words.len(), document, voice: info.id.clone(), rate: 0, track: Track::new(voice::natural_rate(&info.id)), cancelled: Arc::new(AtomicBool::new(false)) });
+            let watched = job.clone();
+            let clock = Instant::now();
+            let watcher = std::thread::spawn(move || {
+                let mut first = 0.0;
+                while !watched.track.is_complete() {
+                    if first == 0.0 && watched.track.seconds() > 0.06 { first = ms(clock) }
+                    if cancel_at.is_some_and(|t| ms(clock) > t) { watched.cancelled.store(true, Ordering::Relaxed) }
+                    std::thread::sleep(std::time::Duration::from_micros(300));
+                }
+                first
+            });
+            let result = synthesizer.run(&job);
+            let total = ms(clock);
+            job.track.finish();
+            let first = watcher.join().unwrap();
+            let times = job.track.word_times();
+            json!({ "ok": result.is_ok(), "firstSoundMs": first, "totalMs": total, "seconds": job.track.seconds(), "words": format!("{}/{}", times.len(), job.words.len()), "lastWordAt": times.last().map(|t| t.0) })
+        };
+        let warm = run(texts[0], None);
+        let (short, long, cancelled) = (run(texts[0], None), run(texts[1], None), run(texts[1], Some(60.0)));
+        rows.push(json!({ "voice": info.name, "id": info.id, "language": info.language, "loadMs": load, "firstUse": warm, "short": short, "long": long, "cancelledAfter60ms": cancelled["totalMs"] }));
+    }
+    rows.into()
 }

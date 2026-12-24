@@ -36,6 +36,7 @@ dependencies = [
  "gtr-core",
  "serde_json",
  "windows",
+ "windows-core",
 ]
 
 [[package]]
