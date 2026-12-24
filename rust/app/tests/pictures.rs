@@ -10,15 +10,15 @@ const LINE: &str = "Kaelith... you came back. I dont hove much time, and this p1
 fn filled(name: &str) -> Stage {
     let mut s = Stage::new(name);
     let p = s.app.settings.profile_mut();
-    p.name = "Honkai: Star Rail".into();
-    p.game = Some("StarRail.exe".into());
+    p.name = "The Hollow Gate".into();
+    p.game = Some("HollowGate.exe".into());
     p.area = Some(Area { rect: Rect::new(200, 500, 1300, 700), anchor: None });
-    p.rules.push(Rule { original: "Herta".into(), replacement: "Hertta".into(), ..Default::default() });
+    p.rules.push(Rule { original: "Ilse".into(), replacement: "Ilsa".into(), ..Default::default() });
     s.app.settings.hotkeys = ["Alt+Z", "Alt+X", "", "Alt+Q", "", ""].map(String::from);
-    for (from, to) in [("AAA", "BAA"), ("Kae1ith", "Kaelith"), ("teh", "the"), ("[Skip]", ""), ("BAA", "sheep"), ("Trailblazer", "Trailblazer Stelle")] {
+    for (from, to) in [("AAA", "BAA"), ("Kae1ith", "Kaelith"), ("teh", "the"), ("[Skip]", ""), ("BAA", "sheep"), ("Wyrmb1ood", "Wyrmblood")] {
         s.app.settings.rules.push(Rule { original: from.into(), replacement: to.into(), enabled: from != "teh", ..Default::default() });
     }
-    s.app.settings.protected = ["Kaelith", "Xianzhou", "Stellaron", "Penacony"].map(String::from).into();
+    s.app.settings.protected = ["Kaelith", "Eldenmere", "Mirelle", "Wyrmblood"].map(String::from).into();
     capture(&mut s, LINE);
     s
 }
@@ -104,7 +104,7 @@ fn dialogs_menus_and_states_can_be_drawn() {
     s.app.settings.profile_mut().area = None;
     s.app.settings.profile_mut().game = None;
     s.picture("reader-first-start");
-    s.app.auto = Some(AutoRead { session: 1, state: Watching::Active, program: "StarRail.exe".into() });
+    s.app.auto = Some(AutoRead { session: 1, state: Watching::Active, program: "HollowGate.exe".into() });
     s.app.message = ("The screen could not be read: access denied".into(), Mood::Problem);
     s.picture("reader-auto-problem");
     s.compact = true;
