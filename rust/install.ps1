@@ -3,7 +3,7 @@
 #   ./install.ps1 -To <folder>       installs somewhere else, next to the earlier version
 #   ./install.ps1 -Restore           puts the kept earlier version back
 # Settings are not in this folder and are not touched.
-param([string]$To = 'D:\Program Files\Game Text Reader', [string]$From, [switch]$Restore)
+param([string]$To = 'D:\Program Files\Game Text Reader', [string]$From, [switch]$Restore, [switch]$NoShortcuts)
 $ErrorActionPreference = 'Stop'
 $exe = Join-Path $To 'GameTextReader.exe'
 $kept = "$To (version 2)"
@@ -11,7 +11,8 @@ if (Get-Process GameTextReader -ErrorAction SilentlyContinue | Where-Object { $_
     throw 'Game Text Reader is running. Quit it first: right-click its icon beside the clock and choose Quit.'
 }
 function Add-Shortcut([string]$Folder) {
-    $link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $Folder 'Game Text Reader.lnk'))
+    # Named like the folder, so that a copy installed elsewhere does not take over the shortcut of the first one.
+    $link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $Folder "$(Split-Path $To -Leaf).lnk"))
     $link.TargetPath = $exe; $link.WorkingDirectory = $To; $link.IconLocation = "$exe,0"; $link.Save()
 }
 if ($Restore) {
@@ -37,6 +38,8 @@ if (Test-Path -LiteralPath (Join-Path $To 'coreclr.dll')) {
 }
 New-Item -ItemType Directory -Force $To | Out-Null
 Copy-Item -Path (Join-Path $From '*') -Destination $To -Recurse -Force
-Add-Shortcut ([Environment]::GetFolderPath('Desktop'))
-Add-Shortcut ([Environment]::GetFolderPath('Programs'))
+if (!$NoShortcuts) {
+    Add-Shortcut ([Environment]::GetFolderPath('Desktop'))
+    Add-Shortcut ([Environment]::GetFolderPath('Programs'))
+}
 Write-Output "Installed in $To"

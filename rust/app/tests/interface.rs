@@ -95,6 +95,7 @@ fn profiles_can_be_added_renamed_and_removed_but_names_stay_unique() {
     s.write("Second");
     s.key(key::ENTER);
     assert_eq!((s.app.settings.profiles.len(), s.app.settings.profile().name.as_str()), (2, "Second"));
+    assert_eq!(s.app.settings.profile().game, None, "only the owner links a profile to a game");
     menu(&mut s, "Rename…");
     s.write("Third");
     s.click("Rename");
@@ -106,6 +107,28 @@ fn profiles_can_be_added_renamed_and_removed_but_names_stay_unique() {
     s.click("Profile");
     s.click("First");
     assert_eq!(s.app.settings.profile().name, "First");
+}
+#[test]
+fn a_profile_is_linked_to_a_game_and_waits_for_it() {
+    let mut s = Stage::new("link");
+    s.app.settings.profile_mut().area = Some(gtr_core::geometry::Area { rect: gtr_core::geometry::Rect::new(10, 10, 400, 120), anchor: None });
+    s.app.game = Some("HollowGate.exe".into());
+    s.click("Profile actions");
+    s.click("Link to HollowGate.exe");
+    assert_eq!(s.app.settings.profile().game.as_deref(), Some("HollowGate.exe"));
+    s.click("Auto-Read");
+    assert!(s.app.auto.is_some());
+    s.draw();
+    assert!(s.shows("Waiting for HollowGate.exe"));
+    s.app.on_eyes(gtr::eyes::Report::Found(s.app.auto.as_ref().unwrap().session, "HollowGate.exe".into()));
+    s.app.on_eyes(gtr::eyes::Report::State(s.app.auto.as_ref().unwrap().session, gtr::eyes::Watching::Active));
+    s.draw();
+    assert!(s.shows("Watching HollowGate.exe"));
+    s.click("Profile actions");
+    s.click("Unlink from HollowGate.exe");
+    assert_eq!(s.app.settings.profile().game, None);
+    s.draw();
+    assert!(s.shows("Switch to your game to begin"), "Auto-Read looks for the game anew");
 }
 #[test]
 fn choices_sliders_and_switches_change_the_settings() {

@@ -230,10 +230,8 @@ fn profile_menu(app: &mut App, ui: &mut Ui, place: &R) {
         Some(1) => { app.dialog = Some(Dialog::Name { rename: true, text: app.settings.profile().name.clone(), problem: String::new() }); ui.focus(id("name")) }
         Some(2) => app.delete_profile(),
         Some(3) => {
-            let game = app.game.clone();
-            let p = app.settings.profile_mut();
-            p.game = if p.game.is_some() { None } else { game };
-            app.changed();
+            let game = app.game.clone().filter(|_| app.settings.profile().game.is_none());
+            app.link_game(game);
         }
         _ => {}
     }
@@ -254,7 +252,7 @@ fn auto_state(app: &App) -> (String, Option<Watching>) {
     let text = match a.state {
         Watching::Active => format!("Watching {name}"),
         Watching::Paused => format!("Paused until {name} is in front"),
-        Watching::Searching => "Switch to your game to begin".into(),
+        Watching::Searching => app.settings.profile().game.as_ref().map_or("Switch to your game to begin".into(), |g| format!("Waiting for {g}")),
     };
     (text, Some(a.state))
 }

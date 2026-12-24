@@ -403,13 +403,20 @@ impl App {
         } else {
             let taken = |id: &str| self.settings.profiles.iter().any(|p| p.id == id);
             let id = (0..).map(|n| format!("p{:x}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos()) + n)).find(|id| !taken(id)).expect("some id is free");
-            let mut profile = Profile::new(id.clone(), name);
-            profile.game = self.game.clone().filter(|g| !self.settings.profiles.iter().any(|p| p.game.as_deref() == Some(g)));
-            self.settings.profiles.push(profile);
+            self.settings.profiles.push(Profile::new(id.clone(), name));
             self.select_profile(&id);
             self.say_status("Profile created. Set its box next.", Mood::Good);
         }
         self.changed();
+    }
+    /// Makes the profile belong to a game, or to none. A running Auto-Read starts again, because it may wait for another.
+    pub fn link_game(&mut self, game: Option<String>) {
+        self.settings.profile_mut().game = game;
+        self.changed();
+        if self.auto.is_some() {
+            self.stop_auto();
+            self.start_auto();
+        }
     }
     pub fn delete_profile(&mut self) {
         if self.settings.profiles.len() < 2 {
@@ -877,12 +884,15 @@ impl App {
         if let Err(problem) = self.area() {
             return self.say_status(problem, Mood::Problem);
         }
+        self.start_auto();
+        let in_game = !self.active && Target::foreground().is_some();
+        self.say_status(if in_game { "Auto-Read is on." } else { "Auto-Read is on. Switch to your game." }, Mood::Good);
+    }
+    fn start_auto(&mut self) {
         let session = self.number();
         let profile = self.settings.profile();
         self.eyes.watch(WatchRequest { session, area: profile.area.clone().expect("checked above"), speed: self.settings.current_auto_speed(), game: profile.game.clone() });
         self.auto = Some(AutoRead { session, state: Watching::Searching, program: String::new() });
-        let in_game = !self.active && Target::foreground().is_some();
-        self.say_status(if in_game { "Auto-Read is on." } else { "Auto-Read is on. Switch to your game." }, Mood::Good);
     }
     pub fn stop_auto(&mut self) {
         if self.auto.take().is_some() {
