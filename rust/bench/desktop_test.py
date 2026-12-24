@@ -115,8 +115,8 @@ try:
     for n, (at, line) in enumerate(begins):
         until = begins[n + 1][0] if n + 1 < len(begins) else at + 99
         complete = next(float(e[0]) for e in events if e[1] == "complete" and e[2] == line)
-        found = [t for t, m in log if at <= t < until + 0.4 and m.startswith(found_text)]
-        voice = [t for t, m in log if at <= t < until + 0.4 and m == voice_text]
+        found = [t for t, m in log if at <= t < until and m.startswith(found_text)]
+        voice = [t for t, m in log if at <= t < until and m == voice_text]
         shown = [t[1] for t in texts if at <= float(t[0]) < until + 0.4]
         lines.append({"line": line, "first words found after begin ms": round((found[0] - at) * 1000) if found else None, "voice after begin ms": round((voice[0] - at) * 1000) if voice else None, "last part found after complete ms": round((found[-1] - complete) * 1000) if found else None, "steps": len(found), "right": line in shown if watcher else None, "shown": shown[-1:] if watcher and line not in shown else None})
     result["lines"] = lines

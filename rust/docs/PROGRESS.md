@@ -7,14 +7,33 @@ not install over `D:\Program Files\Game Text Reader` until the owner says so. Th
 ## Stages
 
 - [x] 1. Audit and baseline (numbers below)
-- [ ] 2. Architecture choice, with prototypes (`ARCHITECTURE.md`)
-- [ ] 3. Core logic with parity tests
-- [ ] 4. Windows layer: capture, OCR, speech, shortcuts, tray
-- [ ] 5. Interface, checked visually
-- [ ] 6. OCR and Auto-Read improvements, measured
-- [ ] 7. Performance tuning and long-run test
-- [ ] 8. Bug hunt, full tests
-- [ ] 9. Package, migration, final report
+- [x] 2. Architecture choice, with prototypes (`ARCHITECTURE.md`)
+- [x] 3. Core logic with parity tests
+- [x] 4. Windows layer: capture, OCR, speech, shortcuts, tray
+- [x] 5. Interface, checked visually
+- [x] 6. OCR and Auto-Read improvements, measured on unseen pictures (`BENCHMARKS.md`)
+- [x] 7. Performance and endurance
+- [x] 8. Bug hunt, full tests (`PARITY.md`)
+- [x] 9. Package, migration, documents
+- [ ] 10. Installing it in place of version 2: `install.ps1`, only when the owner says so
+
+## Checked by hand or not at all
+
+Several screens at once, HDR, exclusive fullscreen, a real game, a real East Asian input method, Windows 10, and hours of
+use have not been tried. The arithmetic for several screens is tested.
+
+## Flaws found while testing the new version, all fixed with a test
+
+- Auto-Read could cut off the last thin letter or full stop of a line, and Instant could say half words. Found on
+  recordings of a real window.
+- An empty picture address made Windows read past its end and ended the program.
+- Controls that showed only a symbol had no name for screen readers.
+- What was clicked was drawn only with the next event when animations are switched off.
+- Controls scrolled out of view could still be clicked through the title bar.
+- A menu opened with the right button closed again at once.
+- Links in the preview never showed their address.
+- "c1ock" became "cock" and "fel1" became "felt"; "dont hove" kept both mistakes.
+- Auto-Read took any window that was passed over with Alt+Tab for the game.
 
 ## Baseline: C# 2.0.0-dev, build 20261215T090407Z
 
@@ -23,7 +42,7 @@ i5-13420H, RTX 5050 Laptop, 32 GB, Windows 11 26300, 2560x1600@60 + 1920x1080@16
 | What | Value |
 |---|---|
 | Installed size | 733 files, 206 MB (ZIP 81 MB) |
-| Start to drawn window | 1.79 s median, 5.2 s first run |
+| Start to drawn window | 1.79 s median, 5.2 s first run (0.96 s when measured again on a quieter PC) |
 | Memory after start | 403 MB working set, 308 MB private, 43 threads |
 | Memory in daily use (Preview opened) | 7 processes, 647 MB working set, 768 MB private, 203 threads |
 | Idle CPU | 0.8 - 1.35 % of one core (a 20 ms speech timer never stops) |

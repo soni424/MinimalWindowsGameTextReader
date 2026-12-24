@@ -7,62 +7,62 @@
   true
  ],
  "cpu by thread": {
-  "eyes": 1.61,
-  "main": 0.36,
-  "?": 0.36,
-  "sound": 0.36,
-  "voice": 0.36
+  "eyes": 2.92,
+  "?": 0.79,
+  "sound": 0.44,
+  "main": 0.27,
+  "voice": 0.27
  },
  "memory MB (working set, private)": [
-  70.8,
-  23.6
+  71.3,
+  24.2
  ],
- "cpu % of one core": 3.04,
+ "cpu % of one core": 4.69,
  "game was in front": [
   "True"
  ],
  "lines": [
   {
    "line": "The gate opens only once a year. Are you ready to go?",
-   "first words found after begin ms": 930,
-   "voice after begin ms": 941,
-   "last part found after complete ms": 88,
+   "first words found after begin ms": 947,
+   "voice after begin ms": 961,
+   "last part found after complete ms": 102,
    "steps": 2,
    "right": null,
    "shown": null
   },
   {
    "line": "I counted seven lanterns on the bridge, but only six of them were lit.",
-   "first words found after begin ms": 1667,
-   "voice after begin ms": 1679,
-   "last part found after complete ms": 129,
+   "first words found after begin ms": 1586,
+   "voice after begin ms": 1600,
+   "last part found after complete ms": 46,
    "steps": 1,
    "right": null,
    "shown": null
   },
   {
    "line": "Nobody told me the captain was already gone.",
-   "first words found after begin ms": 1084,
-   "voice after begin ms": 1102,
-   "last part found after complete ms": 2331,
-   "steps": 2,
+   "first words found after begin ms": 1152,
+   "voice after begin ms": 1166,
+   "last part found after complete ms": 183,
+   "steps": 1,
    "right": null,
    "shown": null
   },
   {
    "line": "Take this map. It shows every road between here and the northern lake, and the safest places to rest.",
-   "first words found after begin ms": 331,
-   "voice after begin ms": 339,
-   "last part found after complete ms": 2294,
-   "steps": 3,
+   "first words found after begin ms": 601,
+   "voice after begin ms": 608,
+   "last part found after complete ms": 36,
+   "steps": 2,
    "right": null,
    "shown": null
   },
   {
    "line": "Wait! Someone is behind that door.",
-   "first words found after begin ms": 287,
-   "voice after begin ms": 294,
-   "last part found after complete ms": 131,
+   "first words found after begin ms": 330,
+   "voice after begin ms": 335,
+   "last part found after complete ms": 154,
    "steps": 2,
    "right": null,
    "shown": null
@@ -70,9 +70,7 @@
  ],
  "log": [
   "Shortcut auto_read",
-  "Status: Auto-Read is on. Switch to your game.",
-  "Status: Reading",
-  "Status: Finished",
+  "Status: Auto-Read is on.",
   "Status: Reading",
   "Status: Auto-Read stopped. The game was closed."
  ]
