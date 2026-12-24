@@ -1,7 +1,7 @@
 # Rust rewrite: progress
 
 Working branch: `feat/rust-rewrite`. The C# app in `csharp/` is the reference and the fallback; do not edit it, and do
-not install over `D:\Program Files\Game Text Reader` until the owner says so. The C# files that show as modified in
+install new builds of version 3 with `install.ps1`, never with `csharp/install.ps1`, which would bring version 2 back. The C# files that show as modified in
 `git status` were changed before this work started and are not part of it.
 
 ## Stages
@@ -15,7 +15,7 @@ not install over `D:\Program Files\Game Text Reader` until the owner says so. Th
 - [x] 7. Performance and endurance
 - [x] 8. Bug hunt, full tests (`PARITY.md`)
 - [x] 9. Package, migration, documents
-- [ ] 10. Installing it in place of version 2: `install.ps1`, only when the owner says so
+- [x] 10. Installed in place of version 2 on 24 December 2026, with the owner's approval. Version 2 is kept beside it
 
 ## Checked by hand or not at all
 
