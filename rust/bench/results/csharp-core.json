@@ -1,0 +1,16 @@
+{
+  "firstPrepareMs": 110.3963,
+  "firstRenderMs": 2909.1047,
+  "prepareMs": {
+    "median": 2.88,
+    "p95": 4.93,
+    "max": 7.74,
+    "n": 22
+  },
+  "renderMs": {
+    "median": 13.3,
+    "p95": 30,
+    "max": 33.87,
+    "n": 22
+  }
+}

@@ -44,6 +44,26 @@ public class NativeTests
         await Task.Delay(200); Assert.That((await speech.DiagnosticsAsync()).Count(r => r.HasPlayer), Is.EqualTo(1)); speech.Cancel(id); await Task.Delay(100); Assert.That(await speech.DiagnosticsAsync(), Is.Empty); Assert.That(errors, Is.Empty);
     }
     [Test]
+    public async Task NaturalSapiVoicesReturnWordTimingsSpreadAcrossTheirAudio()
+    {
+        // Natural voices come from a third-party SAPI adapter; HD ones are reported to highlight ahead of the speech.
+        var natural = (await SpeechService.ListVoicesAsync()).Where(v => v.Backend == "sapi" && v.Name.Contains("Natural")).ToArray();
+        if (natural.Length == 0) Assert.Ignore("No natural SAPI voices are installed.");
+        var document = SpeechText.Prepare("The quick brown fox jumps over the lazy dog. Then it rests in the warm afternoon sun, and the story continues with a second, longer sentence for timing.");
+        foreach (var voice in natural)
+        {
+            using var speech = new SpeechService(false, true) { FirstPieceChars = int.MaxValue }; var traced = new TaskCompletionSource<double[]>(TaskCreationOptions.RunContinuationsAsynchronously); var errors = new List<string>();
+            speech.BoundaryTrace += (_, _, timings) => traced.TrySetResult(timings.Select(t => t.Seconds).ToArray()); speech.Error += errors.Add;
+            var id = speech.Submit(document, new(voice.Id, 0, 100, Reader: true)); var words = (await traced.Task.WaitAsync(TimeSpan.FromSeconds(60))).Order().Select(s => new { Seconds = s }).ToArray();
+            double seconds = 0; for (int i = 0; i < 200 && seconds <= 0; i++) { await Task.Delay(50); seconds = (await speech.DiagnosticsAsync()).FirstOrDefault(d => d.Id == id)?.DurationSeconds ?? 0; }
+            speech.StopAll(); Assert.That(errors, Is.Empty, voice.Name);
+            TestContext.Out.WriteLine($"{voice.Name}: audio {seconds:0.00}s, {words.Length}/{document.Words.Count} word events, first {words.FirstOrDefault()?.Seconds:0.00}s, last {words.LastOrDefault()?.Seconds:0.00}s ({(words.Length > 0 ? words[^1].Seconds / seconds : 0):P0} of audio)");
+            Assert.That(seconds, Is.GreaterThan(3), voice.Name + " produced no real audio.");
+            Assert.That(words.Length, Is.GreaterThanOrEqualTo(document.Words.Count * 3 / 4), voice.Name + " reported too few word positions for highlighting.");
+            Assert.That(words[^1].Seconds / seconds, Is.InRange(.6, 1.0), voice.Name + " word timings do not span its audio, so highlighting would drift.");
+        }
+    }
+    [Test]
     public async Task SuffixFallbackCanSeekBackwardWithoutDuplicatePlayers()
     {
         var voice = (await SpeechService.ListVoicesAsync()).First(v => v.Backend == "sapi"); using var speech = new SpeechService(true); var source = "First sentence contains a few repeated words. Second sentence says something else. Third sentence ends."; var errors = new List<string>(); speech.Error += errors.Add;

@@ -1,0 +1,50 @@
+{
+  "dictionaryLoadMs": 1536.6932,
+  "rows": [
+    {
+      "size": "917x155",
+      "captureMs": {
+        "median": 5.51,
+        "p95": 8.62,
+        "max": 35.42,
+        "n": 40
+      },
+      "fingerprintMs": {
+        "median": 0.5,
+        "p95": 1.67,
+        "max": 9,
+        "n": 40
+      }
+    },
+    {
+      "size": "1366x248",
+      "captureMs": {
+        "median": 10.1,
+        "p95": 12.93,
+        "max": 14.88,
+        "n": 40
+      },
+      "fingerprintMs": {
+        "median": 1.6,
+        "p95": 2.35,
+        "max": 2.65,
+        "n": 40
+      }
+    },
+    {
+      "size": "1900x1000",
+      "captureMs": {
+        "median": 24.35,
+        "p95": 34.93,
+        "max": 46.8,
+        "n": 40
+      },
+      "fingerprintMs": {
+        "median": 2.57,
+        "p95": 5.97,
+        "max": 6.21,
+        "n": 40
+      }
+    }
+  ]
+}

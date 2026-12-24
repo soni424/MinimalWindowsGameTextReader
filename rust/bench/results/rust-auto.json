@@ -1,0 +1,2702 @@
+[
+  {
+    "speed": "normal",
+    "phase": 0.0,
+    "cpuPercentPerWatcher": 0.47,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 845.6,
+            "t": 845.6,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7930.610000000001,
+            "t": 7930.610000000001,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 117,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 885.9,
+            "t": 885.9,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4970.17,
+            "t": 4970.17,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8954.28,
+            "t": 8954.28,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 131,
+        "reads": 5
+      },
+      {
+        "scenario": "rapid",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 843.74,
+            "t": 843.74,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2327.66,
+            "t": 2327.66,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3810.92,
+            "t": 3810.92,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5294.61,
+            "t": 5294.61,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6878.17,
+            "t": 6878.17,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 109,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 843.58,
+            "t": 843.58,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5507.96,
+            "t": 5507.96,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9751.63,
+            "t": 9751.63,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 147,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 914.63,
+            "t": 914.63,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4899.35,
+            "t": 4899.35,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8983.75,
+            "t": 8983.75,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 130,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2294.6800000000003,
+            "t": 2294.6800000000003,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 7165.61,
+            "t": 7165.61,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12349.970000000001,
+            "t": 12349.970000000001,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 194,
+        "reads": 12
+      }
+    ]
+  },
+  {
+    "speed": "normal",
+    "phase": 7.0,
+    "cpuPercentPerWatcher": 0.54,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 851.43,
+            "t": 851.43,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7936.34,
+            "t": 7936.34,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 117,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 891.7,
+            "t": 891.7,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4975.69,
+            "t": 4975.69,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8959.679999999998,
+            "t": 8959.679999999998,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 131,
+        "reads": 5
+      },
+      {
+        "scenario": "rapid",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 850.5,
+            "t": 850.5,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2334.27,
+            "t": 2334.27,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3817.46,
+            "t": 3817.46,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5301.11,
+            "t": 5301.11,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6784.5599999999995,
+            "t": 6784.5599999999995,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 109,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 850.72,
+            "t": 850.72,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5514.63,
+            "t": 5514.63,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9688.53,
+            "t": 9688.53,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 147,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 921.51,
+            "t": 921.51,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4905.88,
+            "t": 4905.88,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8890.140000000001,
+            "t": 8890.140000000001,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 130,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2299.75,
+            "t": 2299.75,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 7216.819999999999,
+            "t": 7216.819999999999,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12317.9,
+            "t": 12317.9,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 193,
+        "reads": 12
+      }
+    ]
+  },
+  {
+    "speed": "normal",
+    "phase": 13.0,
+    "cpuPercentPerWatcher": 0.45,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 787.43,
+            "t": 787.43,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7972.34,
+            "t": 7972.34,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 117,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 897.57,
+            "t": 897.57,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4981.75,
+            "t": 4981.75,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8966.06,
+            "t": 8966.06,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 131,
+        "reads": 5
+      },
+      {
+        "scenario": "rapid",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 786.84,
+            "t": 786.84,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2370.4,
+            "t": 2370.4,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3853.38,
+            "t": 3853.38,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5336.89,
+            "t": 5336.89,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6820.35,
+            "t": 6820.35,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 108,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 786.43,
+            "t": 786.43,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5550.01,
+            "t": 5550.01,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9723.710000000001,
+            "t": 9723.710000000001,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 146,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 927.69,
+            "t": 927.69,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4912.35,
+            "t": 4912.35,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8896.53,
+            "t": 8896.53,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 130,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2342.5099999999998,
+            "t": 2342.5099999999998,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 7186.24,
+            "t": 7186.24,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12370.66,
+            "t": 12370.66,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 194,
+        "reads": 13
+      }
+    ]
+  },
+  {
+    "speed": "normal",
+    "phase": 20.0,
+    "cpuPercentPerWatcher": 0.45,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 794.11,
+            "t": 794.11,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7978.880000000001,
+            "t": 7978.880000000001,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 117,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 838.5600000000001,
+            "t": 838.5600000000001,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4922.849999999999,
+            "t": 4922.849999999999,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8906.729999999998,
+            "t": 8906.729999999998,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 131,
+        "reads": 4
+      },
+      {
+        "scenario": "rapid",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 793.52,
+            "t": 793.52,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2376.95,
+            "t": 2376.95,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3859.8799999999997,
+            "t": 3859.8799999999997,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5343.079999999999,
+            "t": 5343.079999999999,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6826.589999999999,
+            "t": 6826.589999999999,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 108,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 793.46,
+            "t": 793.46,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5486.7300000000005,
+            "t": 5486.7300000000005,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9690.3,
+            "t": 9690.3,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 146,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 934.51,
+            "t": 934.51,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4919.0,
+            "t": 4919.0,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8903.35,
+            "t": 8903.35,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 129,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2333.65,
+            "t": 2333.65,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 7176.589999999999,
+            "t": 7176.589999999999,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12363.180000000002,
+            "t": 12363.180000000002,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 194,
+        "reads": 12
+      }
+    ]
+  },
+  {
+    "speed": "normal",
+    "phase": 27.0,
+    "cpuPercentPerWatcher": 0.47,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 801.01,
+            "t": 801.01,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7885.6900000000005,
+            "t": 7885.6900000000005,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 117,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 845.06,
+            "t": 845.06,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4929.2699999999995,
+            "t": 4929.2699999999995,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8912.810000000001,
+            "t": 8912.810000000001,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 131,
+        "reads": 4
+      },
+      {
+        "scenario": "rapid",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 800.23,
+            "t": 800.23,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2283.67,
+            "t": 2283.67,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3866.59,
+            "t": 3866.59,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5349.93,
+            "t": 5349.93,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6833.43,
+            "t": 6833.43,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 108,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 800.35,
+            "t": 800.35,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5533.71,
+            "t": 5533.71,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9706.97,
+            "t": 9706.97,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 146,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 941.3,
+            "t": 941.3,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4925.610000000001,
+            "t": 4925.610000000001,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8909.86,
+            "t": 8909.86,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 129,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2339.96,
+            "t": 2339.96,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 7181.5,
+            "t": 7181.5,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12365.3,
+            "t": 12365.3,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 194,
+        "reads": 12
+      }
+    ]
+  },
+  {
+    "speed": "normal",
+    "phase": 34.0,
+    "cpuPercentPerWatcher": 0.47,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 808.3,
+            "t": 808.3,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7892.9400000000005,
+            "t": 7892.9400000000005,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 117,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 852.24,
+            "t": 852.24,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4935.96,
+            "t": 4935.96,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8919.74,
+            "t": 8919.74,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 131,
+        "reads": 4
+      },
+      {
+        "scenario": "rapid",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 807.53,
+            "t": 807.53,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2290.56,
+            "t": 2290.56,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3873.44,
+            "t": 3873.44,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5356.790000000001,
+            "t": 5356.790000000001,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6839.960000000001,
+            "t": 6839.960000000001,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 108,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 807.34,
+            "t": 807.34,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5541.2,
+            "t": 5541.2,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9714.400000000001,
+            "t": 9714.400000000001,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 146,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 948.23,
+            "t": 948.23,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4932.62,
+            "t": 4932.62,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8916.669999999998,
+            "t": 8916.669999999998,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 129,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2346.9500000000003,
+            "t": 2346.9500000000003,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 7189.510000000001,
+            "t": 7189.510000000001,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12303.860000000002,
+            "t": 12303.860000000002,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 193,
+        "reads": 12
+      }
+    ]
+  },
+  {
+    "speed": "fast",
+    "phase": 0.0,
+    "cpuPercentPerWatcher": 0.63,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 654.36,
+            "t": 654.36,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7768.830000000001,
+            "t": 7768.830000000001,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 146,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 714.35,
+            "t": 714.35,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4788.370000000001,
+            "t": 4788.370000000001,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8782.08,
+            "t": 8782.08,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 163,
+        "reads": 6
+      },
+      {
+        "scenario": "rapid",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 653.54,
+            "t": 653.54,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2166.66,
+            "t": 2166.66,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3679.54,
+            "t": 3679.54,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5193.03,
+            "t": 5193.03,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6706.57,
+            "t": 6706.57,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 133,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 653.63,
+            "t": 653.63,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5387.26,
+            "t": 5387.26,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9570.36,
+            "t": 9570.36,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 188,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 754.34,
+            "t": 754.34,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4829.1,
+            "t": 4829.1,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8823.23,
+            "t": 8823.23,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 161,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 725.11,
+            "t": 2067.71,
+            "text": "Kaelith.. you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 6187.2,
+            "t": 6978.45,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12166.900000000001,
+            "t": 12166.900000000001,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 247,
+        "reads": 19
+      }
+    ]
+  },
+  {
+    "speed": "fast",
+    "phase": 7.0,
+    "cpuPercentPerWatcher": 0.67,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 660.99,
+            "t": 660.99,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7775.84,
+            "t": 7775.84,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 146,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 722.94,
+            "t": 722.94,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4796.830000000001,
+            "t": 4796.830000000001,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8790.54,
+            "t": 8790.54,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 163,
+        "reads": 6
+      },
+      {
+        "scenario": "rapid",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 660.69,
+            "t": 660.69,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2174.41,
+            "t": 2174.41,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3687.48,
+            "t": 3687.48,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5200.959999999999,
+            "t": 5200.959999999999,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6714.249999999999,
+            "t": 6714.249999999999,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 133,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 660.65,
+            "t": 660.65,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5394.28,
+            "t": 5394.28,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9577.48,
+            "t": 9577.48,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 188,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 761.41,
+            "t": 761.41,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4755.75,
+            "t": 4755.75,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8829.88,
+            "t": 8829.88,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 161,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 733.15,
+            "t": 2231.22,
+            "text": "Kaelith.. you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 6190.229999999999,
+            "t": 6982.679999999999,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12201.29,
+            "t": 12201.29,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 250,
+        "reads": 20
+      }
+    ]
+  },
+  {
+    "speed": "fast",
+    "phase": 13.0,
+    "cpuPercentPerWatcher": 0.63,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 667.04,
+            "t": 667.04,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7781.81,
+            "t": 7781.81,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 146,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 718.8199999999999,
+            "t": 718.8199999999999,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4792.53,
+            "t": 4792.53,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8786.349999999999,
+            "t": 8786.349999999999,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 163,
+        "reads": 6
+      },
+      {
+        "scenario": "rapid",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 666.52,
+            "t": 666.52,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2180.06,
+            "t": 2180.06,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3693.0099999999998,
+            "t": 3693.0099999999998,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5206.71,
+            "t": 5206.71,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6720.44,
+            "t": 6720.44,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 133,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 666.76,
+            "t": 666.76,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5400.49,
+            "t": 5400.49,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9553.82,
+            "t": 9553.82,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 188,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 767.55,
+            "t": 767.55,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4762.400000000001,
+            "t": 4762.400000000001,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8756.730000000001,
+            "t": 8756.730000000001,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 161,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 739.24,
+            "t": 2185.91,
+            "text": "Kaelith.. you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 6253.629999999999,
+            "t": 7067.499999999999,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12158.989999999998,
+            "t": 12158.989999999998,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 249,
+        "reads": 20
+      }
+    ]
+  },
+  {
+    "speed": "fast",
+    "phase": 20.0,
+    "cpuPercentPerWatcher": 0.63,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 674.38,
+            "t": 674.38,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7788.81,
+            "t": 7788.81,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 146,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 726.0300000000001,
+            "t": 726.0300000000001,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4799.750000000001,
+            "t": 4799.750000000001,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8794.36,
+            "t": 8794.36,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 163,
+        "reads": 6
+      },
+      {
+        "scenario": "rapid",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 673.5,
+            "t": 673.5,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2186.75,
+            "t": 2186.75,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3701.77,
+            "t": 3701.77,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5215.150000000001,
+            "t": 5215.150000000001,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6728.97,
+            "t": 6728.97,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 133,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 673.79,
+            "t": 673.79,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5357.26,
+            "t": 5357.26,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9590.83,
+            "t": 9590.83,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 188,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 774.46,
+            "t": 774.46,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4768.51,
+            "t": 4768.51,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8762.77,
+            "t": 8762.77,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 161,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 745.45,
+            "t": 2245.2400000000002,
+            "text": "Kaelith.. you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 6199.92,
+            "t": 6990.95,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12161.83,
+            "t": 12161.83,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 249,
+        "reads": 20
+      }
+    ]
+  },
+  {
+    "speed": "fast",
+    "phase": 27.0,
+    "cpuPercentPerWatcher": 0.63,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 681.26,
+            "t": 681.26,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7796.6900000000005,
+            "t": 7796.6900000000005,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 146,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 731.6700000000001,
+            "t": 731.6700000000001,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4806.14,
+            "t": 4806.14,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8799.789999999999,
+            "t": 8799.789999999999,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 163,
+        "reads": 6
+      },
+      {
+        "scenario": "rapid",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 680.77,
+            "t": 680.77,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2194.03,
+            "t": 2194.03,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3707.0600000000004,
+            "t": 3707.0600000000004,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5220.660000000001,
+            "t": 5220.660000000001,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6654.320000000001,
+            "t": 6654.320000000001,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 133,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 680.6,
+            "t": 680.6,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5364.39,
+            "t": 5364.39,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9597.689999999999,
+            "t": 9597.689999999999,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 188,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 781.28,
+            "t": 781.28,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4776.79,
+            "t": 4776.79,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8771.27,
+            "t": 8771.27,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 161,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 752.69,
+            "t": 2199.0000000000005,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 6267.210000000001,
+            "t": 7028.260000000001,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12171.620000000003,
+            "t": 12171.620000000003,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 249,
+        "reads": 20
+      }
+    ]
+  },
+  {
+    "speed": "fast",
+    "phase": 34.0,
+    "cpuPercentPerWatcher": 0.67,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 688.31,
+            "t": 688.31,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7803.24,
+            "t": 7803.24,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 145,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 740.15,
+            "t": 740.15,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4814.16,
+            "t": 4814.16,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8808.13,
+            "t": 8808.13,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 162,
+        "reads": 6
+      },
+      {
+        "scenario": "rapid",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 687.78,
+            "t": 687.78,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2201.2099999999996,
+            "t": 2201.2099999999996,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3714.49,
+            "t": 3714.49,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5228.389999999999,
+            "t": 5228.389999999999,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6661.65,
+            "t": 6661.65,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 133,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 687.54,
+            "t": 687.54,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5370.99,
+            "t": 5370.99,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9554.199999999999,
+            "t": 9554.199999999999,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 187,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 788.46,
+            "t": 788.46,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4782.83,
+            "t": 4782.83,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8777.2,
+            "t": 8777.2,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 161,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 759.59,
+            "t": 2073.91,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 6193.91,
+            "t": 6935.169999999999,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12176.159999999998,
+            "t": 12176.159999999998,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 246,
+        "reads": 19
+      }
+    ]
+  },
+  {
+    "speed": "instant",
+    "phase": 0.0,
+    "cpuPercentPerWatcher": 1.4,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 564.08,
+            "t": 564.08,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7654.23,
+            "t": 7654.23,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 227,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 643.36,
+            "t": 643.36,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4682.200000000001,
+            "t": 4682.200000000001,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8670.91,
+            "t": 8670.91,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 253,
+        "reads": 13
+      },
+      {
+        "scenario": "rapid",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 563.78,
+            "t": 563.78,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2052.2,
+            "t": 2052.2,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3539.97,
+            "t": 3539.97,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5078.539999999999,
+            "t": 5078.539999999999,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6567.459999999999,
+            "t": 6567.459999999999,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 201,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 563.83,
+            "t": 563.83,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5267.24,
+            "t": 5267.24,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9445.52,
+            "t": 9445.52,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 284,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 669.2,
+            "t": 669.2,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4658.58,
+            "t": 4658.58,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8647.55,
+            "t": 8647.55,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 250,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 765.36,
+            "t": 2127.6000000000004,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 6075.520000000001,
+            "t": 6939.780000000002,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12027.240000000005,
+            "t": 12027.240000000005,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 388,
+        "reads": 48
+      }
+    ]
+  },
+  {
+    "speed": "instant",
+    "phase": 7.0,
+    "cpuPercentPerWatcher": 1.29,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 571.26,
+            "t": 571.26,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7660.66,
+            "t": 7660.66,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 227,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 643.51,
+            "t": 643.51,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4682.530000000001,
+            "t": 4682.530000000001,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8671.59,
+            "t": 8671.59,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 253,
+        "reads": 13
+      },
+      {
+        "scenario": "rapid",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 570.42,
+            "t": 570.42,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2058.52,
+            "t": 2058.52,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3546.96,
+            "t": 3546.96,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5085.39,
+            "t": 5085.39,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6573.92,
+            "t": 6573.92,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 201,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 570.95,
+            "t": 570.95,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5239.3099999999995,
+            "t": 5239.3099999999995,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9467.92,
+            "t": 9467.92,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 283,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 641.88,
+            "t": 641.88,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4681.33,
+            "t": 4681.33,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8670.56,
+            "t": 8670.56,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 249,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 706.41,
+            "t": 2095.53,
+            "text": "Kaelith.. you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 6085.160000000002,
+            "t": 6917.5700000000015,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12031.170000000007,
+            "t": 12031.170000000007,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 387,
+        "reads": 46
+      }
+    ]
+  },
+  {
+    "speed": "instant",
+    "phase": 13.0,
+    "cpuPercentPerWatcher": 1.49,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 542.05,
+            "t": 542.05,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7682.070000000001,
+            "t": 7682.070000000001,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 227,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 649.28,
+            "t": 649.28,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4688.55,
+            "t": 4688.55,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8677.32,
+            "t": 8677.32,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 253,
+        "reads": 13
+      },
+      {
+        "scenario": "rapid",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 541.51,
+            "t": 541.51,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2079.5200000000004,
+            "t": 2079.5200000000004,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3567.5800000000004,
+            "t": 3567.5800000000004,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5056.28,
+            "t": 5056.28,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6545.0599999999995,
+            "t": 6545.0599999999995,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 201,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 541.97,
+            "t": 541.97,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5260.6900000000005,
+            "t": 5260.6900000000005,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9439.03,
+            "t": 9439.03,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 283,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 647.35,
+            "t": 647.35,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4686.410000000001,
+            "t": 4686.410000000001,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8675.3,
+            "t": 8675.3,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 249,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 760.24,
+            "t": 2125.77,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 6076.570000000001,
+            "t": 6935.37,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12028.74,
+            "t": 12028.74,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 390,
+        "reads": 52
+      }
+    ]
+  },
+  {
+    "speed": "instant",
+    "phase": 20.0,
+    "cpuPercentPerWatcher": 1.36,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 549.0,
+            "t": 549.0,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7688.87,
+            "t": 7688.87,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 227,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 654.0,
+            "t": 654.0,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4642.79,
+            "t": 4642.79,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8681.87,
+            "t": 8681.87,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 253,
+        "reads": 13
+      },
+      {
+        "scenario": "rapid",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 548.33,
+            "t": 548.33,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2087.09,
+            "t": 2087.09,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3575.08,
+            "t": 3575.08,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5063.44,
+            "t": 5063.44,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6552.379999999999,
+            "t": 6552.379999999999,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 200,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 548.57,
+            "t": 548.57,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5267.08,
+            "t": 5267.08,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9445.63,
+            "t": 9445.63,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 283,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 654.42,
+            "t": 654.42,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4643.95,
+            "t": 4643.95,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8683.52,
+            "t": 8683.52,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 249,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 763.24,
+            "t": 2103.16,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 6047.29,
+            "t": 6942.720000000001,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12070.699999999999,
+            "t": 12070.699999999999,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 391,
+        "reads": 51
+      }
+    ]
+  },
+  {
+    "speed": "instant",
+    "phase": 27.0,
+    "cpuPercentPerWatcher": 1.44,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 556.14,
+            "t": 556.14,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7645.849999999999,
+            "t": 7645.849999999999,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 227,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 658.89,
+            "t": 658.89,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4647.709999999999,
+            "t": 4647.709999999999,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8686.279999999999,
+            "t": 8686.279999999999,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 253,
+        "reads": 13
+      },
+      {
+        "scenario": "rapid",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 555.49,
+            "t": 555.49,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2043.68,
+            "t": 2043.68,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3581.8300000000004,
+            "t": 3581.8300000000004,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5070.12,
+            "t": 5070.12,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6558.45,
+            "t": 6558.45,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 200,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 555.42,
+            "t": 555.42,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5258.99,
+            "t": 5258.99,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9473.19,
+            "t": 9473.19,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 283,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 661.24,
+            "t": 661.24,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4650.73,
+            "t": 4650.73,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8639.57,
+            "t": 8639.57,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 249,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 759.5,
+            "t": 2124.85,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 6073.33,
+            "t": 6935.22,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12027.679999999998,
+            "t": 12027.679999999998,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 389,
+        "reads": 52
+      }
+    ]
+  },
+  {
+    "speed": "instant",
+    "phase": 34.0,
+    "cpuPercentPerWatcher": 1.47,
+    "scenarios": [
+      {
+        "scenario": "blinking_arrow",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 563.25,
+            "t": 563.25,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 7653.15,
+            "t": 7653.15,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 226,
+        "reads": 2
+      },
+      {
+        "scenario": "moving_background",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 668.36,
+            "t": 668.36,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4657.200000000001,
+            "t": 4657.200000000001,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8646.130000000001,
+            "t": 8646.130000000001,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 253,
+        "reads": 13
+      },
+      {
+        "scenario": "rapid",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 562.99,
+            "t": 562.99,
+            "text": "I thought the gate would hold until morning."
+          },
+          {
+            "first": 2051.22,
+            "t": 2051.22,
+            "text": "Quiet. Something's moving behind the wall."
+          },
+          {
+            "first": 3539.2999999999997,
+            "t": 3539.2999999999997,
+            "text": "You always were a terrible liar, Orin."
+          },
+          {
+            "first": 5077.65,
+            "t": 5077.65,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 6566.54,
+            "t": 6566.54,
+            "text": "The Sunspire was never a tower. It was a warning."
+          }
+        ],
+        "grabs": 200,
+        "reads": 5
+      },
+      {
+        "scenario": "repeat",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 562.56,
+            "t": 562.56,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 5265.879999999999,
+            "t": 5265.879999999999,
+            "text": "Hmm. You're not from around here, are you?"
+          },
+          {
+            "first": 9444.24,
+            "t": 9444.24,
+            "text": "Quiet. Something's moving behind the wall."
+          }
+        ],
+        "grabs": 283,
+        "reads": 3
+      },
+      {
+        "scenario": "static",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 668.57,
+            "t": 668.57,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 4657.639999999999,
+            "t": 4657.639999999999,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 8647.07,
+            "t": 8647.07,
+            "text": "If Valdris falls, the whole valley burns. Is that what you want?"
+          }
+        ],
+        "grabs": 249,
+        "reads": 3
+      },
+      {
+        "scenario": "typewriter",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 762.3,
+            "t": 2101.16,
+            "text": "Kaelith... you came back. After all this time, you actually came back."
+          },
+          {
+            "first": 6072.910000000001,
+            "t": 6937.570000000001,
+            "text": "Don't touch the lantern! It's the only thing keeping them away."
+          },
+          {
+            "first": 12027.83,
+            "t": 12027.83,
+            "text": "I can't promise you'll be safe, but I can promise you won't be alone."
+          }
+        ],
+        "grabs": 389,
+        "reads": 51
+      }
+    ]
+  }
+]

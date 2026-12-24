@@ -58,6 +58,10 @@ public partial class MainWindow : Window
         if (settings.Theme == "system") settings.Theme = NativeDesktop.DarkSystemTheme() ? "dark" : "light";
         OcrMode.ItemsSource = new[] { "Standard", "Enhanced" }; AutoSpeed.ItemsSource = new[] { "Normal", "Fast", "Instant" }; CorrectionStrength.ItemsSource = new[] { "Conservative", "Balanced", "Strong" }; SpeechMode.ItemsSource = new[] { "Replace current line", "Queue next line", "Allow overlapping lines" }; MaxOverlap.ItemsSource = new[] { 2, 3, 4 };
         LoadSettingsUi(); ApplyTheme(); BuildLabel.Text = BuildInformation();
+        // WebView2CompositionControl builds its D3D surface on Loaded and fails for good if the window is minimized then
+        // (a capture while a game is in front), leaving Preview blank; keep it out of the tree until the window is restored.
+        void HostPreview() { if (WindowState == WindowState.Minimized) PreviewDock.Children.Remove(Preview); else if (Preview.Parent == null) PreviewDock.Children.Add(Preview); }
+        StateChanged += (_, _) => HostPreview(); SourceInitialized += (_, _) => HostPreview(); Activated += (_, _) => _ = RenderPreview();
         editDebounce.Tick += async (_, _) => { editDebounce.Stop(); await PreparePreview(); };
         speedDebounce.Tick += (_, _) => { speedDebounce.Stop(); if (Persist() && currentRequest > 0 && currentReplay) rateRevision = speech.SetRate(currentRequest, Editor.Text, settings.Speech.ReaderPlaybackRate); };
         DataObject.AddPastingHandler(Editor, (_, e) => { if (e.DataObject.GetData(DataFormats.UnicodeText) is string text && SpeechText.LooksLikeMarkdown(text)) Dispatcher.BeginInvoke(() => { markdownMode = true; DocumentTabs.SelectedIndex = 1; }); });
@@ -100,7 +104,7 @@ public partial class MainWindow : Window
         OcrMode.SelectedItem = TitleCase(settings.Ocr.RecognitionMode); AutoSpeed.SelectedItem = TitleCase(settings.AutoRead.Speed);
         CorrectionEnabled.IsChecked = settings.Ocr.Enabled; CorrectionStrength.SelectedItem = TitleCase(settings.Ocr.Strength); DebugLogging.IsChecked = settings.Ocr.DebugLogging;
         ProtectedTerms.Text = string.Join(Environment.NewLine, settings.Ocr.ProtectedWords); Rules.ItemsSource = settings.Ocr.Replacements.ToArray();
-        ReaderSpeed.Value = settings.Speech.ReaderPlaybackRate; ReaderSpeedText.Text = settings.Speech.ReaderPlaybackRate.ToString("0.0") + "×"; BaseSpeed.Value = settings.Rate; Volume.Value = settings.Volume; BaseSpeedLabel.Text = "Base speed: " + settings.Rate; VolumeLabel.Text = "Volume: " + (int)settings.Volume;
+        ReaderSpeed.Value = settings.Speech.ReaderPlaybackRate; Editor.FontSize = settings.ReaderFontSize; ReaderSpeedText.Text = settings.Speech.ReaderPlaybackRate.ToString("0.0") + "×"; BaseSpeed.Value = settings.Rate; Volume.Value = settings.Volume; BaseSpeedLabel.Text = "Base speed: " + settings.Rate; VolumeLabel.Text = "Volume: " + (int)settings.Volume;
         SpeechMode.SelectedIndex = settings.Speech.CaptureMode switch { "queue" => 1, "overlap" => 2, _ => 0 }; MaxOverlap.SelectedItem = settings.Speech.MaxOverlap; StartupEnabled.IsChecked = settings.Startup.Enabled;
         var keys = settings.Hotkeys.Values(); for (int i = 0; i < 4; i++) shortcutBoxes[i].Text = keys[i];
         RefreshProfiles(); var monitor = NativeDesktop.Monitors().FirstOrDefault(m => m.Contains(settings.Window.X ?? 0, settings.Window.Y ?? 0)) ?? NativeDesktop.Monitors().First(); Width = Math.Max(MinWidth, settings.Window.Width * 96d / monitor.DpiX); Height = Math.Max(MinHeight, settings.Window.Height * 96d / monitor.DpiY); initializing = previous;
@@ -160,7 +164,7 @@ public partial class MainWindow : Window
     private void ThemeChanged(object sender, RoutedEventArgs e) { if (initializing) return; settings.Theme = dark ? "light" : "dark"; if (Persist()) ApplyTheme(); }
     private void WindowResized(object sender, SizeChangedEventArgs e)
     {
-        if (SidebarColumn == null) return; bool narrow = ActualWidth < 1100; CaptureControlsButton.Visibility = narrow ? Visibility.Visible : Visibility.Collapsed; var show = !narrow || sidebarExpanded; SidebarColumn.Width = new GridLength(show ? Math.Min(310, ActualWidth * .42) : 0); CaptureSidebar.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        if (SidebarColumn == null) return; bool narrow = ActualWidth < 1100; CaptureControlsButton.Visibility = narrow ? Visibility.Visible : Visibility.Collapsed; var show = !narrow || sidebarExpanded; SidebarColumn.Width = new GridLength(show ? Math.Min(330, ActualWidth * .42) : 0); CaptureSidebar.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
         if (VoiceWorkspace != null)
         {
             VoiceWorkspace.ColumnDefinitions[1].Width = narrow ? new GridLength(0) : new GridLength(1, GridUnitType.Star); Grid.SetRow(ShortcutCard, narrow ? 1 : 0); Grid.SetColumn(ShortcutCard, narrow ? 0 : 1); Grid.SetRow(UtilitiesCard, narrow ? 2 : 1); Grid.SetColumnSpan(UtilitiesCard, narrow ? 1 : 2);
@@ -221,11 +225,12 @@ public partial class MainWindow : Window
     }
     public void SetText(string text, bool markdown, bool cancelPlayback = true)
     {
-        InvalidateReading(cancelPlayback); programmatic = true; Editor.Text = text; programmatic = false; markdownMode = markdown; revision++; prepared = null; rendered = null; imagesApproved = false; DocumentTabs.SelectedIndex = markdown ? 1 : 0; TextMetadata.Text = $"{text.Length} characters · {Editor.Document.LineCount} lines"; _ = PreparePreview(); UpdateTransport();
+        InvalidateReading(cancelPlayback); programmatic = true; Editor.Text = text; programmatic = false; markdownMode = markdown; revision++; prepared = null; rendered = null; imagesApproved = false; DocumentTabs.SelectedIndex = markdown ? 1 : 0; TextMetadata.Text = Size(text.Length, Editor.Document.LineCount); _ = PreparePreview(); UpdateTransport();
     }
+    private static string Size(int characters, int lines) => $"{characters:N0} character{(characters == 1 ? "" : "s")} · {lines:N0} line{(lines == 1 ? "" : "s")}";
     private void EditorChanged(object? sender, EventArgs e)
     {
-        if (initializing || programmatic) return; InvalidateReading(); correction = null; revision++; prepared = null; rendered = null; imagesApproved = false; TextMetadata.Text = Editor.Text.Length == 0 ? "Type or paste text, or capture it from the screen." : $"Edited text · {Editor.Text.Length} characters · {Editor.Document.LineCount} lines"; editDebounce.Stop(); editDebounce.Start(); UpdateTransport();
+        if (initializing || programmatic) return; InvalidateReading(); correction = null; revision++; prepared = null; rendered = null; imagesApproved = false; TextMetadata.Text = Editor.Text.Length == 0 ? "Type or paste text, or capture it from the screen." : "Edited text · " + Size(Editor.Text.Length, Editor.Document.LineCount); editDebounce.Stop(); editDebounce.Start(); UpdateTransport();
     }
     private void InvalidateReading(bool cancel = true) { if (cancel && currentRequest > 0) speech.Cancel(currentRequest); currentRequest = 0; playbackRevision = rateRevision = 0; paused = false; hasTiming = false; currentOffset = 0; ClearHighlight(); }
     private SpeechDocument PrepareDocument()
@@ -268,7 +273,7 @@ public partial class MainWindow : Window
     {
         if (initializing || Preview == null || !ReferenceEquals(e.Source, DocumentTabs)) return;
         Preview.Visibility = DocumentTabs.SelectedIndex == 1 ? Visibility.Visible : Visibility.Collapsed;
-        if (DocumentTabs.SelectedIndex == 1) { if (!markdownMode) { markdownMode = true; prepared = null; rendered = null; } await PreparePreview(); }
+        if (DocumentTabs.SelectedIndex == 1) { _ = Dispatcher.BeginInvoke(DispatcherPriority.Background, () => _ = RenderPreview()); /* once the tab's content has loaded, a lost Preview surface can be seen and repaired */ if (!markdownMode) { markdownMode = true; prepared = null; rendered = null; } await PreparePreview(); }
         else { Editor.TextArea.TextView.Redraw(); RestoreEditHighlight(); _ = Dispatcher.BeginInvoke(DispatcherPriority.Input, () => { if (DocumentTabs.SelectedIndex == 0 && (Keyboard.FocusedElement is TabItem || Keyboard.FocusedElement == DocumentTabs)) Editor.Focus(); }); }
     }
     private async Task EnsurePreview()
@@ -277,7 +282,7 @@ public partial class MainWindow : Window
         try
         {
             var folder = Path.Combine(Path.GetDirectoryName(store.PathName)!, "WebView2"); var env = await desktop.CreatePreviewEnvironment(folder); await Preview.EnsureCoreWebView2Async(env);
-            var core = Preview.CoreWebView2; core.Settings.AreDevToolsEnabled = false; core.Settings.AreHostObjectsAllowed = false; core.Settings.IsStatusBarEnabled = false;
+            var core = Preview.CoreWebView2; core.Settings.AreDevToolsEnabled = false; core.Settings.AreHostObjectsAllowed = false; core.Settings.IsStatusBarEnabled = false; core.Settings.AreBrowserAcceleratorKeysEnabled = false;
             core.SetVirtualHostNameToFolderMapping("gtr-preview.local", desktop.PreviewAssetDirectory, CoreWebView2HostResourceAccessKind.DenyCors);
             core.SetVirtualHostNameToFolderMapping("gtr-assets.local", Path.Combine(AppContext.BaseDirectory, "assets", "markdown_preview"), CoreWebView2HostResourceAccessKind.Allow);
             core.AddWebResourceRequestedFilter("*", CoreWebView2WebResourceContext.All);
@@ -301,10 +306,23 @@ public partial class MainWindow : Window
             }
             finally { core.NavigationCompleted -= navigation; }
             if (quitting) return;
-            previewReady = true; PreviewError.Text = "";
+            previewReady = true; PreviewError.Text = ""; Preview.ZoomFactor = settings.ReaderFontSize / 16;
         }
         catch (Exception e) { previewReady = false; PreviewError.Text = "Preview is unavailable. Edit and speech still work. Check the Microsoft Edge WebView2 Runtime. " + e.Message; Preview.Visibility = Visibility.Collapsed; LoadImagesButton.Visibility = Visibility.Collapsed; }
         finally { previewLoading = false; }
+    }
+    // The composition control draws through a D3D image whose surface can be lost for good while the app runs
+    // (a fullscreen game, display or driver reset), leaving Preview blank. The control never rebuilds it, so swap in a fresh one.
+    private void RepairPreview()
+    {
+        if (!previewReady || previewLoading || !Preview.IsLoaded || !Preview.IsVisible) return;
+        PreviewDock.UpdateLayout(); // the tab may have just been shown, before any layout pass sized the control
+        if (Preview.ActualWidth < 1 || Preview.Template?.FindName("PART_image", Preview) is not System.Windows.Controls.Image image) return;
+        if (image.ActualWidth >= 1 || image.Source is System.Windows.Interop.D3DImage { IsFrontBufferAvailable: false }) return; // still drawing, or the device is only away for now
+        DebugLog("Preview surface was lost; rebuilding the preview.");
+        var lost = Preview; PreviewDock.Children.Remove(lost); UnregisterName("Preview"); lost.Dispose();
+        Preview = new Microsoft.Web.WebView2.Wpf.WebView2CompositionControl(); RegisterName("Preview", Preview); PreviewDock.Children.Add(Preview);
+        previewReady = false; renderedRevision = renderedThemeRevision = -1;
     }
     private async Task RenderPreview()
     {
@@ -314,7 +332,7 @@ public partial class MainWindow : Window
         {
             do
             {
-                previewRenderPending = false; await EnsurePreview(); if (quitting || !previewReady || rendered == null || DocumentTabs.SelectedIndex != 1) return;
+                previewRenderPending = false; RepairPreview(); await EnsurePreview(); if (quitting || !previewReady || rendered == null || DocumentTabs.SelectedIndex != 1) return;
                 var version = revision; var appearance = themeRevision; var document = rendered;
                 if (renderedRevision != version || renderedThemeRevision != appearance)
                 {
@@ -409,12 +427,17 @@ public partial class MainWindow : Window
     private void NextSentence(object sender, RoutedEventArgs e) => Navigate(1);
     private void Navigate(int direction) { if (currentRequest == 0 || !hasTiming) { SetStatus("This voice supplies no usable word timing for sentence navigation."); return; } var doc = PrepareDocument(); var index = SentenceIndex(doc); var target = index + direction; if (target < 0 || target >= doc.Sentences.Count) return; currentOffset = doc.Sentences[target].SourceStart; playbackRevision = speech.Seek(currentRequest, Editor.Text, currentOffset, false, true); UpdateTransport(); }
     private int SentenceIndex(SpeechDocument document) { int low = 0, high = document.Sentences.Count - 1, found = 0; while (low <= high) { int middle = low + (high - low) / 2; if (document.Sentences[middle].SourceStart <= currentOffset) { found = middle; low = middle + 1; } else high = middle - 1; } return found; }
-    private void UpdateTransport() { if (PlayButton == null) return; var text = currentRequest == 0 || paused ? "Play" : "Pause"; if (ButtonText(PlayButton) != text) PlayButton.Content = text; DecorateButton(PlayButton, currentRequest != 0 && !paused ? "pause" : "play"); PlayButton.IsEnabled = !string.IsNullOrWhiteSpace(Editor.Text); var doc = prepared; var index = doc == null ? 0 : SentenceIndex(doc); transportSentence = index; PreviousButton.IsEnabled = currentRequest > 0 && hasTiming && index > 0; NextButton.IsEnabled = currentRequest > 0 && hasTiming && doc != null && index < doc.Sentences.Count - 1; PreviousButton.ToolTip = NextButton.ToolTip = hasTiming ? "Move to the adjacent spoken sentence" : "Sentence navigation needs word timing from the voice"; CorrectionsButton.IsEnabled = correction != null; }
-    private void ReaderSpeedChanged(object sender, RoutedPropertyChangedEventArgs<double> e) { if (initializing || ReaderSpeedText == null) return; settings.Speech.ReaderPlaybackRate = Math.Round(e.NewValue, 1); ReaderSpeedText.Text = settings.Speech.ReaderPlaybackRate.ToString("0.0") + "×"; speedDebounce.Stop(); speedDebounce.Start(); }
+    private void UpdateTransport() { if (PlayButton == null) return; var text = currentRequest == 0 || paused ? "Play" : "Pause"; if (ButtonText(PlayButton) != text) PlayButton.Content = text; DecorateButton(PlayButton, currentRequest != 0 && !paused ? "pause" : "play"); PlayButton.IsEnabled = !string.IsNullOrWhiteSpace(Editor.Text); var doc = prepared; var index = doc == null ? 0 : SentenceIndex(doc); transportSentence = index; PreviousButton.IsEnabled = currentRequest > 0 && hasTiming && index > 0; NextButton.IsEnabled = currentRequest > 0 && hasTiming && doc != null && index < doc.Sentences.Count - 1; PreviousButton.ToolTip = hasTiming ? "Previous sentence (Alt+Left)" : "Sentence navigation needs word timing from the voice"; NextButton.ToolTip = hasTiming ? "Next sentence (Alt+Right)" : PreviousButton.ToolTip; CorrectionsButton.IsEnabled = correction != null; ReadAgainButton.IsEnabled = CopyButton.IsEnabled = ClearButton.IsEnabled = PlayButton.IsEnabled; ResetSpeedButton.IsEnabled = Math.Abs(ReaderSpeed.Value - 1) > .01; }
+    private void ReaderSpeedChanged(object sender, RoutedPropertyChangedEventArgs<double> e) { if (initializing || ReaderSpeedText == null) return; settings.Speech.ReaderPlaybackRate = Math.Round(e.NewValue, 1); ReaderSpeedText.Text = settings.Speech.ReaderPlaybackRate.ToString("0.0") + "×"; ResetSpeedButton.IsEnabled = Math.Abs(e.NewValue - 1) > .01; speedDebounce.Stop(); speedDebounce.Start(); }
     private void ResetReaderSpeed(object sender, RoutedEventArgs e) => ReaderSpeed.Value = 1;
     public void ClearReader() { manualCapture?.Cancel(); InvalidateReading(); correction = null; SetText("", false); TextMetadata.Text = "Type or paste text, or capture it from the screen."; DocumentTabs.SelectedIndex = 0; Preview.Visibility = Visibility.Collapsed; Dispatcher.BeginInvoke(DispatcherPriority.Input, () => { if (DocumentTabs.SelectedIndex == 0) { Editor.UpdateLayout(); Editor.Focus(); Keyboard.Focus(Editor.TextArea); } }); SetStatus("Text cleared."); }
     private void ClearText(object sender, RoutedEventArgs e) => ClearReader();
-    private void CopyText(object sender, RoutedEventArgs e) { if (Editor.Text.Length > 0) Clipboard.SetText(Editor.Text); }
+    private void CopyText(object sender, RoutedEventArgs e)
+    {
+        if (Editor.Text.Length == 0) return;
+        try { Clipboard.SetText(Editor.Text); SetStatus($"Copied {Editor.Text.Length:N0} characters."); }
+        catch (System.Runtime.InteropServices.COMException) { SetStatus("The clipboard is busy in another app. Try Copy again."); }
+    }
     private void StopAudio(object sender, RoutedEventArgs e) { auto.Stop(); speech.StopAll(); InvalidateReading(); SetStatus("Audio and Auto-Read stopped."); }
     private void OcrModeChanged(object sender, SelectionChangedEventArgs e) { if (initializing || OcrMode.SelectedItem is not string s) return; settings.Ocr.RecognitionMode = s.ToLowerInvariant(); Persist(); }
     private void AutoSpeedChanged(object sender, SelectionChangedEventArgs e) { if (initializing || AutoSpeed.SelectedItem is not string s) return; settings.AutoRead.Speed = s.ToLowerInvariant(); if (!Persist()) { initializing = true; AutoSpeed.SelectedItem = TitleCase(settings.AutoRead.Speed); initializing = false; } }
@@ -422,12 +445,16 @@ public partial class MainWindow : Window
     private void ToggleAuto(object sender, RoutedEventArgs e) { if (auto.Active) auto.Stop(); else { try { var area = settings.SelectedProfile.Area ?? throw new InvalidOperationException("Set a capture area first."); _ = CaptureGeometry.Resolve(area, NativeDesktop.Monitors()); auto.Start(area); } catch (Exception error) { SetStatus(error.Message); } } }
     private void CorrectionOptionsChanged(object sender, RoutedEventArgs e) { if (initializing) return; settings.Ocr.Enabled = CorrectionEnabled.IsChecked == true; settings.Ocr.DebugLogging = DebugLogging.IsChecked == true; Persist(); }
     private void CorrectionStrengthChanged(object sender, SelectionChangedEventArgs e) { if (initializing || CorrectionStrength.SelectedItem is not string s) return; settings.Ocr.Strength = s.ToLowerInvariant(); Persist(); }
-    private void SaveProtected(object sender, RoutedEventArgs e) { settings.Ocr.ProtectedWords = ProtectedTerms.Text.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList(); Persist(); SetStatus("Protected terms saved."); }
+    private void SaveProtected(object sender, RoutedEventArgs e) { settings.Ocr.ProtectedWords = ProtectedTermsList(); if (Persist()) SetStatus("Protected terms saved."); }
+    private List<string> ProtectedTermsList() => ProtectedTerms.Text.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
+    // Leaving the box saves, so edits are not lost by switching tabs without clicking Save.
+    private void ProtectedTermsLostFocus(object sender, RoutedEventArgs e) { if (!ProtectedTermsList().SequenceEqual(settings.Ocr.ProtectedWords)) SaveProtected(sender, e); }
+    private void RulesKeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Delete) { DeleteRule(sender, e); e.Handled = true; } else if (e.Key == Key.Enter) { EditRule(sender, e); e.Handled = true; } }
     private void AddRule(object sender, RoutedEventArgs e) => EditReplacement(null);
     private void EditRule(object sender, RoutedEventArgs e) { if (Rules.SelectedItem is ReplacementRule rule) EditReplacement(rule); }
     private void RuleDoubleClick(object sender, MouseButtonEventArgs e) => EditRule(sender, e);
     private void RuleEnabledChanged(object sender, RoutedEventArgs e) { if (!Persist()) Rules.ItemsSource = settings.Ocr.Replacements.ToArray(); }
-    private void DeleteRule(object sender, RoutedEventArgs e) { if (Rules.SelectedItem is ReplacementRule rule) { settings.Ocr.Replacements.Remove(rule); Persist(); Rules.ItemsSource = settings.Ocr.Replacements.ToArray(); } }
+    private void DeleteRule(object sender, RoutedEventArgs e) { if (Rules.SelectedItem is ReplacementRule rule && Dialogs.Confirm(this, "Delete rule", "Delete the rule “" + rule.Original + "” → “" + rule.Replacement + "”?")) { settings.Ocr.Replacements.Remove(rule); Persist(); Rules.ItemsSource = settings.Ocr.Replacements.ToArray(); } }
     private ReplacementRule? EditReplacement(ReplacementRule? existing, string original = "")
     {
         var rule = Dialogs.Replacement(this, existing, original, text => speech.Submit(SpeechText.Prepare(text), SpeechOptionsFor(false, true)));
@@ -487,6 +514,8 @@ public partial class MainWindow : Window
     private void HideToTray(object sender, RoutedEventArgs e) { if (tray != null) Hide(); else SetStatus("The tray icon is unavailable; settings remain visible."); }
     private void WindowClosing(object? sender, CancelEventArgs e)
     {
+        // Without a tray icon there is no other way to quit, so closing really closes.
+        if (!quitting && tray == null && !noIntegrations) { quitting = true; Dispatcher.BeginInvoke(() => Application.Current.Shutdown()); }
         if (!quitting) { SaveWindow(); e.Cancel = true; WindowState = WindowState.Minimized; return; }
         SaveWindow(); editDebounce.Stop(); speedDebounce.Stop(); preparation?.Cancel(); manualCapture?.Cancel(); auto.Dispose(); hotkeys?.Dispose(); tray?.Dispose(); speech.Dispose(); Preview.Dispose();
     }
@@ -498,6 +527,41 @@ public partial class MainWindow : Window
     private void RememberPhysicalPlacement() { if (initializing || restoringWindow || WindowState != WindowState.Normal || !IsVisible) return; var hwnd = new WindowInteropHelper(this).Handle; if (hwnd != 0 && NativeDesktop.GetWindowRect(hwnd, out var r)) normalBounds = [r.Left, r.Top, r.Right, r.Bottom]; }
     private void SaveWindow() { if (initializing || WindowState == WindowState.Minimized) return; RememberPhysicalPlacement(); if (normalBounds is not { } b) return; settings.Window = new() { Width = b[2] - b[0], Height = b[3] - b[1], X = b[0], Y = b[1], State = WindowState == WindowState.Maximized ? "maximized" : "normal" }; Persist(); }
     public void Quit() { quitting = true; Close(); Application.Current.Shutdown(); }
+    private void WindowKeyDown(object sender, KeyEventArgs e)
+    {
+        if (MainTabs.SelectedIndex != 0) return;
+        var key = e.Key == Key.System ? e.SystemKey : e.Key; var modifiers = Keyboard.Modifiers;
+        if (key == Key.Enter && modifiers == ModifierKeys.Control) { if (PlayButton.IsEnabled) PlayPause(this, e); }
+        else if (key == Key.F5 && modifiers == ModifierKeys.None) { if (ReadAgainButton.IsEnabled) ReadAgain(this, e); }
+        else if (key is Key.Left or Key.Right && modifiers == ModifierKeys.Alt) { if ((key == Key.Left ? PreviousButton : NextButton).IsEnabled) Navigate(key == Key.Left ? -1 : 1); }
+        else if (modifiers == ModifierKeys.Control && key is Key.OemPlus or Key.Add) SetReaderFontSize(settings.ReaderFontSize + 1);
+        else if (modifiers == ModifierKeys.Control && key is Key.OemMinus or Key.Subtract) SetReaderFontSize(settings.ReaderFontSize - 1);
+        else if (modifiers == ModifierKeys.Control && key is Key.D0 or Key.NumPad0) SetReaderFontSize(16);
+        // Esc stops only while something plays, and never steals it from an open dropdown.
+        else if (key == Key.Escape && modifiers == ModifierKeys.None && (currentRequest > 0 || auto.Active) && !Profiles.IsDropDownOpen && !OcrMode.IsDropDownOpen && !AutoSpeed.IsDropDownOpen && Editor.ContextMenu?.IsOpen != true) StopAudio(this, e);
+        else return;
+        e.Handled = true;
+    }
+    private void EditorMouseWheel(object sender, MouseWheelEventArgs e) { if (Keyboard.Modifiers != ModifierKeys.Control) return; SetReaderFontSize(settings.ReaderFontSize + Math.Sign(e.Delta)); e.Handled = true; }
+    private void SetReaderFontSize(double size)
+    {
+        size = Math.Clamp(size, 10, 36); if (size == settings.ReaderFontSize) return;
+        settings.ReaderFontSize = size; Editor.FontSize = size; if (previewReady) Preview.ZoomFactor = size / 16; Persist(); SetStatus($"Text size {size:0} (Ctrl+0 resets).");
+    }
+    private static readonly string[] TextFiles = [".txt", ".text", ".md", ".markdown"];
+    private void EditorDragOver(object sender, DragEventArgs e) { if (!e.Data.GetDataPresent(DataFormats.FileDrop)) return; e.Effects = DragDropEffects.Copy; e.Handled = true; }
+    private void EditorDrop(object sender, DragEventArgs e)
+    {
+        if (e.Data.GetData(DataFormats.FileDrop) is not string[] files) return; e.Handled = true;
+        var extension = files.Length == 1 ? Path.GetExtension(files[0]).ToLowerInvariant() : "";
+        if (!TextFiles.Contains(extension)) { SetStatus("Drop one .txt or .md file to read it."); return; }
+        try
+        {
+            if (new FileInfo(files[0]).Length > 5_000_000) { SetStatus("That file is larger than 5 MB."); return; }
+            var text = File.ReadAllText(files[0]); correction = null; SetText(text, extension is ".md" or ".markdown" || SpeechText.LooksLikeMarkdown(text)); SetStatus("Opened " + Path.GetFileName(files[0]) + ".");
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { SetStatus("The file could not be opened: " + error.Message); }
+    }
     private void BuildContextMenu()
     {
         var menu = new ContextMenu();

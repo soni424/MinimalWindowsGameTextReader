@@ -10,6 +10,7 @@ public sealed class AppSettings
     [JsonPropertyName("voice")] public string Voice { get; set; } = "";
     [JsonPropertyName("rate")] public int Rate { get; set; }
     [JsonPropertyName("volume")] public double Volume { get; set; } = 100;
+    [JsonPropertyName("reader_font_size")] public double ReaderFontSize { get; set; } = 16;
     [JsonPropertyName("speech")] public SpeechSettings Speech { get; set; } = new();
     [JsonPropertyName("auto_read")] public AutoReadSettings AutoRead { get; set; } = new();
     [JsonPropertyName("startup")] public StartupSettings Startup { get; set; } = new();
@@ -163,7 +164,7 @@ public static class SettingsCodec
     public static AppSettings Normalize(AppSettings s)
     {
         s.Theme = Choice(s.Theme, "system", "system", "dark", "light"); s.Voice = (s.Voice ?? "")[..Math.Min((s.Voice ?? "").Length, 1024)];
-        s.Rate = Math.Clamp(s.Rate, -10, 10); s.Volume = double.IsFinite(s.Volume) ? Math.Clamp(s.Volume, 0, 100) : 100;
+        s.Rate = Math.Clamp(s.Rate, -10, 10); s.Volume = double.IsFinite(s.Volume) ? Math.Clamp(s.Volume, 0, 100) : 100; s.ReaderFontSize = double.IsFinite(s.ReaderFontSize) ? Math.Round(Math.Clamp(s.ReaderFontSize, 10, 36)) : 16;
         s.Speech ??= new(); s.Speech.CaptureMode = Choice(s.Speech.CaptureMode, "replace", "replace", "queue", "overlap");
         s.Speech.MaxOverlap = Math.Clamp(s.Speech.MaxOverlap, 2, 4); s.Speech.ReaderPlaybackRate = double.IsFinite(s.Speech.ReaderPlaybackRate) ? Math.Round(Math.Clamp(s.Speech.ReaderPlaybackRate, .5, 2), 1) : 1;
         s.AutoRead ??= new(); s.AutoRead.Speed = Choice(s.AutoRead.Speed, "normal", "normal", "fast", "instant"); s.Startup ??= new(); s.Window ??= new();

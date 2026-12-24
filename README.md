@@ -6,6 +6,9 @@ The application is a .NET 10/WPF program in [`csharp`](csharp/README.md). The po
 
 [Download the latest Windows release](https://github.com/soni424/MinimalWindowsGameTextReader/releases/latest)
 
+> **Version 3** is a new program written in Rust: one file of 7 MB, a new interface, better recognition and faster Auto-Read.
+> It lives in [`rust`](rust/README.md) and uses the same settings. The rest of this page describes version 2.
+
 ## Highlights
 
 - Reads a reusable fixed screen region or a one-time snippet selection.
@@ -38,7 +41,8 @@ The script restores locked dependencies, runs the tests, and creates a portable 
 
 ## Repository layout
 
-- `csharp/` — application source, tests and build script.
+- `rust/` — version 3: source, tests, measurements, build and install scripts.
+- `csharp/` — version 2: application source, tests and build script.
 - `assets/` — application icon, action icons and Markdown Preview (KaTeX) files used by the build.
 - `test_ocr_passages.json` — OCR passages used by the correction tests.
 - `RELEASE_NOTES.md` — changes in each build; copied into the release ZIP.

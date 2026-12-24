@@ -1,0 +1,24 @@
+[workspace]
+members = ["core", "app"]
+resolver = "2"
+
+[workspace.package]
+version = "3.0.0"
+edition = "2021"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Almost as fast as a release build and much quicker to make, for trying things out.
+[profile.quick]
+inherits = "release"
+lto = false
+codegen-units = 16
+
+# Tests decode images and audio; plain debug builds are too slow for that.
+[profile.dev]
+opt-level = 1

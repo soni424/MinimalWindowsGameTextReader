@@ -1,0 +1,42 @@
+[package]
+name = "game-text-reader"
+description = "Reads game text from the screen aloud."
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lib]
+name = "gtr"
+path = "src/lib.rs"
+
+[[bin]]
+name = "GameTextReader"
+path = "src/main.rs"
+
+[[bin]]
+name = "gtr-bench"
+path = "src/bin/bench.rs"
+
+[build-dependencies]
+winresource = { version = "0.1", default-features = false }
+
+[dependencies]
+gtr-core = { path = "../core" }
+serde_json = { version = "1", features = ["preserve_order"] }
+accesskit = "0.25"
+accesskit_windows = "0.35"
+windows-core = "0.62"
+
+[dependencies.windows]
+version = "0.62"
+features = [
+    "Foundation", "Foundation_Collections", "Globalization", "Graphics_Imaging", "Media", "Media_Core", "Media_Ocr",
+    "Media_SpeechSynthesis", "Storage_Streams",
+    "Win32_Foundation", "Win32_Globalization", "Win32_Graphics_DirectWrite", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi",
+    "Win32_Graphics_Imaging", "Win32_Media_Audio", "Win32_Media_Multimedia", "Win32_Media_Speech",
+    "Win32_Networking_WinHttp", "Win32_Security", "Win32_System_Com", "Win32_System_Com_StructuredStorage",
+    "Win32_System_DataExchange", "Win32_System_Diagnostics_ToolHelp", "Win32_System_LibraryLoader",
+    "Win32_System_Memory", "Win32_System_Ole", "Win32_System_ProcessStatus", "Win32_System_Registry", "Win32_System_StationsAndDesktops", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_System_Variant",
+    "Win32_UI_Accessibility", "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Input_Ime",
+    "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging",
+]

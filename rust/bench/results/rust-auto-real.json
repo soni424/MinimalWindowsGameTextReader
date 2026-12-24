@@ -1,0 +1,3098 @@
+[
+  {
+    "speed": "normal",
+    "phase": 0.0,
+    "cpuPercentPerWatcher": 1.5,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2510.48,
+            "t": 2510.48,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6000.849999999999,
+            "t": 6000.849999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8756.649999999998,
+            "t": 8756.649999999998,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 13299.779999999999,
+            "t": 13299.779999999999,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 15558.599999999999,
+            "t": 15558.599999999999,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 249,
+        "reads": 26
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 1690.81,
+            "t": 1690.81,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4052.5,
+            "t": 4052.5,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5941.1,
+            "t": 5941.1,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8856.94,
+            "t": 8856.94,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 10633.01,
+            "t": 10633.01,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 165,
+        "reads": 15
+      },
+      {
+        "scenario": "small-45",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 1980.69,
+            "t": 1980.69,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4627.620000000001,
+            "t": 4627.620000000001,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 7017.130000000001,
+            "t": 7017.130000000001,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10384.689999999999,
+            "t": 10384.689999999999,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 12152.689999999999,
+            "t": 12152.689999999999,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 199,
+        "reads": 20
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2767.0100000000007,
+            "t": 2767.0100000000007,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6890.99,
+            "t": 6890.99,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9786.949999999999,
+            "t": 9786.949999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 15097.329999999998,
+            "t": 15097.329999999998,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 17592.16,
+            "t": 17592.16,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 280,
+        "reads": 31
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 1920.92,
+            "t": 1920.92,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4660.830000000001,
+            "t": 4660.830000000001,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6925.59,
+            "t": 6925.59,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10393.9,
+            "t": 10393.9,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 12230.1,
+            "t": 12230.1,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 197,
+        "reads": 18
+      }
+    ]
+  },
+  {
+    "speed": "normal",
+    "phase": 7.0,
+    "cpuPercentPerWatcher": 1.52,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2516.53,
+            "t": 2516.53,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6074.929999999999,
+            "t": 6074.929999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8704.22,
+            "t": 8704.22,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 13288.19,
+            "t": 13288.19,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 15596.75,
+            "t": 15596.75,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 248,
+        "reads": 26
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 1698.4199999999998,
+            "t": 1698.4199999999998,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4103.74,
+            "t": 4103.74,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5890.61,
+            "t": 5890.61,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8900.130000000001,
+            "t": 8900.130000000001,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 10687.210000000001,
+            "t": 10687.210000000001,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 167,
+        "reads": 16
+      },
+      {
+        "scenario": "small-45",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 1988.93,
+            "t": 1988.93,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4723.98,
+            "t": 4723.98,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6923.1,
+            "t": 6923.1,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10458.390000000001,
+            "t": 10458.390000000001,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 12268.250000000002,
+            "t": 12268.250000000002,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 197,
+        "reads": 21
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2773.1699999999996,
+            "t": 2773.1699999999996,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6839.140000000001,
+            "t": 6839.140000000001,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9781.54,
+            "t": 9781.54,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 14992.800000000001,
+            "t": 14992.800000000001,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 17586.899999999998,
+            "t": 17586.899999999998,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 279,
+        "reads": 31
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 1927.9,
+            "t": 1927.9,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4665.02,
+            "t": 4665.02,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6925.590000000001,
+            "t": 6925.590000000001,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10392.29,
+            "t": 10392.29,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 12227.960000000001,
+            "t": 12227.960000000001,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 197,
+        "reads": 18
+      }
+    ]
+  },
+  {
+    "speed": "normal",
+    "phase": 13.0,
+    "cpuPercentPerWatcher": 1.4,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2520.64,
+            "t": 2520.64,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6097.370000000001,
+            "t": 6097.370000000001,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8730.33,
+            "t": 8730.33,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10245.3,
+            "t": 13305.499999999998,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 15563.279999999999,
+            "t": 15563.279999999999,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 250,
+        "reads": 24
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 1703.5399999999997,
+            "t": 1703.5399999999997,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 3983.07,
+            "t": 3983.07,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5920.119999999999,
+            "t": 5920.119999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8857.89,
+            "t": 8857.89,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 10633.699999999999,
+            "t": 10633.699999999999,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 165,
+        "reads": 15
+      },
+      {
+        "scenario": "small-45",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 1991.05,
+            "t": 1991.05,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4726.04,
+            "t": 4726.04,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6924.85,
+            "t": 6924.85,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10335.910000000002,
+            "t": 10335.910000000002,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 12217.860000000002,
+            "t": 12217.860000000002,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 196,
+        "reads": 20
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2903.2699999999995,
+            "t": 2903.2699999999995,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6856.0,
+            "t": 6856.0,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9753.41,
+            "t": 9753.41,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 15016.430000000002,
+            "t": 15016.430000000002,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 17539.78,
+            "t": 17539.78,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 277,
+        "reads": 33
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 1934.16,
+            "t": 1934.16,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4601.53,
+            "t": 4601.53,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6902.08,
+            "t": 6902.08,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10440.880000000001,
+            "t": 10440.880000000001,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 12296.540000000003,
+            "t": 12296.540000000003,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 195,
+        "reads": 18
+      }
+    ]
+  },
+  {
+    "speed": "normal",
+    "phase": 20.0,
+    "cpuPercentPerWatcher": 1.36,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2557.7599999999998,
+            "t": 2557.7599999999998,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6134.209999999999,
+            "t": 6134.209999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8835.31,
+            "t": 8835.31,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10249.82,
+            "t": 13239.12,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 15596.560000000001,
+            "t": 15596.560000000001,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 250,
+        "reads": 25
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 1712.23,
+            "t": 1712.23,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4048.21,
+            "t": 4048.21,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5935.530000000001,
+            "t": 5935.530000000001,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8850.000000000002,
+            "t": 8850.000000000002,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 10626.350000000002,
+            "t": 10626.350000000002,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 165,
+        "reads": 16
+      },
+      {
+        "scenario": "small-45",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2047.1899999999998,
+            "t": 2047.1899999999998,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4661.819999999999,
+            "t": 4661.819999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6920.339999999999,
+            "t": 6920.339999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10383.289999999999,
+            "t": 10383.289999999999,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 12150.93,
+            "t": 12150.93,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 199,
+        "reads": 20
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2909.8299999999995,
+            "t": 2909.8299999999995,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6824.06,
+            "t": 6824.06,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9765.13,
+            "t": 9765.13,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 15050.18,
+            "t": 15050.18,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 17620.53,
+            "t": 17620.53,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 278,
+        "reads": 32
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 1892.35,
+            "t": 1892.35,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4676.61,
+            "t": 4676.61,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6990.82,
+            "t": 6990.82,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10318.24,
+            "t": 10318.24,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 12254.099999999999,
+            "t": 12254.099999999999,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 195,
+        "reads": 18
+      }
+    ]
+  },
+  {
+    "speed": "normal",
+    "phase": 27.0,
+    "cpuPercentPerWatcher": 1.56,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2564.96,
+            "t": 2564.96,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6039.84,
+            "t": 6039.84,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8722.380000000001,
+            "t": 8722.380000000001,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10237.35,
+            "t": 13279.19,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 15589.080000000002,
+            "t": 15589.080000000002,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 246,
+        "reads": 25
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 1717.93,
+            "t": 1717.93,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4051.9900000000007,
+            "t": 4051.9900000000007,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5939.84,
+            "t": 5939.84,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8854.220000000001,
+            "t": 8854.220000000001,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 10630.390000000001,
+            "t": 10630.390000000001,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 165,
+        "reads": 16
+      },
+      {
+        "scenario": "small-45",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2055.61,
+            "t": 2055.61,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4796.47,
+            "t": 4796.47,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6895.01,
+            "t": 6895.01,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10317.34,
+            "t": 10317.34,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 12206.35,
+            "t": 12206.35,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 194,
+        "reads": 21
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2917.2899999999995,
+            "t": 2917.2899999999995,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6835.439999999998,
+            "t": 6835.439999999998,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9776.119999999999,
+            "t": 9776.119999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 14987.81,
+            "t": 14987.81,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 17581.25,
+            "t": 17581.25,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 280,
+        "reads": 32
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2023.33,
+            "t": 2023.33,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4591.0599999999995,
+            "t": 4591.0599999999995,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 7005.699999999999,
+            "t": 7005.699999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10375.020000000002,
+            "t": 10375.020000000002,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 12210.870000000003,
+            "t": 12210.870000000003,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 197,
+        "reads": 19
+      }
+    ]
+  },
+  {
+    "speed": "normal",
+    "phase": 34.0,
+    "cpuPercentPerWatcher": 1.46,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2641.94,
+            "t": 2641.94,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6117.22,
+            "t": 6117.22,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8747.83,
+            "t": 8747.83,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 13288.249999999998,
+            "t": 13288.249999999998,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 15596.059999999998,
+            "t": 15596.059999999998,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 251,
+        "reads": 27
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 1724.0,
+            "t": 1724.0,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 3934.73,
+            "t": 3934.73,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5920.889999999999,
+            "t": 5920.889999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8857.730000000001,
+            "t": 8857.730000000001,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 10633.060000000001,
+            "t": 10633.060000000001,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 164,
+        "reads": 15
+      },
+      {
+        "scenario": "small-45",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2063.49,
+            "t": 2063.49,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4679.75,
+            "t": 4679.75,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6988.78,
+            "t": 6988.78,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10382.739999999998,
+            "t": 10382.739999999998,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 12150.769999999999,
+            "t": 12150.769999999999,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 197,
+        "reads": 20
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 2923.7999999999993,
+            "t": 2923.7999999999993,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6817.91,
+            "t": 6817.91,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9831.289999999999,
+            "t": 9831.289999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 14966.789999999999,
+            "t": 14966.789999999999,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 17590.780000000002,
+            "t": 17590.780000000002,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 279,
+        "reads": 32
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "normal",
+        "spoken": [
+          {
+            "first": 1961.47,
+            "t": 1961.47,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4746.55,
+            "t": 4746.55,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6954.32,
+            "t": 6954.32,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10331.339999999998,
+            "t": 10331.339999999998,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 12267.329999999998,
+            "t": 12267.329999999998,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 195,
+        "reads": 19
+      }
+    ]
+  },
+  {
+    "speed": "fast",
+    "phase": 0.0,
+    "cpuPercentPerWatcher": 2.5,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1738.94,
+            "t": 2276.3799999999997,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 5809.469999999999,
+            "t": 5809.469999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8586.94,
+            "t": 8586.94,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10116.050000000001,
+            "t": 13091.110000000002,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 14442.030000000002,
+            "t": 15422.090000000002,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 322,
+        "reads": 40
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1283.22,
+            "t": 1488.06,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 3775.94,
+            "t": 3775.94,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5872.05,
+            "t": 5872.05,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 7370.07,
+            "t": 8676.04,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 9998.580000000002,
+            "t": 10484.640000000001,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 213,
+        "reads": 23
+      },
+      {
+        "scenario": "small-45",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1219.0,
+            "t": 1756.3000000000002,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4565.300000000001,
+            "t": 4565.300000000001,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6774.410000000001,
+            "t": 6774.410000000001,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8249.11,
+            "t": 10049.039999999999,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 11453.839999999998,
+            "t": 12134.739999999998,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 253,
+        "reads": 33
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1998.7599999999998,
+            "t": 2790.5899999999997,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6712.1399999999985,
+            "t": 6712.1399999999985,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9589.689999999997,
+            "t": 9589.689999999997,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 11442.959999999997,
+            "t": 14827.839999999997,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 16253.139999999996,
+            "t": 17364.73999999999,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 369,
+        "reads": 48
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1462.8999999999999,
+            "t": 1747.56,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4557.719999999999,
+            "t": 4557.719999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6615.63,
+            "t": 6615.63,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8289.929999999998,
+            "t": 10228.619999999997,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 11470.849999999997,
+            "t": 12180.899999999996,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 252,
+        "reads": 30
+      }
+    ]
+  },
+  {
+    "speed": "fast",
+    "phase": 7.0,
+    "cpuPercentPerWatcher": 2.36,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1743.6299999999999,
+            "t": 2434.14,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 5932.26,
+            "t": 5932.26,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8571.08,
+            "t": 8571.08,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10131.39,
+            "t": 13142.42,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 14464.28,
+            "t": 15426.9,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 331,
+        "reads": 44
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1215.8600000000001,
+            "t": 1499.8600000000001,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 3857.03,
+            "t": 3857.03,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5875.130000000001,
+            "t": 5875.130000000001,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 7373.250000000001,
+            "t": 8734.110000000002,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 10056.270000000002,
+            "t": 10542.430000000002,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 215,
+        "reads": 24
+      },
+      {
+        "scenario": "small-45",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1376.8899999999999,
+            "t": 1863.6299999999999,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4601.0,
+            "t": 4601.0,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6749.16,
+            "t": 6749.16,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8299.66,
+            "t": 10058.31,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 11463.17,
+            "t": 12144.009999999998,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 256,
+        "reads": 35
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1925.42,
+            "t": 2667.2099999999996,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6684.46,
+            "t": 6684.46,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9612.24,
+            "t": 9612.24,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 11437.46,
+            "t": 14920.680000000002,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 16266.800000000003,
+            "t": 17470.960000000006,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 372,
+        "reads": 49
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1240.18,
+            "t": 1777.3500000000001,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4614.150000000001,
+            "t": 4614.150000000001,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6602.35,
+            "t": 6602.35,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8275.78,
+            "t": 10061.05,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 11463.14,
+            "t": 12170.9,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 251,
+        "reads": 29
+      }
+    ]
+  },
+  {
+    "speed": "fast",
+    "phase": 13.0,
+    "cpuPercentPerWatcher": 2.38,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1778.0899999999997,
+            "t": 2315.25,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 5790.39,
+            "t": 5790.39,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8580.339999999998,
+            "t": 8580.339999999998,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10109.47,
+            "t": 12984.279999999999,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 14466.169999999998,
+            "t": 15429.769999999999,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 322,
+        "reads": 40
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1272.27,
+            "t": 1556.33,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 3792.31,
+            "t": 3792.31,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5888.7300000000005,
+            "t": 5888.7300000000005,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 7133.97,
+            "t": 8704.929999999998,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 10027.389999999998,
+            "t": 10512.929999999997,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 213,
+        "reads": 23
+      },
+      {
+        "scenario": "small-45",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1332.44,
+            "t": 1789.57,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4573.4,
+            "t": 4573.4,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6623.259999999999,
+            "t": 6623.259999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8253.779999999999,
+            "t": 10205.800000000001,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 11530.580000000002,
+            "t": 12001.970000000003,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 254,
+        "reads": 33
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1905.2300000000002,
+            "t": 2696.1600000000003,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6699.620000000001,
+            "t": 6699.620000000001,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9578.579999999998,
+            "t": 9578.579999999998,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 11432.609999999999,
+            "t": 14914.109999999997,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 16259.619999999997,
+            "t": 17369.809999999998,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 369,
+        "reads": 49
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1245.34,
+            "t": 1732.7899999999997,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4435.99,
+            "t": 4435.99,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6787.619999999999,
+            "t": 6787.619999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8282.88,
+            "t": 10225.33,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 11467.72,
+            "t": 12176.97,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 252,
+        "reads": 30
+      }
+    ]
+  },
+  {
+    "speed": "fast",
+    "phase": 20.0,
+    "cpuPercentPerWatcher": 2.52,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1690.1299999999999,
+            "t": 2443.49,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 5788.26,
+            "t": 5788.26,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8577.269999999999,
+            "t": 8577.269999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10137.32,
+            "t": 12984.45,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 14466.740000000002,
+            "t": 15428.48,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 325,
+        "reads": 42
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1279.76,
+            "t": 1564.15,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 3952.58,
+            "t": 3952.58,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5841.0599999999995,
+            "t": 5841.0599999999995,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 7166.289999999999,
+            "t": 8738.96,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 10061.439999999999,
+            "t": 10547.239999999998,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 215,
+        "reads": 24
+      },
+      {
+        "scenario": "small-45",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1221.6899999999998,
+            "t": 1758.3299999999997,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4564.380000000001,
+            "t": 4564.380000000001,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6816.970000000001,
+            "t": 6816.970000000001,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8286.890000000001,
+            "t": 10200.520000000004,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 11525.470000000005,
+            "t": 12099.920000000006,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 254,
+        "reads": 34
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1862.68,
+            "t": 2654.1600000000003,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6741.67,
+            "t": 6741.67,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9633.689999999999,
+            "t": 9633.689999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 11459.23,
+            "t": 14876.79,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 16201.36,
+            "t": 17439.02,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 375,
+        "reads": 52
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1253.75,
+            "t": 1791.81,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4540.37,
+            "t": 4540.37,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6669.6,
+            "t": 6669.6,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8298.87,
+            "t": 10212.95,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 11455.35,
+            "t": 12164.880000000001,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 250,
+        "reads": 29
+      }
+    ]
+  },
+  {
+    "speed": "fast",
+    "phase": 27.0,
+    "cpuPercentPerWatcher": 2.46,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1737.0300000000002,
+            "t": 2274.7000000000003,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 5812.369999999999,
+            "t": 5812.369999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8612.05,
+            "t": 8612.05,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10090.39,
+            "t": 13145.079999999998,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 14467.079999999998,
+            "t": 15430.83,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 321,
+        "reads": 40
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1208.4199999999998,
+            "t": 1492.7499999999998,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 3780.5399999999995,
+            "t": 3780.5399999999995,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5877.189999999999,
+            "t": 5877.189999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 7345.399999999999,
+            "t": 8571.22,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 10053.76,
+            "t": 10539.800000000001,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 211,
+        "reads": 23
+      },
+      {
+        "scenario": "small-45",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1226.9299999999998,
+            "t": 1763.4499999999998,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4611.679999999999,
+            "t": 4611.679999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6759.159999999999,
+            "t": 6759.159999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8311.06,
+            "t": 10120.279999999999,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 11524.859999999999,
+            "t": 12100.029999999999,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 252,
+        "reads": 33
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1916.0500000000002,
+            "t": 2758.6200000000003,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6787.590000000001,
+            "t": 6787.590000000001,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9585.650000000001,
+            "t": 9585.650000000001,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 11437.980000000003,
+            "t": 14925.300000000005,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 16269.930000000004,
+            "t": 17454.180000000004,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 373,
+        "reads": 50
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1263.8300000000002,
+            "t": 1803.2300000000002,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4582.05,
+            "t": 4582.05,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6685.28,
+            "t": 6685.28,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8279.119999999999,
+            "t": 10169.459999999997,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 11492.129999999997,
+            "t": 12028.699999999997,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 250,
+        "reads": 29
+      }
+    ]
+  },
+  {
+    "speed": "fast",
+    "phase": 34.0,
+    "cpuPercentPerWatcher": 2.19,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1815.49,
+            "t": 2272.61,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 5912.259999999999,
+            "t": 5912.259999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8522.65,
+            "t": 8522.65,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10081.82,
+            "t": 13137.650000000001,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 14459.95,
+            "t": 15421.93,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 321,
+        "reads": 40
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1266.8999999999999,
+            "t": 1470.7299999999998,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 3890.0599999999995,
+            "t": 3890.0599999999995,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5721.629999999999,
+            "t": 5721.629999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 7349.199999999999,
+            "t": 8728.779999999999,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 10051.019999999999,
+            "t": 10477.81,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 213,
+        "reads": 23
+      },
+      {
+        "scenario": "small-45",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1435.64,
+            "t": 1718.97,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4582.070000000001,
+            "t": 4582.070000000001,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6663.200000000001,
+            "t": 6663.200000000001,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8293.27,
+            "t": 10102.06,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 11506.35,
+            "t": 11978.62,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 250,
+        "reads": 31
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1798.8200000000002,
+            "t": 2641.0100000000007,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6723.389999999999,
+            "t": 6723.389999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9551.53,
+            "t": 9551.53,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 11457.040000000003,
+            "t": 14886.440000000006,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 16232.270000000006,
+            "t": 17467.250000000004,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 371,
+        "reads": 49
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "fast",
+        "spoken": [
+          {
+            "first": 1242.64,
+            "t": 1730.54,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4438.789999999999,
+            "t": 4438.789999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6773.4299999999985,
+            "t": 6773.4299999999985,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8287.579999999998,
+            "t": 10228.059999999994,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 11471.059999999994,
+            "t": 12180.559999999996,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 252,
+        "reads": 30
+      }
+    ]
+  },
+  {
+    "speed": "instant",
+    "phase": 0.0,
+    "cpuPercentPerWatcher": 5.2,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1582.59,
+            "t": 2283.2,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 5807.21,
+            "t": 5807.21,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8444.21,
+            "t": 8444.21,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10099.109999999999,
+            "t": 13038.740000000002,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 14433.120000000003,
+            "t": 15335.720000000001,
+            "text": "Wait ! Someone is behind that door."
+          }
+        ],
+        "grabs": 493,
+        "reads": 90
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1067.75,
+            "t": 1409.07,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 3825.609999999999,
+            "t": 3825.609999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5722.029999999999,
+            "t": 5722.029999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 7130.939999999999,
+            "t": 8624.679999999998,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 9896.96,
+            "t": 10387.02,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 322,
+        "reads": 48
+      },
+      {
+        "scenario": "small-45",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1222.5900000000001,
+            "t": 1725.5400000000004,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4486.52,
+            "t": 4486.52,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6625.08,
+            "t": 6625.08,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8139.92,
+            "t": 10053.170000000002,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 11434.190000000002,
+            "t": 11996.760000000002,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 393,
+        "reads": 77
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1823.79,
+            "t": 2617.9800000000005,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6654.080000000001,
+            "t": 6654.080000000001,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9572.710000000005,
+            "t": 9572.710000000005,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 11289.150000000003,
+            "t": 14754.820000000007,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 16226.120000000006,
+            "t": 17323.62000000001,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 574,
+        "reads": 121
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1243.5,
+            "t": 1719.2099999999998,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4457.049999999999,
+            "t": 4457.049999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6650.909999999998,
+            "t": 6650.909999999998,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8142.549999999998,
+            "t": 10061.41,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 11443.66,
+            "t": 12018.310000000001,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 385,
+        "reads": 66
+      }
+    ]
+  },
+  {
+    "speed": "instant",
+    "phase": 7.0,
+    "cpuPercentPerWatcher": 5.28,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1603.6999999999998,
+            "t": 2280.39,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 5804.999999999999,
+            "t": 5804.999999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8475.85,
+            "t": 8475.85,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10125.61,
+            "t": 13038.62,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 14427.880000000001,
+            "t": 15316.630000000001,
+            "text": "Wait ! Someone is behind that door."
+          }
+        ],
+        "grabs": 491,
+        "reads": 90
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1148.28,
+            "t": 1454.43,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 3786.69,
+            "t": 3786.69,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5746.149999999999,
+            "t": 5746.149999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 7196.119999999998,
+            "t": 8631.06,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 9903.21,
+            "t": 10372.22,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 323,
+        "reads": 49
+      },
+      {
+        "scenario": "small-45",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1230.6200000000001,
+            "t": 1735.2600000000004,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4451.46,
+            "t": 4451.46,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6645.68,
+            "t": 6645.68,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8136.64,
+            "t": 10041.569999999998,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 11373.699999999997,
+            "t": 11984.759999999997,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 391,
+        "reads": 76
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1810.8,
+            "t": 2673.01,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6650.130000000002,
+            "t": 6650.130000000002,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9578.289999999997,
+            "t": 9578.289999999997,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 11317.46,
+            "t": 14755.070000000002,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 16229.090000000002,
+            "t": 17324.680000000004,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 573,
+        "reads": 119
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1323.5900000000001,
+            "t": 1703.3800000000003,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4455.789999999999,
+            "t": 4455.789999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6619.659999999999,
+            "t": 6619.659999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8126.779999999999,
+            "t": 10065.22,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 11446.57,
+            "t": 12022.09,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 387,
+        "reads": 68
+      }
+    ]
+  },
+  {
+    "speed": "instant",
+    "phase": 13.0,
+    "cpuPercentPerWatcher": 5.63,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1570.3,
+            "t": 2285.43,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 5772.939999999999,
+            "t": 5772.939999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8482.099999999999,
+            "t": 8482.099999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10105.01,
+            "t": 13038.4,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 14427.23,
+            "t": 15315.989999999998,
+            "text": "Wait ! Someone is behind that door."
+          }
+        ],
+        "grabs": 487,
+        "reads": 91
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1057.2700000000002,
+            "t": 1397.91,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 3823.21,
+            "t": 3823.21,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5719.8,
+            "t": 5719.8,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 7129.79,
+            "t": 8630.32,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 9902.75,
+            "t": 10371.2,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 321,
+        "reads": 48
+      },
+      {
+        "scenario": "small-45",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1215.58,
+            "t": 1719.61,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4479.45,
+            "t": 4479.45,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6659.76,
+            "t": 6659.76,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8140.76,
+            "t": 10048.990000000003,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 11381.160000000003,
+            "t": 12026.770000000002,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 392,
+        "reads": 79
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1827.0100000000002,
+            "t": 2658.8500000000004,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6653.590000000001,
+            "t": 6653.590000000001,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9570.130000000001,
+            "t": 9570.130000000001,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 11291.62,
+            "t": 14759.050000000003,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 16232.290000000005,
+            "t": 17295.370000000006,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 574,
+        "reads": 122
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1221.1699999999998,
+            "t": 1745.9,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4455.920000000001,
+            "t": 4455.920000000001,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6647.070000000001,
+            "t": 6647.070000000001,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8183.75,
+            "t": 10067.870000000003,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 11449.680000000002,
+            "t": 12026.440000000002,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 387,
+        "reads": 68
+      }
+    ]
+  },
+  {
+    "speed": "instant",
+    "phase": 20.0,
+    "cpuPercentPerWatcher": 5.17,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1596.2399999999996,
+            "t": 2308.83,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 5789.369999999998,
+            "t": 5789.369999999998,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8450.359999999999,
+            "t": 8450.359999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10065.099999999997,
+            "t": 13037.769999999995,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 14426.559999999996,
+            "t": 15315.559999999996,
+            "text": "Wait ! Someone is behind that door."
+          }
+        ],
+        "grabs": 493,
+        "reads": 92
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1064.8600000000001,
+            "t": 1406.0200000000002,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 3784.9800000000005,
+            "t": 3784.9800000000005,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5744.77,
+            "t": 5744.77,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 7194.240000000001,
+            "t": 8629.090000000002,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 9901.460000000003,
+            "t": 10389.540000000005,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 322,
+        "reads": 48
+      },
+      {
+        "scenario": "small-45",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1211.2199999999998,
+            "t": 1715.3799999999997,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4485.3,
+            "t": 4485.3,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6660.120000000002,
+            "t": 6660.120000000002,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8141.220000000002,
+            "t": 10047.25,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 11379.08,
+            "t": 12023.39,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 392,
+        "reads": 78
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1810.4300000000003,
+            "t": 2611.68,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6648.84,
+            "t": 6648.84,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9567.550000000003,
+            "t": 9567.550000000003,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 11316.550000000003,
+            "t": 14754.490000000003,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 16225.520000000004,
+            "t": 17321.710000000003,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 572,
+        "reads": 119
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1225.57,
+            "t": 1748.6200000000001,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4426.920000000001,
+            "t": 4426.920000000001,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6618.9400000000005,
+            "t": 6618.9400000000005,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8123.830000000001,
+            "t": 10061.230000000001,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 11442.77,
+            "t": 12017.829999999998,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 384,
+        "reads": 64
+      }
+    ]
+  },
+  {
+    "speed": "instant",
+    "phase": 27.0,
+    "cpuPercentPerWatcher": 5.01,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1598.63,
+            "t": 2312.8300000000004,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 5801.6,
+            "t": 5801.6,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8451.119999999999,
+            "t": 8451.119999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10066.669999999998,
+            "t": 13004.969999999998,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 14429.269999999997,
+            "t": 15317.079999999998,
+            "text": "Wait ! Someone is behind that door."
+          }
+        ],
+        "grabs": 493,
+        "reads": 92
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1072.15,
+            "t": 1413.2100000000003,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 3791.11,
+            "t": 3791.11,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5708.390000000001,
+            "t": 5708.390000000001,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 7248.690000000001,
+            "t": 8618.190000000002,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 9890.350000000002,
+            "t": 10378.330000000002,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 320,
+        "reads": 47
+      },
+      {
+        "scenario": "small-45",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1316.19,
+            "t": 1713.8700000000001,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4452.79,
+            "t": 4452.79,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6686.04,
+            "t": 6686.04,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8126.5599999999995,
+            "t": 10054.630000000001,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 11435.45,
+            "t": 12000.240000000002,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 393,
+        "reads": 76
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1810.0500000000002,
+            "t": 2641.300000000001,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6653.399999999999,
+            "t": 6653.399999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9567.309999999998,
+            "t": 9567.309999999998,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 11317.089999999997,
+            "t": 14751.279999999993,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 16203.679999999995,
+            "t": 17307.949999999993,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 570,
+        "reads": 116
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1222.04,
+            "t": 1745.64,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4455.85,
+            "t": 4455.85,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6650.360000000001,
+            "t": 6650.360000000001,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8146.01,
+            "t": 10099.379999999996,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 11430.839999999997,
+            "t": 12003.279999999995,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 386,
+        "reads": 66
+      }
+    ]
+  },
+  {
+    "speed": "instant",
+    "phase": 34.0,
+    "cpuPercentPerWatcher": 5.09,
+    "scenarios": [
+      {
+        "scenario": "consolas-30",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1581.4400000000003,
+            "t": 2281.88,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 5804.300000000002,
+            "t": 5804.300000000002,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 8446.250000000004,
+            "t": 8446.250000000004,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 10101.570000000003,
+            "t": 13038.420000000004,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to\nrest."
+          },
+          {
+            "first": 14429.310000000005,
+            "t": 15317.040000000006,
+            "text": "Wait ! Someone is behind that door."
+          }
+        ],
+        "grabs": 492,
+        "reads": 90
+      },
+      {
+        "scenario": "georgia-60",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1066.65,
+            "t": 1407.3400000000001,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 3824.3500000000004,
+            "t": 3824.3500000000004,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 5719.429999999999,
+            "t": 5719.429999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 7129.629999999999,
+            "t": 8603.869999999997,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 9876.429999999997,
+            "t": 10359.709999999995,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 322,
+        "reads": 49
+      },
+      {
+        "scenario": "small-45",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1226.2200000000003,
+            "t": 1734.8700000000003,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4478.31,
+            "t": 4478.31,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6686.639999999999,
+            "t": 6686.639999999999,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8128.159999999999,
+            "t": 10051.939999999999,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest places to rest."
+          },
+          {
+            "first": 11433.069999999998,
+            "t": 11996.719999999998,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 392,
+        "reads": 75
+      },
+      {
+        "scenario": "typed-25",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1903.8600000000004,
+            "t": 2661.5700000000006,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 6639.9800000000005,
+            "t": 6639.9800000000005,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 9573.250000000004,
+            "t": 9573.250000000004,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 11289.760000000002,
+            "t": 14756.640000000001,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 16229.6,
+            "t": 17329.13,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 572,
+        "reads": 122
+      },
+      {
+        "scenario": "typed-45",
+        "speed": "instant",
+        "spoken": [
+          {
+            "first": 1245.6000000000001,
+            "t": 1720.9100000000003,
+            "text": "The gate opens only once a year. Are you ready to go?"
+          },
+          {
+            "first": 4456.099999999999,
+            "t": 4456.099999999999,
+            "text": "I counted seven lanterns on the bridge, but only six of them were lit."
+          },
+          {
+            "first": 6645.2699999999995,
+            "t": 6645.2699999999995,
+            "text": "Nobody told me the captain was already gone."
+          },
+          {
+            "first": 8184.379999999999,
+            "t": 10101.4,
+            "text": "Take this map. It shows every road between here and the northern lake, and the safest\nplaces to rest."
+          },
+          {
+            "first": 11432.79,
+            "t": 12005.54,
+            "text": "Wait! Someone is behind that door."
+          }
+        ],
+        "grabs": 384,
+        "reads": 66
+      }
+    ]
+  }
+]
