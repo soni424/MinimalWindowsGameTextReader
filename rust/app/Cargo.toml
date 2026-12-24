@@ -1,0 +1,25 @@
+[package]
+name = "game-text-reader"
+description = "Reads game text from the screen aloud."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "gtr"
+path = "src/lib.rs"
+
+[[bin]]
+name = "gtr-bench"
+path = "src/bin/bench.rs"
+
+[dependencies]
+gtr-core = { path = "../core" }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[dependencies.windows]
+version = "0.62"
+features = [
+    "Foundation", "Foundation_Collections", "Globalization", "Graphics_Imaging", "Media_Ocr", "Storage_Streams",
+    "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_Imaging", "Win32_System_Com", "Win32_System_Threading",
+]

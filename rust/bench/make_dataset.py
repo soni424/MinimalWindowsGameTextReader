@@ -127,10 +127,19 @@ def make(category, text, rng, size=(917, 155)):
         return Image.fromarray(cv2.resize(rgb, (w, h), interpolation=cv2.INTER_NEAREST)), lines
     if category == "named":  # speaker name above the line
         name = rng.choice(NAMES); nf = font("segoeuib.ttf", 24); f = font("segoeui.ttf", 25); lines = wrap(text, f, w - 60); im = box(scene(w, h, rng, .4), (0, 0, w, h), (10, 12, 20), .74); draw(im, [name], nf, (255, 206, 92), (26, 10), 30); draw(im, lines, f, (242, 242, 242), (26, 52), 34); return im, [name] + lines
+    if category == "large":  # the same dialogue on a 4K screen
+        w, h = 1840, 320
+        f = font(rng.choice(["segoeui.ttf", "trebuc.ttf", "pala.ttf"]), 58); lines = wrap(text, f, w - 100)
+        return draw(box(scene(w, h, rng, .4), (0, 0, w, h), (12, 14, 24), .7), lines, f, (240, 240, 240), (50, (h - 76 * len(lines)) // 2), 76), lines
+    if category == "yellow":  # film-style subtitles
+        f, l, xy, s = fit(["arialbd.ttf", "trebucbd.ttf"], 27); return draw(scene(w, h, rng, .5, 1.5), l, f, (255, 226, 60), xy, s, 2, (0, 0, 0)), l
+    if category == "paragraph":  # item descriptions and letters
+        w, h = 760, 230; f = font(rng.choice(["segoeui.ttf", "georgia.ttf", "calibri.ttf"]), 19); lines = wrap(text + " " + LINES[rng.randrange(len(LINES))] + " " + LINES[rng.randrange(len(LINES))], f, w - 50)
+        return draw(box(scene(w, h, rng, .4), (0, 0, w, h), (16, 18, 28), .78), lines, f, (226, 226, 230), (25, 22), 27), lines
     raise ValueError(category)
 
 
-CATEGORIES = ["clean", "small", "tiny", "serif", "outlined", "faint", "low_contrast", "busy", "glass", "stylized", "parchment", "colored", "soft", "pixel", "named"]
+CATEGORIES = ["clean", "small", "tiny", "serif", "outlined", "faint", "low_contrast", "busy", "glass", "stylized", "parchment", "colored", "soft", "pixel", "named", "large", "yellow", "paragraph"]
 
 
 def ocr_set(per=8):

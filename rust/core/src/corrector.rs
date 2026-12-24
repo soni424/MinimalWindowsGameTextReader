@@ -313,7 +313,7 @@ pub fn correct(raw: &str, options: &Options) -> Correction {
     }
     let mut suggestions = Vec::new();
     if options.enabled {
-        let sure = analyze(&text.text, options).into_iter().filter(|c| c.automatic).collect();
+        let sure = analyze(&text.text, options).into_iter().filter(|c| c.automatic).chain(lost_spaces(&text.text)).collect();
         apply_all(&mut text, &mut changes, sure);
         if options.strength != Strength::Conservative {
             let repairs = dictionary_repairs(&text.text, options);
@@ -510,6 +510,11 @@ fn dictionary_repairs(text: &str, options: &Options) -> Vec<Candidate> {
     }
     found
 }
+/// "Quiet.Something" - recognition often drops the space after a sentence, and voices then read the dot aloud.
+fn lost_spaces(text: &str) -> Vec<Candidate> {
+    static JOINED: LazyLock<Regex> = LazyLock::new(|| build(r"[a-z]{2}\.(?<t>)[A-Z](?:[a-z]|['’ ])", false));
+    JOINED.captures_iter(text).map(|c| c.name("t").expect("part of the pattern").start()).map(|at| Candidate { start: at, end: at, replacement: " ".into(), reason: "missing space after a sentence", confidence: 0.97, automatic: true }).collect()
+}
 fn spacing(text: &str) -> Vec<Candidate> {
     static BEFORE: LazyLock<Regex> = LazyLock::new(|| build(r"([ \t]+)[,.;:!?]", false));
     static EXTRA: LazyLock<Regex> = LazyLock::new(|| build(r"[ \t]{2,}", false));
@@ -582,6 +587,10 @@ mod tests {
         assert_eq!((result.text.as_str(), result.changes.len()), ("I don't have to go bock. Take a seat.", 2));
         assert!(result.undo(0) && result.undo(0) && !result.undo(0));
         assert_eq!(result.text, result.raw);
+    }
+    #[test]
+    fn a_lost_space_between_sentences_returns() {
+        assert_eq!(run("Quiet.Something moved!It is 3.Five e.g.This", Strength::Conservative, &[], &[]).text, "Quiet. Something moved!It is 3.Five e.g.This");
     }
     #[test]
     fn odd_input_is_safe() {

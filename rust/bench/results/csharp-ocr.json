@@ -5,10 +5,10 @@
     "category": "clean",
     "raw": "I thought the gate would hold until morning.",
     "corrected": "I thought the gate would hold until morning.",
-    "ms": 18.9209,
-    "correctionMs": 39.1848,
+    "ms": 7.7596,
+    "correctionMs": 19.2331,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "standard",
@@ -16,8 +16,8 @@
     "category": "clean",
     "raw": "The road to Eldenmere is closed. Take the river path, and don\u0027t stop\nfor anyone.",
     "corrected": "The road to Eldenmere is closed. Take the river path, and don\u0027t stop\nfor anyone.",
-    "ms": 12.7899,
-    "correctionMs": 3.2159,
+    "ms": 11.3562,
+    "correctionMs": 1.893,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -27,8 +27,8 @@
     "category": "clean",
     "raw": "If Valdris falls, the whole valley burns. Is that what you want?",
     "corrected": "If Valdris falls, the whole valley burns. Is that what you want?",
-    "ms": 8.2978,
-    "correctionMs": 1.574,
+    "ms": 7.6583,
+    "correctionMs": 1.6534,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -38,8 +38,8 @@
     "category": "clean",
     "raw": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
     "corrected": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
-    "ms": 11.8229,
-    "correctionMs": 6.4143,
+    "ms": 10.1102,
+    "correctionMs": 1.455,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -49,10 +49,10 @@
     "category": "clean",
     "raw": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
     "corrected": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
-    "ms": 8.6429,
-    "correctionMs": 1.8207,
+    "ms": 7.4887,
+    "correctionMs": 1.7029,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "standard",
@@ -60,10 +60,10 @@
     "category": "clean",
     "raw": "Listen carefully: once the bell rings, you\u0027ll have about\nninety seconds.",
     "corrected": "Listen carefully: once the bell rings, you\u0027ll have about\nninety seconds.",
-    "ms": 9.9109,
-    "correctionMs": 14.0528,
+    "ms": 7.5127,
+    "correctionMs": 11.3941,
     "passes": 1,
-    "cpuMs": 0
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -71,10 +71,10 @@
     "category": "clean",
     "raw": "I remember the smell of rain, the sound of bells, and\nnothing else.",
     "corrected": "I remember the smell of rain, the sound of bells, and\nnothing else.",
-    "ms": 11.0999,
-    "correctionMs": 11.3991,
+    "ms": 7.6442,
+    "correctionMs": 8.2487,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 0
   },
   {
     "mode": "standard",
@@ -82,8 +82,8 @@
     "category": "clean",
     "raw": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands anymore.",
     "corrected": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands anymore.",
-    "ms": 8.733,
-    "correctionMs": 4.1357,
+    "ms": 7.4529,
+    "correctionMs": 3.5617,
     "passes": 1,
     "cpuMs": 0
   },
@@ -93,8 +93,8 @@
     "category": "small",
     "raw": "We lost forty-two people in the first attack. Forty-two! And you want to go back?",
     "corrected": "We lost forty-two people in the first attack. Forty-two! And you want to go back?",
-    "ms": 18.6713,
-    "correctionMs": 3.3995,
+    "ms": 14.8136,
+    "correctionMs": 1.7947,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -104,10 +104,10 @@
     "category": "small",
     "raw": "Bring me 3 moonpetals and 12 iron nails, and I\u0027ll see what I can do.",
     "corrected": "Bring me 3 moonpetals and 12 iron nails, and I\u0027ll see what I can do.",
-    "ms": 19.9127,
-    "correctionMs": 1.767,
+    "ms": 15.1513,
+    "correctionMs": 1.5536,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -115,8 +115,8 @@
     "category": "small",
     "raw": "Quiet. Something\u0027s moving behind the wall.",
     "corrected": "Quiet. Something\u0027s moving behind the wall.",
-    "ms": 17.2149,
-    "correctionMs": 1.762,
+    "ms": 14.8186,
+    "correctionMs": 1.3163,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -126,8 +126,8 @@
     "category": "small",
     "raw": "What do you mean, \u0022he left\u0022? Left where? When?",
     "corrected": "What do you mean, \u0022he left\u0022? Left where? When?",
-    "ms": 17.5059,
-    "correctionMs": 1.5082,
+    "ms": 14.287,
+    "correctionMs": 1.3591,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -137,8 +137,8 @@
     "category": "small",
     "raw": "The captain wants everyone on deck - now, not in five minutes.",
     "corrected": "The captain wants everyone on deck - now, not in five minutes.",
-    "ms": 22.1917,
-    "correctionMs": 4.0831,
+    "ms": 15.9442,
+    "correctionMs": 1.4124,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -148,8 +148,8 @@
     "category": "small",
     "raw": "Nobody leaves the Hollow without paying. That\u0027s the rule, friend.",
     "corrected": "Nobody leaves the Hollow without paying. That\u0027s the rule, friend.",
-    "ms": 27.2201,
-    "correctionMs": 1.691,
+    "ms": 15.422,
+    "correctionMs": 1.3917,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -159,8 +159,8 @@
     "category": "small",
     "raw": "So this is how it ends... with a key, a door, and no idea what\u0027s behind it.",
     "corrected": "So this is how it ends... with a key, a door, and no idea what\u0027s behind it.",
-    "ms": 22.2334,
-    "correctionMs": 3.1635,
+    "ms": 15.6746,
+    "correctionMs": 1.5004,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -170,10 +170,10 @@
     "category": "small",
     "raw": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them away.",
     "corrected": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them away.",
-    "ms": 20.6548,
-    "correctionMs": 1.6676,
+    "ms": 14.7765,
+    "correctionMs": 1.4414,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -181,10 +181,10 @@
     "category": "tiny",
     "raw": "The Sunspire was never a tower. It was a warning.",
     "corrected": "The Sunspire was never a tower. It was a warning.",
-    "ms": 8.5763,
-    "correctionMs": 2.5625,
+    "ms": 4.9992,
+    "correctionMs": 1.4822,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "standard",
@@ -192,10 +192,10 @@
     "category": "tiny",
     "raw": "They call it Wyrmblccd fever. No one has ever recovered from it.",
     "corrected": "They call it Wyrmblccd fever. No one has ever recovered from it.",
-    "ms": 11.2684,
-    "correctionMs": 2.5403,
+    "ms": 6.8279,
+    "correctionMs": 1.4088,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "standard",
@@ -203,8 +203,8 @@
     "category": "tiny",
     "raw": "You always were a terrible liar, Orin.",
     "corrected": "You always were a terrible liar, Orin.",
-    "ms": 5.5478,
-    "correctionMs": 2.2883,
+    "ms": 4.8187,
+    "correctionMs": 2.0927,
     "passes": 1,
     "cpuMs": 0
   },
@@ -214,10 +214,10 @@
     "category": "tiny",
     "raw": "Fine. Keep pur secrets. Just don\u0027t expect me to bury you when they catch up.",
     "corrected": "Fine. Keep pur secrets. Just don\u0027t expect me to bury you when they catch up.",
-    "ms": 7.9591,
-    "correctionMs": 1.5904,
+    "ms": 7.8769,
+    "correctionMs": 1.4174,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "standard",
@@ -225,8 +225,8 @@
     "category": "tiny",
     "raw": "Run, Mirelle! Run and don\u0027t look back!",
     "corrected": "Run, Mirelle! Run and don\u0027t look back!",
-    "ms": 10.0997,
-    "correctionMs": 2.0425,
+    "ms": 5.3085,
+    "correctionMs": 1.3488,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -236,8 +236,8 @@
     "category": "tiny",
     "raw": "Kaelith... you came back. After all this time, you actually came back.",
     "corrected": "Kaelith... you came back. After all this time, you actually came back.",
-    "ms": 7.0375,
-    "correctionMs": 2.0494,
+    "ms": 5.5818,
+    "correctionMs": 1.4734,
     "passes": 1,
     "cpuMs": 0
   },
@@ -247,8 +247,8 @@
     "category": "tiny",
     "raw": "\u0022Stay behind me\u0022 she said. \u0022Whatever happens, do not look at its eyes.",
     "corrected": "\u0022Stay behind me\u0022 she said. \u0022Whatever happens, do not look at its eyes.",
-    "ms": 8.8032,
-    "correctionMs": 3.4742,
+    "ms": 6.2304,
+    "correctionMs": 1.5421,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -258,10 +258,10 @@
     "category": "tiny",
     "raw": "H mm. You\u0027re not from around Nere, are you?",
     "corrected": "H mm. You\u0027re not from around Nere, are you?",
-    "ms": 11.9176,
-    "correctionMs": 6.8421,
+    "ms": 6.0446,
+    "correctionMs": 1.3098,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "standard",
@@ -269,8 +269,8 @@
     "category": "serif",
     "raw": "Listen carefully: once the bell rings, you\u0027ll have about ninety seconds.",
     "corrected": "Listen carefully: once the bell rings, you\u0027ll have about ninety seconds.",
-    "ms": 22.1489,
-    "correctionMs": 2.1348,
+    "ms": 16.5698,
+    "correctionMs": 1.7061,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -280,10 +280,10 @@
     "category": "serif",
     "raw": "I remember the smell of rain, the sound of bells, and nothing else.",
     "corrected": "I remember the smell of rain, the sound of bells, and nothing else.",
-    "ms": 21.8773,
-    "correctionMs": 3.0692,
+    "ms": 16.2632,
+    "correctionMs": 1.9927,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -291,10 +291,10 @@
     "category": "serif",
     "raw": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands\nanymore.",
     "corrected": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands\nanymore.",
-    "ms": 18.6397,
-    "correctionMs": 2.8279,
+    "ms": 17.3295,
+    "correctionMs": 2.2413,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -302,10 +302,10 @@
     "category": "serif",
     "raw": "I thought the gate would hold until mornmg.",
     "corrected": "I thought the gate would hold until mornmg.",
-    "ms": 17.3509,
-    "correctionMs": 2.2841,
+    "ms": 16.8592,
+    "correctionMs": 2.1337,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 46.875
   },
   {
     "mode": "standard",
@@ -313,10 +313,10 @@
     "category": "serif",
     "raw": "The road to Eldenmere is closed. Take the river path, and don\u0027t stop for anyone.",
     "corrected": "The road to Eldenmere is closed. Take the river path, and don\u0027t stop for anyone.",
-    "ms": 19.4667,
-    "correctionMs": 2.307,
+    "ms": 16.6888,
+    "correctionMs": 2.5124,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 31.25
   },
   {
     "mode": "standard",
@@ -324,10 +324,10 @@
     "category": "serif",
     "raw": "If Valdris falls, the whole valley burns. Is that what you want?",
     "corrected": "If Valdris falls, the whole valley burns. Is that what you want?",
-    "ms": 31.0062,
-    "correctionMs": 9.2954,
+    "ms": 16.5057,
+    "correctionMs": 2.125,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -335,8 +335,8 @@
     "category": "serif",
     "raw": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
     "corrected": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
-    "ms": 18.0211,
-    "correctionMs": 2.0863,
+    "ms": 16.4787,
+    "correctionMs": 2.0864,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -346,8 +346,8 @@
     "category": "serif",
     "raw": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
     "corrected": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
-    "ms": 20.1875,
-    "correctionMs": 2.2397,
+    "ms": 15.6717,
+    "correctionMs": 2.171,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -357,10 +357,10 @@
     "category": "outlined",
     "raw": "Nobody leaves the Hollow without paying. That\u0027s the rule, friend.",
     "corrected": "Nobody leaves the Hollow without paying. That\u0027s the rule, friend.",
-    "ms": 24.9072,
-    "correctionMs": 3.0484,
+    "ms": 17.6228,
+    "correctionMs": 2.4676,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -368,10 +368,10 @@
     "category": "outlined",
     "raw": "So this is how it ends... with a key, \u00E5*door, and no idea what\u0027s behind",
     "corrected": "So this is how it ends... with a key, \u00E5*door, and no idea what\u0027s behind",
-    "ms": 21.946,
-    "correctionMs": 2.0851,
+    "ms": 17.9563,
+    "correctionMs": 1.8932,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -379,8 +379,8 @@
     "category": "outlined",
     "raw": "Don\u0027t touch theilantern! It\u0027s the only thing keeping them\naway.",
     "corrected": "Don\u0027t touch theilantern! It\u0027s the only thing keeping them\naway.",
-    "ms": 21.2176,
-    "correctionMs": 2.3098,
+    "ms": 18.9154,
+    "correctionMs": 1.8195,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -390,10 +390,10 @@
     "category": "outlined",
     "raw": "We lost forty-two people in the first attack. Forty-two! And\nyou want to go back?",
     "corrected": "We lost forty-two people in the first attack. Forty-two! And\nyou want to go back?",
-    "ms": 21.4943,
-    "correctionMs": 2.0177,
+    "ms": 18.7783,
+    "correctionMs": 2.127,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -401,8 +401,8 @@
     "category": "outlined",
     "raw": "Bring me 3 moonpetals and 12 iron nailsVand I\u0027ll see what I can do.",
     "corrected": "Bring me 3 moonpetals and 12 iron nailsVand I\u0027ll see what I can do.",
-    "ms": 19.5428,
-    "correctionMs": 1.971,
+    "ms": 17.4683,
+    "correctionMs": 1.8352,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -412,10 +412,10 @@
     "category": "outlined",
     "raw": "Quietsomething\u0027s moving behind the wall.",
     "corrected": "Quietsomething\u0027s moving behind the wall.",
-    "ms": 21.052,
-    "correctionMs": 1.9369,
+    "ms": 17.1678,
+    "correctionMs": 1.5497,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 31.25
   },
   {
     "mode": "standard",
@@ -423,10 +423,10 @@
     "category": "outlined",
     "raw": "What do you mean, \u0022he left\u0022? L\u00E9ft where? When?",
     "corrected": "What do you mean, \u0022he left\u0022? L\u00E9ft where? When?",
-    "ms": 24.4051,
-    "correctionMs": 3.3152,
+    "ms": 18.0854,
+    "correctionMs": 2.4269,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -434,10 +434,10 @@
     "category": "outlined",
     "raw": "The captain wants everyone on deck - now, not in five minutes.",
     "corrected": "The captain wants everyone on deck - now, not in five minutes.",
-    "ms": 24.3426,
-    "correctionMs": 1.981,
+    "ms": 17.8675,
+    "correctionMs": 1.6423,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -445,10 +445,10 @@
     "category": "faint",
     "raw": "Kaelith... you came back. After all this time, you actually came back.",
     "corrected": "Kaelith... you came back. After all this time, you actually came back.",
-    "ms": 7.2853,
-    "correctionMs": 2.0279,
+    "ms": 7.4507,
+    "correctionMs": 1.8193,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "standard",
@@ -456,10 +456,10 @@
     "category": "faint",
     "raw": "\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0027",
     "corrected": "\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0027",
-    "ms": 9.155,
-    "correctionMs": 2.2338,
+    "ms": 7.3817,
+    "correctionMs": 2.1167,
     "passes": 1,
-    "cpuMs": 0
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -467,8 +467,8 @@
     "category": "faint",
     "raw": "Hmm. You\u0027re not from around here, are you?",
     "corrected": "Hmm. You\u0027re not from around here, are you?",
-    "ms": 8.0346,
-    "correctionMs": 1.9417,
+    "ms": 6.225,
+    "correctionMs": 1.5677,
     "passes": 1,
     "cpuMs": 0
   },
@@ -478,10 +478,10 @@
     "category": "faint",
     "raw": "The Sunspire was never a tower. It was a warning.",
     "corrected": "The Sunspire was never a tower. It was a warning.",
-    "ms": 9.0445,
-    "correctionMs": 2.279,
+    "ms": 6.8865,
+    "correctionMs": 2.1916,
     "passes": 1,
-    "cpuMs": 0
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -489,10 +489,10 @@
     "category": "faint",
     "raw": "They call it Wyrmblood fever. No one has ever recovered from it.",
     "corrected": "They call it Wyrmblood fever. No one has ever recovered from it.",
-    "ms": 8.0926,
-    "correctionMs": 11.699,
+    "ms": 7.6412,
+    "correctionMs": 4.8932,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 0
   },
   {
     "mode": "standard",
@@ -500,10 +500,10 @@
     "category": "faint",
     "raw": "You always were a terrible liar, Orin.",
     "corrected": "You always were a terrible liar, Orin.",
-    "ms": 7.6386,
-    "correctionMs": 2.1334,
+    "ms": 5.9259,
+    "correctionMs": 1.8554,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "standard",
@@ -511,8 +511,8 @@
     "category": "faint",
     "raw": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up.",
     "corrected": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up.",
-    "ms": 8.4997,
-    "correctionMs": 1.9658,
+    "ms": 7.2908,
+    "correctionMs": 1.6713,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -522,8 +522,8 @@
     "category": "faint",
     "raw": "Run, Mirelle! Run and don\u0027t look back!",
     "corrected": "Run, Mirelle! Run and don\u0027t look back!",
-    "ms": 6.5698,
-    "correctionMs": 1.816,
+    "ms": 5.7785,
+    "correctionMs": 1.5067,
     "passes": 1,
     "cpuMs": 0
   },
@@ -533,10 +533,10 @@
     "category": "low_contrast",
     "raw": "alls,\nurns. Is that\nyhat you \u0022Yarn",
     "corrected": "alls,\nurns. Is that\nyhat you \u0022Yarn",
-    "ms": 19.8494,
-    "correctionMs": 1.8068,
+    "ms": 19.0728,
+    "correctionMs": 1.5823,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 31.25
   },
   {
     "mode": "standard",
@@ -544,10 +544,10 @@
     "category": "low_contrast",
     "raw": "My gr dfather built thisshjp. ltll_be gymne",
     "corrected": "My gr dfather built thisshjp. ltll_be gymne",
-    "ms": 19.0719,
-    "correctionMs": 1.7388,
+    "ms": 17.1929,
+    "correctionMs": 1.4675,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 31.25
   },
   {
     "mode": "standard",
@@ -555,10 +555,10 @@
     "category": "low_contrast",
     "raw": "] carj prorrjjze\nDLit ] carj prorrjjze Olu] \u0022\u0027t be a]orje.",
     "corrected": "] carj prorrjjze\nDLit ] carj prorrjjze Olu] \u0022\u0027t be a]orje.",
-    "ms": 20.738,
-    "correctionMs": 1.8167,
+    "ms": 18.5812,
+    "correctionMs": 1.8144,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -566,10 +566,10 @@
     "category": "low_contrast",
     "raw": "Lister) car4fL]lly: once the bell rings, ab0Llt ninety secor c]3.",
     "corrected": "Lister) car4fL]lly: once the bell rings, ab0Llt ninety secor c]3.",
-    "ms": 30.0744,
-    "correctionMs": 8.1551,
+    "ms": 19.7053,
+    "correctionMs": 1.682,
     "passes": 1,
-    "cpuMs": 62.5
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -577,10 +577,10 @@
     "category": "low_contrast",
     "raw": "J rerrjerrlber the srrjell of rain, thr 30Llrjr of bel- arjq] r r Lhirj;else\u2014",
     "corrected": "J rerrjerrlber the srrjell of rain, thr 30Llrjr of bel- arjq] r r Lhirj;else\u2014",
-    "ms": 43.5007,
-    "correctionMs": 5.2949,
+    "ms": 18.1994,
+    "correctionMs": 2.3693,
     "passes": 1,
-    "cpuMs": 46.875
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -588,10 +588,10 @@
     "category": "low_contrast",
     "raw": "t ic. It\u0027s just a very old machine that nd\nody unde\nsr.arjc]3\narjyrrjos-",
     "corrected": "t ic. It\u0027s just a very old machine that nd\nody unde\nsr.arjc]3\narjyrrjos-",
-    "ms": 31.3299,
-    "correctionMs": 1.9473,
+    "ms": 18.2865,
+    "correctionMs": 1.701,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -599,8 +599,8 @@
     "category": "low_contrast",
     "raw": "] thought \u0027the gate ho]c] ur] rrjorr]jrjg",
     "corrected": "] thought \u0027the gate ho]c] ur] rrjorr]jrjg",
-    "ms": 20.9195,
-    "correctionMs": 1.7788,
+    "ms": 19.5425,
+    "correctionMs": 1.5656,
     "passes": 1,
     "cpuMs": 31.25
   },
@@ -610,10 +610,10 @@
     "category": "low_contrast",
     "raw": "rr e rru*\u0027 -lc]eijrrjere i; closecl:Take the river path, arjcJ c]orjnt stop irr\naryorje.",
     "corrected": "rr e rru*\u0027 -lc]eijrrjere i; closecl:Take the river path, arjcJ c]orjnt stop irr\naryorje.",
-    "ms": 25.9296,
-    "correctionMs": 3.1711,
+    "ms": 20.9194,
+    "correctionMs": 1.702,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -621,8 +621,8 @@
     "category": "busy",
     "raw": "1 . Something\u0027s moving behind th\na",
     "corrected": "1 . Something\u0027s moving behind th\na",
-    "ms": 22.0529,
-    "correctionMs": 1.7002,
+    "ms": 18.0099,
+    "correctionMs": 1.4026,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -632,8 +632,8 @@
     "category": "busy",
     "raw": "What do y\u0022 y When?",
     "corrected": "What do y\u0022 y When?",
-    "ms": 24.1874,
-    "correctionMs": 1.5246,
+    "ms": 21.3855,
+    "correctionMs": 1.3002,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -643,10 +643,10 @@
     "category": "busy",
     "raw": "The ca\nn wants everyone\nutes.",
     "corrected": "The ca\nn wants everyone\nutes.",
-    "ms": 30.8076,
-    "correctionMs": 2.6184,
+    "ms": 19.4427,
+    "correctionMs": 1.7178,
     "passes": 1,
-    "cpuMs": 62.5
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -654,10 +654,10 @@
     "category": "busy",
     "raw": "N\nddy leaves the Hollow\nout payin\nat\u0027s\nrule, friend.",
     "corrected": "N\nddy leaves the Hollow\nout payin\nat\u0027s\nrule, friend.",
-    "ms": 35.2202,
-    "correctionMs": 3.0117,
+    "ms": 21.4977,
+    "correctionMs": 2.6935,
     "passes": 1,
-    "cpuMs": 46.875
+    "cpuMs": 31.25
   },
   {
     "mode": "standard",
@@ -665,8 +665,8 @@
     "category": "busy",
     "raw": "30\nQnr-lp:.. jvittl\nand n\nhat\u0027\u0022ehind",
     "corrected": "30\nQnr-lp:.. jvittl\nand n\nhat\u0027\u0022ehind",
-    "ms": 38.7164,
-    "correctionMs": 2.2882,
+    "ms": 21.3016,
+    "correctionMs": 1.8446,
     "passes": 1,
     "cpuMs": 31.25
   },
@@ -676,8 +676,8 @@
     "category": "busy",
     "raw": "Don\u0027t touch the Iant\n! It\u0027s the only thing keeping\nem away:",
     "corrected": "Don\u0027t touch the Iant\n! It\u0027s the only thing keeping\nem away:",
-    "ms": 21.2806,
-    "correctionMs": 2.3945,
+    "ms": 19.159,
+    "correctionMs": 2.0183,
     "passes": 1,
     "cpuMs": 31.25
   },
@@ -687,8 +687,8 @@
     "category": "busy",
     "raw": "y-two people in the\nback?\nttack.forty-two! And\nu",
     "corrected": "y-two people in the\nback?\nttack.forty-two! And\nu",
-    "ms": 21.5946,
-    "correctionMs": 2.9796,
+    "ms": 19.6824,
+    "correctionMs": 1.9238,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -698,10 +698,10 @@
     "category": "busy",
     "raw": "Bring 3 moonpetals*\u00E5hd Uf2ifr019nails, andTIlsee what]can do.",
     "corrected": "Bring 3 moonpetals*\u00E5hd Uf2ifr019nails, andTIlsee what]can do.",
-    "ms": 24.7023,
-    "correctionMs": 2.224,
+    "ms": 21.8913,
+    "correctionMs": 2.1348,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -709,8 +709,8 @@
     "category": "glass",
     "raw": "You always were a terrible/iar, Orin.",
     "corrected": "You always were a terrible/iar, Orin.",
-    "ms": 20.6082,
-    "correctionMs": 1.8909,
+    "ms": 18.1376,
+    "correctionMs": 1.7455,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -720,10 +720,10 @@
     "category": "glass",
     "raw": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up.",
     "corrected": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up.",
-    "ms": 27.039,
-    "correctionMs": 2.3828,
+    "ms": 18.0539,
+    "correctionMs": 1.8657,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -731,10 +731,10 @@
     "category": "glass",
     "raw": "Run, Mirelle! Run and don\u0027t look back!",
     "corrected": "Run, Mirelle! Run and don\u0027t look back!",
-    "ms": 21.1771,
-    "correctionMs": 2.881,
+    "ms": 18.7456,
+    "correctionMs": 1.7844,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -742,10 +742,10 @@
     "category": "glass",
     "raw": "Kaelith... you came back. After all this time, you actually came back.",
     "corrected": "Kaelith... you came back. After all this time, you actually came back.",
-    "ms": 22.2073,
-    "correctionMs": 3.2324,
+    "ms": 18.6065,
+    "correctionMs": 2.419,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -753,10 +753,10 @@
     "category": "glass",
     "raw": "\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0022",
     "corrected": "\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0022",
-    "ms": 49.0155,
-    "correctionMs": 9.8189,
+    "ms": 17.5996,
+    "correctionMs": 1.9083,
     "passes": 1,
-    "cpuMs": 46.875
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -764,10 +764,10 @@
     "category": "glass",
     "raw": "Hmm. You\u0027re not from around here, are you?",
     "corrected": "Hmm. You\u0027re not from around here, are you?",
-    "ms": 36.2499,
-    "correctionMs": 2.6518,
+    "ms": 19.3805,
+    "correctionMs": 1.8646,
     "passes": 1,
-    "cpuMs": 46.875
+    "cpuMs": 31.25
   },
   {
     "mode": "standard",
@@ -775,8 +775,8 @@
     "category": "glass",
     "raw": "The Sunspire was never a tower. It was a warning.",
     "corrected": "The Sunspire was never a tower. It was a warning.",
-    "ms": 20.9418,
-    "correctionMs": 2.5516,
+    "ms": 17.8782,
+    "correctionMs": 1.8997,
     "passes": 1,
     "cpuMs": 31.25
   },
@@ -786,10 +786,10 @@
     "category": "glass",
     "raw": "They call it Wyrmblood fever. No one has ever recovered from it.",
     "corrected": "They call it Wyrmblood fever. No one has ever recovered from it.",
-    "ms": 18.7674,
-    "correctionMs": 2.8562,
+    "ms": 17.5391,
+    "correctionMs": 2.8972,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 31.25
   },
   {
     "mode": "standard",
@@ -797,8 +797,8 @@
     "category": "stylized",
     "raw": "It isn\u0027t magic. It\u0027s just a very old machine that nobody\nunderstands anymore.",
     "corrected": "It isn\u0027t magic. It\u0027s just a very old machine that nobody\nunderstands anymore.",
-    "ms": 19.536,
-    "correctionMs": 3.7297,
+    "ms": 17.7384,
+    "correctionMs": 3.1602,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -808,8 +808,8 @@
     "category": "stylized",
     "raw": "I thought the gate would hold until morning.",
     "corrected": "I thought the gate would hold until morning.",
-    "ms": 25.4901,
-    "correctionMs": 3.0072,
+    "ms": 17.5901,
+    "correctionMs": 2.1752,
     "passes": 1,
     "cpuMs": 31.25
   },
@@ -819,8 +819,8 @@
     "category": "stylized",
     "raw": "The road to Eldenmere is closed. Take the river path, and don\u0027t\nstop for anyone.",
     "corrected": "The road to Eldenmere is closed. Take the river path, and don\u0027t\nstop for anyone.",
-    "ms": 18.8953,
-    "correctionMs": 3.738,
+    "ms": 17.9545,
+    "correctionMs": 2.3242,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -830,10 +830,10 @@
     "category": "stylized",
     "raw": "If Valdris falls, the whole valley burns. Is that what you want?",
     "corrected": "If Valdris falls, the whole valley burns. Is that what you want?",
-    "ms": 19.947,
-    "correctionMs": 2.6999,
+    "ms": 17.6126,
+    "correctionMs": 2.5167,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 46.875
   },
   {
     "mode": "standard",
@@ -841,8 +841,8 @@
     "category": "stylized",
     "raw": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
     "corrected": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
-    "ms": 21.4293,
-    "correctionMs": 2.8703,
+    "ms": 16.6113,
+    "correctionMs": 2.2589,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -852,10 +852,10 @@
     "category": "stylized",
     "raw": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be\nalone.",
     "corrected": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be\nalone.",
-    "ms": 22.7916,
-    "correctionMs": 2.8511,
+    "ms": 17.7997,
+    "correctionMs": 2.3194,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -863,10 +863,10 @@
     "category": "stylized",
     "raw": "Listen care ully: once the bell rings, you\u0027ll have about ninety secon s.",
     "corrected": "Listen care ully: once the bell rings, you\u0027ll have about ninety secon s.",
-    "ms": 30.4607,
-    "correctionMs": 2.6982,
+    "ms": 18.0588,
+    "correctionMs": 2.4929,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -874,10 +874,10 @@
     "category": "stylized",
     "raw": "I remember the smell of rain, the sound of bells, and nothing\nelse.",
     "corrected": "I remember the smell of rain, the sound of bells, and nothing\nelse.",
-    "ms": 38.8989,
-    "correctionMs": 9.6755,
+    "ms": 18.2724,
+    "correctionMs": 2.4936,
     "passes": 1,
-    "cpuMs": 46.875
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -885,8 +885,8 @@
     "category": "parchment",
     "raw": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them away.",
     "corrected": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them away.",
-    "ms": 16.0337,
-    "correctionMs": 2.6211,
+    "ms": 14.6963,
+    "correctionMs": 2.6485,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -896,8 +896,8 @@
     "category": "parchment",
     "raw": "We lost forty-two people in the first attack. Forty-two! And you want to go\nback?",
     "corrected": "We lost forty-two people in the first attack. Forty-two! And you want to go\nback?",
-    "ms": 18.3705,
-    "correctionMs": 2.6317,
+    "ms": 16.1136,
+    "correctionMs": 2.8427,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -907,10 +907,10 @@
     "category": "parchment",
     "raw": "Bring me 3 moonpetals and 12 iron nails, and I\u0027ll see what I can do.",
     "corrected": "Bring me 3 moonpetals and 12 iron nails, and I\u0027ll see what I can do.",
-    "ms": 40.6658,
-    "correctionMs": 9.5904,
+    "ms": 15.4926,
+    "correctionMs": 2.4943,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -918,10 +918,10 @@
     "category": "parchment",
     "raw": "Quiet. Something \u0027s moving behind the wall.",
     "corrected": "Quiet. Something \u0027s moving behind the wall.",
-    "ms": 49.3234,
-    "correctionMs": 7.3195,
+    "ms": 13.6727,
+    "correctionMs": 2.3856,
     "passes": 1,
-    "cpuMs": 93.75
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -929,10 +929,10 @@
     "category": "parchment",
     "raw": "mat do you mean, \u0022he left\u0022? Left where? When?",
     "corrected": "mat do you mean, \u0022he left\u0022? Left where? When?",
-    "ms": 38.1607,
-    "correctionMs": 8.0623,
+    "ms": 14.7244,
+    "correctionMs": 2.5171,
     "passes": 1,
-    "cpuMs": 62.5
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -940,10 +940,10 @@
     "category": "parchment",
     "raw": "The captain wants everyone on deck - now, not in five minutes.",
     "corrected": "The captain wants everyone on deck - now, not in five minutes.",
-    "ms": 53.8258,
-    "correctionMs": 9.7733,
+    "ms": 14.6104,
+    "correctionMs": 2.7053,
     "passes": 1,
-    "cpuMs": 93.75
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -951,10 +951,10 @@
     "category": "parchment",
     "raw": "Nobody leaves the Hollow without paying. That\u0027s the rule, friend.",
     "corrected": "Nobody leaves the Hollow without paying. That\u0027s the rule, friend.",
-    "ms": 51.1463,
-    "correctionMs": 8.2368,
+    "ms": 15.7332,
+    "correctionMs": 3.2661,
     "passes": 1,
-    "cpuMs": 46.875
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -962,10 +962,10 @@
     "category": "parchment",
     "raw": "So this is how it ends... with a key, a door, and no idea what\u0027s behind it.",
     "corrected": "So this is how it ends... with a key, a door, and no idea what\u0027s behind it.",
-    "ms": 50.3864,
-    "correctionMs": 2.6987,
+    "ms": 16.3351,
+    "correctionMs": 2.4855,
     "passes": 1,
-    "cpuMs": 46.875
+    "cpuMs": 31.25
   },
   {
     "mode": "standard",
@@ -973,8 +973,8 @@
     "category": "colored",
     "raw": "Hmm. You\u0027re not from around here, are you?",
     "corrected": "Hmm. You\u0027re not from around here, are you?",
-    "ms": 17.1128,
-    "correctionMs": 2.3984,
+    "ms": 16.4494,
+    "correctionMs": 2.5977,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -984,8 +984,8 @@
     "category": "colored",
     "raw": "The Sunspire was never a tower. It was a warning.",
     "corrected": "The Sunspire was never a tower. It was a warning.",
-    "ms": 17.1713,
-    "correctionMs": 2.3016,
+    "ms": 15.9667,
+    "correctionMs": 2.0376,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -995,10 +995,10 @@
     "category": "colored",
     "raw": "They call it Wyrmblood fever. No one has ever recovered from it.",
     "corrected": "They call it Wyrmblood fever. No one has ever recovered from it.",
-    "ms": 17.8383,
-    "correctionMs": 3.2,
+    "ms": 16.0765,
+    "correctionMs": 2.1024,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -1006,10 +1006,10 @@
     "category": "colored",
     "raw": "You always were a terrible liar, Orin.",
     "corrected": "You always were a terrible liar, Orin.",
-    "ms": 18.8204,
-    "correctionMs": 2.8411,
+    "ms": 16.1894,
+    "correctionMs": 2.0781,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -1017,10 +1017,10 @@
     "category": "colored",
     "raw": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they\ncatch up.",
     "corrected": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they\ncatch up.",
-    "ms": 37.9624,
-    "correctionMs": 2.8159,
+    "ms": 16.7777,
+    "correctionMs": 2.9701,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -1028,10 +1028,10 @@
     "category": "colored",
     "raw": "Run, Mirelle! Run and don\u0027t look back!",
     "corrected": "Run, Mirelle! Run and don\u0027t look back!",
-    "ms": 52.0512,
-    "correctionMs": 7.5559,
+    "ms": 15.4665,
+    "correctionMs": 1.9926,
     "passes": 1,
-    "cpuMs": 46.875
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -1039,10 +1039,10 @@
     "category": "colored",
     "raw": "Kaelith... you came back. After all this time, you actually came back.",
     "corrected": "Kaelith... you came back. After all this time, you actually came back.",
-    "ms": 58.9513,
-    "correctionMs": 8.4111,
+    "ms": 17.0697,
+    "correctionMs": 2.4263,
     "passes": 1,
-    "cpuMs": 62.5
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -1050,10 +1050,10 @@
     "category": "colored",
     "raw": "\u0022Stay behind me,\u0022 she said. \u0027Whatever happens, do not look at its eyes.\u0022",
     "corrected": "\u0022Stay behind me,\u0022 she said. \u0027Whatever happens, do not look at its eyes.\u0022",
-    "ms": 60.1044,
-    "correctionMs": 8.3078,
+    "ms": 17.2606,
+    "correctionMs": 2.134,
     "passes": 1,
-    "cpuMs": 109.375
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -1061,10 +1061,10 @@
     "category": "soft",
     "raw": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
     "corrected": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
-    "ms": 51.0629,
-    "correctionMs": 4.2558,
+    "ms": 16.3259,
+    "correctionMs": 2.5609,
     "passes": 1,
-    "cpuMs": 109.375
+    "cpuMs": 31.25
   },
   {
     "mode": "standard",
@@ -1072,10 +1072,10 @@
     "category": "soft",
     "raw": "Listen carefully: once the bell rings, you\u0027ll have about ninety seconds.",
     "corrected": "Listen carefully: once the bell rings, you\u0027ll have about ninety seconds.",
-    "ms": 20.6941,
-    "correctionMs": 3.9337,
+    "ms": 18.3078,
+    "correctionMs": 2.1469,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 31.25
   },
   {
     "mode": "standard",
@@ -1083,8 +1083,8 @@
     "category": "soft",
     "raw": "I remember the smell of rain, the sound of bells, and nothing else.",
     "corrected": "I remember the smell of rain, the sound of bells, and nothing else.",
-    "ms": 22.6806,
-    "correctionMs": 2.9647,
+    "ms": 15.1862,
+    "correctionMs": 3.3939,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -1094,10 +1094,10 @@
     "category": "soft",
     "raw": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands anymore.",
     "corrected": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands anymore.",
-    "ms": 31.7497,
-    "correctionMs": 8.155,
+    "ms": 17.0288,
+    "correctionMs": 2.1415,
     "passes": 1,
-    "cpuMs": 46.875
+    "cpuMs": 31.25
   },
   {
     "mode": "standard",
@@ -1105,8 +1105,8 @@
     "category": "soft",
     "raw": "I thought the gate would hold until morning.",
     "corrected": "I thought the gate would hold until morning.",
-    "ms": 22.5395,
-    "correctionMs": 3.3713,
+    "ms": 15.7942,
+    "correctionMs": 2.79,
     "passes": 1,
     "cpuMs": 31.25
   },
@@ -1116,8 +1116,8 @@
     "category": "soft",
     "raw": "The road to Eldenmere is closed. Take the river path, and don\u0027t stop for\nanyone.",
     "corrected": "The road to Eldenmere is closed. Take the river path, and don\u0027t stop for\nanyone.",
-    "ms": 18.5546,
-    "correctionMs": 2.4673,
+    "ms": 15.77,
+    "correctionMs": 2.3174,
     "passes": 1,
     "cpuMs": 31.25
   },
@@ -1127,10 +1127,10 @@
     "category": "soft",
     "raw": "If Valdris falls, the whole valley burns. Is that what you want?",
     "corrected": "If Valdris falls, the whole valley burns. Is that what you want?",
-    "ms": 36.3716,
-    "correctionMs": 7.9575,
+    "ms": 15.7964,
+    "correctionMs": 2.4664,
     "passes": 1,
-    "cpuMs": 62.5
+    "cpuMs": 31.25
   },
   {
     "mode": "standard",
@@ -1138,10 +1138,10 @@
     "category": "soft",
     "raw": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
     "corrected": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
-    "ms": 55.6261,
-    "correctionMs": 7.6726,
+    "ms": 15.1709,
+    "correctionMs": 2.1193,
     "passes": 1,
-    "cpuMs": 125
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -1149,10 +1149,10 @@
     "category": "pixel",
     "raw": "The captain wants everyone on deck - now, not in Five\nminutes.",
     "corrected": "The captain wants everyone on deck - now, not in Five\nminutes.",
-    "ms": 32.2052,
-    "correctionMs": 6.5622,
+    "ms": 9.2224,
+    "correctionMs": 1.9683,
     "passes": 1,
-    "cpuMs": 62.5
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -1160,8 +1160,8 @@
     "category": "pixel",
     "raw": "Nobody leaves the Hollow without paying. That\u0027s the rule,",
     "corrected": "Nobody leaves the Hollow without paying. That\u0027s the rule,",
-    "ms": 12.694,
-    "correctionMs": 2.4171,
+    "ms": 9.4806,
+    "correctionMs": 2.4347,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -1171,10 +1171,10 @@
     "category": "pixel",
     "raw": "So this is how it ends... with a key, a door, and no idea\n\u0022hat\u0027s behind it.",
     "corrected": "So this is how it ends... with a key, a door, and no idea\n\u0022hat\u0027s behind it.",
-    "ms": 12.5563,
-    "correctionMs": 2.9553,
+    "ms": 9.3031,
+    "correctionMs": 2.4158,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "standard",
@@ -1182,10 +1182,10 @@
     "category": "pixel",
     "raw": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them\naway.",
     "corrected": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them\naway.",
-    "ms": 11.8307,
-    "correctionMs": 2.4168,
+    "ms": 8.541,
+    "correctionMs": 2.0911,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "standard",
@@ -1193,8 +1193,8 @@
     "category": "pixel",
     "raw": "We lost Forty-two people in the First attack. Forty-two! And\nyou want to go back?",
     "corrected": "We lost Forty-two people in the First attack. Forty-two! And\nyou want to go back?",
-    "ms": 12.7126,
-    "correctionMs": 2.0004,
+    "ms": 10.449,
+    "correctionMs": 2.0812,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -1204,10 +1204,10 @@
     "category": "pixel",
     "raw": "Bring me 3 moonpetals and 12 iron nails, and I\u0027ll see \u0022hat I\ncan do.",
     "corrected": "Bring me 3 moonpetals and 12 iron nails, and I\u0027ll see \u0022hat I\ncan do.",
-    "ms": 7.9464,
-    "correctionMs": 2.0829,
+    "ms": 7.8577,
+    "correctionMs": 2.1819,
     "passes": 1,
-    "cpuMs": 0
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -1215,8 +1215,8 @@
     "category": "pixel",
     "raw": "Quiet. Something\u0027s moving behind the wall.",
     "corrected": "Quiet. Something\u0027s moving behind the wall.",
-    "ms": 7.16,
-    "correctionMs": 2.0334,
+    "ms": 6.8251,
+    "correctionMs": 1.8698,
     "passes": 1,
     "cpuMs": 0
   },
@@ -1226,10 +1226,10 @@
     "category": "pixel",
     "raw": "What do you mean, \u0022he left\u0022? Left \u0022here? When?",
     "corrected": "What do you mean, \u0022he left\u0022? Left \u0022here? When?",
-    "ms": 8.6245,
-    "correctionMs": 1.851,
+    "ms": 8.065,
+    "correctionMs": 1.8531,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "standard",
@@ -1237,10 +1237,10 @@
     "category": "named",
     "raw": "Orin\nRun, Mirelle! Run and don\u0027t look back!",
     "corrected": "Orin\nRun, Mirelle! Run and don\u0027t look back!",
-    "ms": 49.8741,
-    "correctionMs": 1.834,
+    "ms": 15.14,
+    "correctionMs": 2.3356,
     "passes": 1,
-    "cpuMs": 46.875
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -1248,8 +1248,8 @@
     "category": "named",
     "raw": "Sister Ilse\nKaelith... you came back. After all this time, you actually came back.",
     "corrected": "Sister Ilse\nKaelith... you came back. After all this time, you actually came back.",
-    "ms": 18.8566,
-    "correctionMs": 2.152,
+    "ms": 17.5307,
+    "correctionMs": 2.1545,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -1259,10 +1259,10 @@
     "category": "named",
     "raw": "Kaelith\n\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0027",
     "corrected": "Kaelith\n\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0027",
-    "ms": 26.692,
-    "correctionMs": 2.0339,
+    "ms": 17.043,
+    "correctionMs": 2.4045,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -1270,10 +1270,10 @@
     "category": "named",
     "raw": "Captain Voss\nHmm. You\u0027re not from around here, are you?",
     "corrected": "Captain Voss\nHmm. You\u0027re not from around here, are you?",
-    "ms": 45.0918,
-    "correctionMs": 5.5784,
+    "ms": 16.9334,
+    "correctionMs": 2.0397,
     "passes": 1,
-    "cpuMs": 93.75
+    "cpuMs": 31.25
   },
   {
     "mode": "standard",
@@ -1281,10 +1281,10 @@
     "category": "named",
     "raw": "Orin\nThe Sunspire was never a tower. It was a warning.",
     "corrected": "Orin\nThe Sunspire was never a tower. It was a warning.",
-    "ms": 34.3441,
-    "correctionMs": 1.5073,
+    "ms": 17.4633,
+    "correctionMs": 1.9048,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -1292,10 +1292,10 @@
     "category": "named",
     "raw": "Captain Voss\nThey call it Wyrmblood fever. No one has ever recovered from it.",
     "corrected": "Captain Voss\nThey call it Wyrmblood fever. No one has ever recovered from it.",
-    "ms": 21.4048,
-    "correctionMs": 2.2181,
+    "ms": 16.7815,
+    "correctionMs": 2.311,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "standard",
@@ -1303,8 +1303,8 @@
     "category": "named",
     "raw": "Orin\nYou always were a terrible liar, Orin.",
     "corrected": "Orin\nYou always were a terrible liar, Orin.",
-    "ms": 18.8564,
-    "correctionMs": 1.9046,
+    "ms": 15.4627,
+    "correctionMs": 2.3634,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -1314,8 +1314,272 @@
     "category": "named",
     "raw": "Sister Ilse\nFine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up.",
     "corrected": "Sister Ilse\nFine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up.",
-    "ms": 20.4051,
-    "correctionMs": 1.5934,
+    "ms": 16.7148,
+    "correctionMs": 2.3903,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "standard",
+    "file": "large_0.png",
+    "category": "large",
+    "raw": "The road to Eldenmere is closed. Take the river path, and don\u0027t\nstop for anyone.",
+    "corrected": "The road to Eldenmere is closed. Take the river path, and don\u0027t\nstop for anyone.",
+    "ms": 57.7532,
+    "correctionMs": 2.9561,
+    "passes": 1,
+    "cpuMs": 62.5
+  },
+  {
+    "mode": "standard",
+    "file": "large_1.png",
+    "category": "large",
+    "raw": "If Valdris falls, the whole valley burns. Is that what you want?",
+    "corrected": "If Valdris falls, the whole valley burns. Is that what you want?",
+    "ms": 54.3623,
+    "correctionMs": 2.4372,
+    "passes": 1,
+    "cpuMs": 93.75
+  },
+  {
+    "mode": "standard",
+    "file": "large_2.png",
+    "category": "large",
+    "raw": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
+    "corrected": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
+    "ms": 53.4261,
+    "correctionMs": 2.0263,
+    "passes": 1,
+    "cpuMs": 62.5
+  },
+  {
+    "mode": "standard",
+    "file": "large_3.png",
+    "category": "large",
+    "raw": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
+    "corrected": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
+    "ms": 54.338,
+    "correctionMs": 2.6737,
+    "passes": 1,
+    "cpuMs": 31.25
+  },
+  {
+    "mode": "standard",
+    "file": "large_4.png",
+    "category": "large",
+    "raw": "Listen carefully: once the bell rings, you\u0027ll have about ninety\nseconds.",
+    "corrected": "Listen carefully: once the bell rings, you\u0027ll have about ninety\nseconds.",
+    "ms": 54.6706,
+    "correctionMs": 2.1618,
+    "passes": 1,
+    "cpuMs": 62.5
+  },
+  {
+    "mode": "standard",
+    "file": "large_5.png",
+    "category": "large",
+    "raw": "I remember the smell of rain, the sound of bells, and nothing else.",
+    "corrected": "I remember the smell of rain, the sound of bells, and nothing else.",
+    "ms": 57.7711,
+    "correctionMs": 3.464,
+    "passes": 1,
+    "cpuMs": 93.75
+  },
+  {
+    "mode": "standard",
+    "file": "large_6.png",
+    "category": "large",
+    "raw": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands\nanymore.",
+    "corrected": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands\nanymore.",
+    "ms": 58.9137,
+    "correctionMs": 1.9808,
+    "passes": 1,
+    "cpuMs": 125
+  },
+  {
+    "mode": "standard",
+    "file": "large_7.png",
+    "category": "large",
+    "raw": "I thought the gate would hold until morning.",
+    "corrected": "I thought the gate would hold until morning.",
+    "ms": 51.8239,
+    "correctionMs": 1.7978,
+    "passes": 1,
+    "cpuMs": 62.5
+  },
+  {
+    "mode": "standard",
+    "file": "yellow_0.png",
+    "category": "yellow",
+    "raw": "Bring me 3 moonpetals and 12 iron nails, \u2022and I\u0027ll se\u00E9jwhat@\u00E9$l",
+    "corrected": "Bring me 3 moonpetals and 12 iron nails, \u2022and I\u0027ll se\u00E9jwhat@\u00E9$l",
+    "ms": 19.9721,
+    "correctionMs": 2.126,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "standard",
+    "file": "yellow_1.png",
+    "category": "yellow",
+    "raw": "Quiet. Something\u0027s moving benind the wall.",
+    "corrected": "Quiet. Something\u0027s moving benind the wall.",
+    "ms": 17.7214,
+    "correctionMs": 1.6801,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "standard",
+    "file": "yellow_2.png",
+    "category": "yellow",
+    "raw": "Whatdo you mean, \u0022he \u0027left\u0027? Left where? When?",
+    "corrected": "Whatdo you mean, \u0022he \u0027left\u0027? Left where? When?",
+    "ms": 20.3651,
+    "correctionMs": 2.0171,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "standard",
+    "file": "yellow_3.png",
+    "category": "yellow",
+    "raw": "The captain wants\u00E6veryone on deck - now, hot in five minutes.",
+    "corrected": "The captain wants\u00E6veryone on deck - now, hot in five minutes.",
+    "ms": 18.0836,
+    "correctionMs": 2.3302,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "standard",
+    "file": "yellow_4.png",
+    "category": "yellow",
+    "raw": "Nobody leaves the Hollow withoutpqying. That\u0027s therule, friend.",
+    "corrected": "Nobody leaves the Hollow withoutpqying. That\u0027s therule, friend.",
+    "ms": 19.0115,
+    "correctionMs": 1.8072,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "standard",
+    "file": "yellow_5.png",
+    "category": "yellow",
+    "raw": "So this is how it ends..\nbehind it.\na and no idea what\u0027s",
+    "corrected": "So this is how it ends..\nbehind it.\na and no idea what\u0027s",
+    "ms": 19.4801,
+    "correctionMs": 2.2532,
+    "passes": 1,
+    "cpuMs": 31.25
+  },
+  {
+    "mode": "standard",
+    "file": "yellow_6.png",
+    "category": "yellow",
+    "raw": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them away.",
+    "corrected": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them away.",
+    "ms": 19.8872,
+    "correctionMs": 1.9092,
+    "passes": 1,
+    "cpuMs": 46.875
+  },
+  {
+    "mode": "standard",
+    "file": "yellow_7.png",
+    "category": "yellow",
+    "raw": "We,lost forty-two people in the first attack. Forty-two! And you\nwant to go back? .",
+    "corrected": "We,lost forty-two people in the first attack. Forty-two! And you\nwant to go back? .",
+    "ms": 25.2082,
+    "correctionMs": 2.0566,
+    "passes": 1,
+    "cpuMs": 31.25
+  },
+  {
+    "mode": "standard",
+    "file": "paragraph_0.png",
+    "category": "paragraph",
+    "raw": "They call it Wyrmblood fever. No one has ever recovered from it. The Sunspire was\nnever a tower. It was a warning. I remember the smell of rain, the sound of bells,\nand nothing else.",
+    "corrected": "They call it Wyrmblood fever. No one has ever recovered from it. The Sunspire was\nnever a tower. It was a warning. I remember the smell of rain, the sound of bells,\nand nothing else.",
+    "ms": 21.1616,
+    "correctionMs": 2.2689,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "standard",
+    "file": "paragraph_1.png",
+    "category": "paragraph",
+    "raw": "You always were a terrible liar, Orin. Bring me 3 moonpetals and 12 iron nails, and\nI\u0027ll see what I can do. Nobody leaves the Hollow without paying. That\u0027s the rule,\nfriend.",
+    "corrected": "You always were a terrible liar, Orin. Bring me 3 moonpetals and 12 iron nails, and\nI\u0027ll see what I can do. Nobody leaves the Hollow without paying. That\u0027s the rule,\nfriend.",
+    "ms": 20.1299,
+    "correctionMs": 2.6297,
+    "passes": 1,
+    "cpuMs": 31.25
+  },
+  {
+    "mode": "standard",
+    "file": "paragraph_2.png",
+    "category": "paragraph",
+    "raw": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up. My\ngrandfather built this ship. I\u0027ll be damned if I let you sink it. Quiet. Something\u0027s\nmoving behind the wall.",
+    "corrected": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up. My\ngrandfather built this ship. I\u0027ll be damned if I let you sink it. Quiet. Something\u0027s\nmoving behind the wall.",
+    "ms": 21.5221,
+    "correctionMs": 2.4722,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "standard",
+    "file": "paragraph_3.png",
+    "category": "paragraph",
+    "raw": "Run, Mirelle! Run and don\u0027t look back! So this is how it ends... with a key, a door, and no idea\nwhat\u0027s behind it. Run, Mirelle! Run and don\u0027t look back!",
+    "corrected": "Run, Mirelle! Run and don\u0027t look back! So this is how it ends... with a key, a door, and no idea\nwhat\u0027s behind it. Run, Mirelle! Run and don\u0027t look back!",
+    "ms": 19.5974,
+    "correctionMs": 2.2695,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "standard",
+    "file": "paragraph_4.png",
+    "category": "paragraph",
+    "raw": "Kaelith... you came back. After all this time, you actually came back. So this is how\nit ends... with a key, a door, and no idea what\u0027s behind it. They call it Wyrmblood\nfever. No one has ever recovered from it.",
+    "corrected": "Kaelith... you came back. After all this time, you actually came back. So this is how\nit ends... with a key, a door, and no idea what\u0027s behind it. They call it Wyrmblood\nfever. No one has ever recovered from it.",
+    "ms": 22.6953,
+    "correctionMs": 2.8351,
+    "passes": 1,
+    "cpuMs": 31.25
+  },
+  {
+    "mode": "standard",
+    "file": "paragraph_5.png",
+    "category": "paragraph",
+    "raw": "\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0022 I can\u0027t\npromise you\u0027ll be safe, but I can promise you won\u0027t be alone. We lost forty-two\npeople in the first attack. Forty-two! And you want to go back?",
+    "corrected": "\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0022 I can\u0027t\npromise you\u0027ll be safe, but I can promise you won\u0027t be alone. We lost forty-two\npeople in the first attack. Forty-two! And you want to go back?",
+    "ms": 23.4848,
+    "correctionMs": 2.7266,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "standard",
+    "file": "paragraph_6.png",
+    "category": "paragraph",
+    "raw": "Hmm. You\u0027re not from around here, are you? Nobody leaves the Hollow without\npaying. That\u0027s the rule, friend. Fine. Keep your secrets. Just don\u0027t expect me to bury\nyou when they catch up.",
+    "corrected": "Hmm. You\u0027re not from around here, are you? Nobody leaves the Hollow without\npaying. That\u0027s the rule, friend. Fine. Keep your secrets. Just don\u0027t expect me to bury\nyou when they catch up.",
+    "ms": 22.3327,
+    "correctionMs": 2.9617,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "standard",
+    "file": "paragraph_7.png",
+    "category": "paragraph",
+    "raw": "The Sunspire was never a tower. It was a warning. I thought the gate would hold\nuntil morning. You always were a terrible liar, Orin.",
+    "corrected": "The Sunspire was never a tower. It was a warning. I thought the gate would hold\nuntil morning. You always were a terrible liar, Orin.",
+    "ms": 20.7779,
+    "correctionMs": 1.9284,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -1325,10 +1589,10 @@
     "category": "clean",
     "raw": "I thought the gate would hold until morning.",
     "corrected": "I thought the gate would hold until morning.",
-    "ms": 7.359,
-    "correctionMs": 3.0839,
+    "ms": 6.1167,
+    "correctionMs": 1.9359,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "enhanced",
@@ -1336,10 +1600,10 @@
     "category": "clean",
     "raw": "The road to Eldenmere is closed. Take the river path, and don\u0027t stop\nfor anyone.",
     "corrected": "The road to Eldenmere is closed. Take the river path, and don\u0027t stop\nfor anyone.",
-    "ms": 11.7433,
-    "correctionMs": 2.8249,
+    "ms": 7.493,
+    "correctionMs": 1.5976,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "enhanced",
@@ -1347,10 +1611,10 @@
     "category": "clean",
     "raw": "If Valdris falls, the whole valley burns. Is that what you want?",
     "corrected": "If Valdris falls, the whole valley burns. Is that what you want?",
-    "ms": 6.9301,
-    "correctionMs": 1.591,
+    "ms": 6.6901,
+    "correctionMs": 1.7548,
     "passes": 1,
-    "cpuMs": 0
+    "cpuMs": 31.25
   },
   {
     "mode": "enhanced",
@@ -1358,8 +1622,8 @@
     "category": "clean",
     "raw": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
     "corrected": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
-    "ms": 6.7909,
-    "correctionMs": 1.5428,
+    "ms": 6.3758,
+    "correctionMs": 1.3964,
     "passes": 1,
     "cpuMs": 0
   },
@@ -1369,10 +1633,10 @@
     "category": "clean",
     "raw": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
     "corrected": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
-    "ms": 9.1348,
-    "correctionMs": 1.729,
+    "ms": 6.7231,
+    "correctionMs": 1.7985,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "enhanced",
@@ -1380,10 +1644,10 @@
     "category": "clean",
     "raw": "Listen carefully: once the bell rings, you\u0027ll have about\nninety seconds.",
     "corrected": "Listen carefully: once the bell rings, you\u0027ll have about\nninety seconds.",
-    "ms": 11.0253,
-    "correctionMs": 3.6708,
+    "ms": 6.9138,
+    "correctionMs": 1.8369,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 31.25
   },
   {
     "mode": "enhanced",
@@ -1391,10 +1655,10 @@
     "category": "clean",
     "raw": "I remember the smell of rain, the sound of bells, and\nnothing else.",
     "corrected": "I remember the smell of rain, the sound of bells, and\nnothing else.",
-    "ms": 22.5668,
-    "correctionMs": 6.4615,
+    "ms": 7.3337,
+    "correctionMs": 1.5673,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "enhanced",
@@ -1402,10 +1666,10 @@
     "category": "clean",
     "raw": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands anymore.",
     "corrected": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands anymore.",
-    "ms": 25.1224,
-    "correctionMs": 5.6836,
+    "ms": 6.2998,
+    "correctionMs": 1.3681,
     "passes": 1,
-    "cpuMs": 62.5
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -1413,10 +1677,10 @@
     "category": "small",
     "raw": "We lost forty-two people in the first attack. Forty-two! And you want to go back?",
     "corrected": "We lost forty-two people in the first attack. Forty-two! And you want to go back?",
-    "ms": 434.5106,
-    "correctionMs": 1.3727,
+    "ms": 172.0478,
+    "correctionMs": 1.4629,
     "passes": 3,
-    "cpuMs": 703.125
+    "cpuMs": 171.875
   },
   {
     "mode": "enhanced",
@@ -1424,10 +1688,10 @@
     "category": "small",
     "raw": "Bring me 3 moonpetals and 12 iron nails, and I\u0027ll see what I can do.",
     "corrected": "Bring me 3 moonpetals and 12 iron nails, and I\u0027ll see what I can do.",
-    "ms": 281.9335,
-    "correctionMs": 1.72,
+    "ms": 161.9409,
+    "correctionMs": 1.1433,
     "passes": 3,
-    "cpuMs": 359.375
+    "cpuMs": 312.5
   },
   {
     "mode": "enhanced",
@@ -1435,8 +1699,8 @@
     "category": "small",
     "raw": "Quiet. Something\u0027s moving behind the wall.",
     "corrected": "Quiet. Something\u0027s moving behind the wall.",
-    "ms": 23.6306,
-    "correctionMs": 0.8312,
+    "ms": 14.2562,
+    "correctionMs": 1.0822,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -1446,10 +1710,10 @@
     "category": "small",
     "raw": "What do you mean, \u0022he left\u0022? Left where? When?",
     "corrected": "What do you mean, \u0022he left\u0022? Left where? When?",
-    "ms": 250.455,
-    "correctionMs": 1.4543,
+    "ms": 159.2659,
+    "correctionMs": 0.7719,
     "passes": 3,
-    "cpuMs": 421.875
+    "cpuMs": 187.5
   },
   {
     "mode": "enhanced",
@@ -1457,8 +1721,8 @@
     "category": "small",
     "raw": "The captain wants everyone on deck - now, not in five minutes.",
     "corrected": "The captain wants everyone on deck - now, not in five minutes.",
-    "ms": 17.1037,
-    "correctionMs": 0.912,
+    "ms": 14.138,
+    "correctionMs": 0.848,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -1468,8 +1732,8 @@
     "category": "small",
     "raw": "Nobody leaves the Hollow without paying. That\u0027s the rule, friend.",
     "corrected": "Nobody leaves the Hollow without paying. That\u0027s the rule, friend.",
-    "ms": 16.5994,
-    "correctionMs": 0.8916,
+    "ms": 15.4505,
+    "correctionMs": 0.8386,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -1479,8 +1743,8 @@
     "category": "small",
     "raw": "So this is how it ends... with a key, a door, and no idea what\u0027s behind it.",
     "corrected": "So this is how it ends... with a key, a door, and no idea what\u0027s behind it.",
-    "ms": 16.0239,
-    "correctionMs": 1.0023,
+    "ms": 14.9014,
+    "correctionMs": 0.8989,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -1490,10 +1754,10 @@
     "category": "small",
     "raw": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them away.",
     "corrected": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them away.",
-    "ms": 235.5841,
-    "correctionMs": 1.3119,
+    "ms": 166.497,
+    "correctionMs": 0.9339,
     "passes": 3,
-    "cpuMs": 328.125
+    "cpuMs": 218.75
   },
   {
     "mode": "enhanced",
@@ -1501,10 +1765,10 @@
     "category": "tiny",
     "raw": "The Sunspire was never a tower. It was a warning.",
     "corrected": "The Sunspire was never a tower. It was a warning.",
-    "ms": 129.1829,
-    "correctionMs": 1.4508,
+    "ms": 84.5009,
+    "correctionMs": 0.8524,
     "passes": 3,
-    "cpuMs": 234.375
+    "cpuMs": 93.75
   },
   {
     "mode": "enhanced",
@@ -1512,10 +1776,10 @@
     "category": "tiny",
     "raw": "They call it Wyrmblccd fever. No one has ever recovered from it.",
     "corrected": "They call it Wyrmblccd fever. No one has ever recovered from it.",
-    "ms": 171.2703,
-    "correctionMs": 1.538,
+    "ms": 90.498,
+    "correctionMs": 1.8273,
     "passes": 3,
-    "cpuMs": 265.625
+    "cpuMs": 156.25
   },
   {
     "mode": "enhanced",
@@ -1523,10 +1787,10 @@
     "category": "tiny",
     "raw": "You always were a terrible liar, Orin.",
     "corrected": "You always were a terrible liar, Orin.",
-    "ms": 121.4016,
-    "correctionMs": 2.0614,
+    "ms": 85.921,
+    "correctionMs": 0.7123,
     "passes": 3,
-    "cpuMs": 109.375
+    "cpuMs": 93.75
   },
   {
     "mode": "enhanced",
@@ -1534,10 +1798,10 @@
     "category": "tiny",
     "raw": "Fine. Keep pur secrets. Just don\u0027t expect me to bury you when they catch up.",
     "corrected": "Fine. Keep pur secrets. Just don\u0027t expect me to bury you when they catch up.",
-    "ms": 160.9243,
-    "correctionMs": 1.3221,
+    "ms": 90.2196,
+    "correctionMs": 0.8509,
     "passes": 3,
-    "cpuMs": 328.125
+    "cpuMs": 78.125
   },
   {
     "mode": "enhanced",
@@ -1545,10 +1809,10 @@
     "category": "tiny",
     "raw": "Run, Mirelle! Run and don\u0027t look back!",
     "corrected": "Run, Mirelle! Run and don\u0027t look back!",
-    "ms": 211.5566,
-    "correctionMs": 0.8953,
+    "ms": 94.2055,
+    "correctionMs": 0.7288,
     "passes": 3,
-    "cpuMs": 359.375
+    "cpuMs": 140.625
   },
   {
     "mode": "enhanced",
@@ -1556,10 +1820,10 @@
     "category": "tiny",
     "raw": "Kaelith... you came back. After all this time, you actually came back.",
     "corrected": "Kaelith... you came back. After all this time, you actually came back.",
-    "ms": 187.1548,
-    "correctionMs": 1.2664,
+    "ms": 89.0004,
+    "correctionMs": 0.9269,
     "passes": 3,
-    "cpuMs": 171.875
+    "cpuMs": 78.125
   },
   {
     "mode": "enhanced",
@@ -1567,10 +1831,10 @@
     "category": "tiny",
     "raw": "\u0022Stay behind me\u0022 she said. \u0022Whatever happens, do not look at its eyes.",
     "corrected": "\u0022Stay behind me\u0022 she said. \u0022Whatever happens, do not look at its eyes.",
-    "ms": 119.2329,
-    "correctionMs": 1.4355,
+    "ms": 90.535,
+    "correctionMs": 0.8309,
     "passes": 3,
-    "cpuMs": 109.375
+    "cpuMs": 156.25
   },
   {
     "mode": "enhanced",
@@ -1578,10 +1842,10 @@
     "category": "tiny",
     "raw": "H mm. You\u0027re not from around Nere, are you?",
     "corrected": "H mm. You\u0027re not from around Nere, are you?",
-    "ms": 166.27,
-    "correctionMs": 4.872,
+    "ms": 87.0312,
+    "correctionMs": 1.1004,
     "passes": 3,
-    "cpuMs": 156.25
+    "cpuMs": 218.75
   },
   {
     "mode": "enhanced",
@@ -1589,8 +1853,8 @@
     "category": "serif",
     "raw": "Listen carefully: once the bell rings, you\u0027ll have about ninety seconds.",
     "corrected": "Listen carefully: once the bell rings, you\u0027ll have about ninety seconds.",
-    "ms": 18.2473,
-    "correctionMs": 10.7699,
+    "ms": 15.9258,
+    "correctionMs": 0.808,
     "passes": 1,
     "cpuMs": 31.25
   },
@@ -1600,8 +1864,8 @@
     "category": "serif",
     "raw": "I remember the smell of rain, the sound of bells, and nothing else.",
     "corrected": "I remember the smell of rain, the sound of bells, and nothing else.",
-    "ms": 234.9404,
-    "correctionMs": 1.0314,
+    "ms": 163.6508,
+    "correctionMs": 0.9886,
     "passes": 3,
     "cpuMs": 234.375
   },
@@ -1611,8 +1875,8 @@
     "category": "serif",
     "raw": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands\nanymore.",
     "corrected": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands\nanymore.",
-    "ms": 19.6838,
-    "correctionMs": 0.9687,
+    "ms": 16.778,
+    "correctionMs": 0.921,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -1622,10 +1886,10 @@
     "category": "serif",
     "raw": "I thought the gate would hold until mornmg.",
     "corrected": "I thought the gate would hold until mornmg.",
-    "ms": 220.3475,
-    "correctionMs": 0.8564,
+    "ms": 163.1317,
+    "correctionMs": 0.7384,
     "passes": 3,
-    "cpuMs": 218.75
+    "cpuMs": 171.875
   },
   {
     "mode": "enhanced",
@@ -1633,10 +1897,10 @@
     "category": "serif",
     "raw": "The road to Eldenmere is closed. Take the river path, and don\u0027t stop for anyone.",
     "corrected": "The road to Eldenmere is closed. Take the river path, and don\u0027t stop for anyone.",
-    "ms": 276.5774,
-    "correctionMs": 1.186,
+    "ms": 173.838,
+    "correctionMs": 0.8421,
     "passes": 3,
-    "cpuMs": 296.875
+    "cpuMs": 281.25
   },
   {
     "mode": "enhanced",
@@ -1644,10 +1908,10 @@
     "category": "serif",
     "raw": "If Valdris falls, the whole valley burns. Is that what you want?",
     "corrected": "If Valdris falls, the whole valley burns. Is that what you want?",
-    "ms": 238.4795,
-    "correctionMs": 1.396,
+    "ms": 166.3349,
+    "correctionMs": 0.7853,
     "passes": 3,
-    "cpuMs": 234.375
+    "cpuMs": 171.875
   },
   {
     "mode": "enhanced",
@@ -1655,10 +1919,10 @@
     "category": "serif",
     "raw": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
     "corrected": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
-    "ms": 281.3531,
-    "correctionMs": 0.8791,
+    "ms": 164.5796,
+    "correctionMs": 0.8523,
     "passes": 3,
-    "cpuMs": 328.125
+    "cpuMs": 187.5
   },
   {
     "mode": "enhanced",
@@ -1666,10 +1930,10 @@
     "category": "serif",
     "raw": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
     "corrected": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
-    "ms": 336.0309,
-    "correctionMs": 0.9748,
+    "ms": 173.0564,
+    "correctionMs": 0.8737,
     "passes": 3,
-    "cpuMs": 328.125
+    "cpuMs": 171.875
   },
   {
     "mode": "enhanced",
@@ -1677,10 +1941,10 @@
     "category": "outlined",
     "raw": "Nobody leaves the Hollow without paying. That\u0027s the rule, friend.",
     "corrected": "Nobody leaves the Hollow without paying. That\u0027s the rule, friend.",
-    "ms": 19.1492,
-    "correctionMs": 0.8439,
+    "ms": 18.6077,
+    "correctionMs": 0.8246,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -1688,8 +1952,8 @@
     "category": "outlined",
     "raw": "So this is how it ends... with a key, \u00E5*door, and no idea what\u0027s behind",
     "corrected": "So this is how it ends... with a key, \u00E5*door, and no idea what\u0027s behind",
-    "ms": 32.8677,
-    "correctionMs": 1.1149,
+    "ms": 17.4577,
+    "correctionMs": 0.776,
     "passes": 1,
     "cpuMs": 31.25
   },
@@ -1699,10 +1963,10 @@
     "category": "outlined",
     "raw": "Don\u0027t touch theilantern! It\u0027s the only thing keeping them\naway.",
     "corrected": "Don\u0027t touch theilantern! It\u0027s the only thing keeping them\naway.",
-    "ms": 21.6571,
-    "correctionMs": 0.8678,
+    "ms": 19.923,
+    "correctionMs": 0.7636,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -1710,10 +1974,10 @@
     "category": "outlined",
     "raw": "We lost forty-two people in the first attack. Forty-two! And\nyou want to go back?",
     "corrected": "We lost forty-two people in the first attack. Forty-two! And\nyou want to go back?",
-    "ms": 21.2656,
-    "correctionMs": 1.7577,
+    "ms": 19.6611,
+    "correctionMs": 1.0798,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 31.25
   },
   {
     "mode": "enhanced",
@@ -1721,8 +1985,8 @@
     "category": "outlined",
     "raw": "Bring me 3 moonpetals and 12 iron nailsVand I\u0027ll see what I can do.",
     "corrected": "Bring me 3 moonpetals and 12 iron nailsVand I\u0027ll see what I can do.",
-    "ms": 19.477,
-    "correctionMs": 0.9513,
+    "ms": 17.3156,
+    "correctionMs": 0.764,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -1732,10 +1996,10 @@
     "category": "outlined",
     "raw": "Quietsomething\u0027s moving behind the wall.",
     "corrected": "Quietsomething\u0027s moving behind the wall.",
-    "ms": 24.3795,
-    "correctionMs": 1.1952,
+    "ms": 15.7615,
+    "correctionMs": 0.8059,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -1743,10 +2007,10 @@
     "category": "outlined",
     "raw": "What do you mean, \u0022he left\u0022? L\u00E9ft where? When?",
     "corrected": "What do you mean, \u0022he left\u0022? L\u00E9ft where? When?",
-    "ms": 27.5309,
-    "correctionMs": 0.8111,
+    "ms": 17.6177,
+    "correctionMs": 0.6888,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -1754,10 +2018,10 @@
     "category": "outlined",
     "raw": "The captain wants everyone on deck - now, not in five minutes.",
     "corrected": "The captain wants everyone on deck - now, not in five minutes.",
-    "ms": 56.0787,
-    "correctionMs": 3.0315,
+    "ms": 17.7336,
+    "correctionMs": 0.7548,
     "passes": 1,
-    "cpuMs": 46.875
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -1765,10 +2029,10 @@
     "category": "faint",
     "raw": "Kaelith... you came back. After all this time, you actually came back.",
     "corrected": "Kaelith... you came back. After all this time, you actually came back.",
-    "ms": 179.0666,
-    "correctionMs": 1.8668,
+    "ms": 92.472,
+    "correctionMs": 0.8856,
     "passes": 3,
-    "cpuMs": 171.875
+    "cpuMs": 93.75
   },
   {
     "mode": "enhanced",
@@ -1776,10 +2040,10 @@
     "category": "faint",
     "raw": "\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0027",
     "corrected": "\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0027",
-    "ms": 150.4962,
-    "correctionMs": 1.3474,
+    "ms": 100.9896,
+    "correctionMs": 1.2302,
     "passes": 3,
-    "cpuMs": 171.875
+    "cpuMs": 125
   },
   {
     "mode": "enhanced",
@@ -1787,10 +2051,10 @@
     "category": "faint",
     "raw": "Hmm. You\u0027re not from around here, are you?",
     "corrected": "Hmm. You\u0027re not from around here, are you?",
-    "ms": 133.5015,
-    "correctionMs": 0.9584,
+    "ms": 87.1515,
+    "correctionMs": 0.7651,
     "passes": 3,
-    "cpuMs": 140.625
+    "cpuMs": 93.75
   },
   {
     "mode": "enhanced",
@@ -1798,10 +2062,10 @@
     "category": "faint",
     "raw": "The Sunspire was never a tower. It was a warning.",
     "corrected": "The Sunspire was never a tower. It was a warning.",
-    "ms": 164.1448,
-    "correctionMs": 0.8133,
+    "ms": 89.8285,
+    "correctionMs": 0.901,
     "passes": 3,
-    "cpuMs": 171.875
+    "cpuMs": 93.75
   },
   {
     "mode": "enhanced",
@@ -1809,10 +2073,10 @@
     "category": "faint",
     "raw": "They call it Wyrmblood fever. No one has ever recovered from it.",
     "corrected": "They call it Wyrmblood fever. No one has ever recovered from it.",
-    "ms": 140.7581,
-    "correctionMs": 2.9968,
+    "ms": 90.8592,
+    "correctionMs": 0.8838,
     "passes": 3,
-    "cpuMs": 140.625
+    "cpuMs": 93.75
   },
   {
     "mode": "enhanced",
@@ -1820,10 +2084,10 @@
     "category": "faint",
     "raw": "You always were a terrible liar, Orin.",
     "corrected": "You always were a terrible liar, Orin.",
-    "ms": 189.4532,
-    "correctionMs": 0.9959,
+    "ms": 89.1792,
+    "correctionMs": 0.7768,
     "passes": 3,
-    "cpuMs": 187.5
+    "cpuMs": 93.75
   },
   {
     "mode": "enhanced",
@@ -1831,10 +2095,10 @@
     "category": "faint",
     "raw": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up.",
     "corrected": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up.",
-    "ms": 156.5275,
-    "correctionMs": 0.8271,
+    "ms": 99.262,
+    "correctionMs": 0.7938,
     "passes": 3,
-    "cpuMs": 218.75
+    "cpuMs": 125
   },
   {
     "mode": "enhanced",
@@ -1842,10 +2106,10 @@
     "category": "faint",
     "raw": "Run, Mirelle! Run and don\u0027t look back!",
     "corrected": "Run, Mirelle! Run and don\u0027t look back!",
-    "ms": 192.5706,
-    "correctionMs": 1.2767,
+    "ms": 87.9539,
+    "correctionMs": 1.0718,
     "passes": 3,
-    "cpuMs": 203.125
+    "cpuMs": 93.75
   },
   {
     "mode": "enhanced",
@@ -1853,8 +2117,8 @@
     "category": "low_contrast",
     "raw": "alls,\nurns. Is that\nyhat you \u0022Yarn",
     "corrected": "alls,\nurns. Is that\nyhat you \u0022Yarn",
-    "ms": 18.7675,
-    "correctionMs": 0.7268,
+    "ms": 16.7246,
+    "correctionMs": 0.6884,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -1864,8 +2128,8 @@
     "category": "low_contrast",
     "raw": "My gr dfather built thisshjp. ltll_be gymne",
     "corrected": "My gr dfather built thisshjp. ltll_be gymne",
-    "ms": 28.8063,
-    "correctionMs": 2.4872,
+    "ms": 16.8062,
+    "correctionMs": 0.6711,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -1875,10 +2139,10 @@
     "category": "low_contrast",
     "raw": "] carj prorrjjze\nDLit ] carj prorrjjze Olu] \u0022\u0027t be a]orje.",
     "corrected": "] carj prorrjjze\nDLit ] carj prorrjjze Olu] \u0022\u0027t be a]orje.",
-    "ms": 36.9861,
-    "correctionMs": 0.7897,
+    "ms": 17.958,
+    "correctionMs": 0.6448,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -1886,8 +2150,8 @@
     "category": "low_contrast",
     "raw": "Lister) car4fL]lly: once the bell rings, ab0Llt ninety secor c]3.",
     "corrected": "Lister) car4fL]lly: once the bell rings, ab0Llt ninety secor c]3.",
-    "ms": 30.0818,
-    "correctionMs": 1.0357,
+    "ms": 19.0395,
+    "correctionMs": 0.7413,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -1897,10 +2161,10 @@
     "category": "low_contrast",
     "raw": "J rerrjerrlber the srrjell of rain, thr 30Llrjr of bel- arjq] r r Lhirj;else\u2014",
     "corrected": "J rerrjerrlber the srrjell of rain, thr 30Llrjr of bel- arjq] r r Lhirj;else\u2014",
-    "ms": 285.7072,
-    "correctionMs": 2.7671,
+    "ms": 179.6567,
+    "correctionMs": 0.7605,
     "passes": 3,
-    "cpuMs": 281.25
+    "cpuMs": 171.875
   },
   {
     "mode": "enhanced",
@@ -1908,10 +2172,10 @@
     "category": "low_contrast",
     "raw": "t ic. It\u0027s just a very old machine that nd\nody unde\nsr.arjc]3\narjyrrjos-",
     "corrected": "t ic. It\u0027s just a very old machine that nd\nody unde\nsr.arjc]3\narjyrrjos-",
-    "ms": 35.4199,
-    "correctionMs": 3.1884,
+    "ms": 16.703,
+    "correctionMs": 1.4624,
     "passes": 1,
-    "cpuMs": 46.875
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -1919,8 +2183,8 @@
     "category": "low_contrast",
     "raw": "] thought \u0027the gate ho]c] ur] rrjorr]jrjg",
     "corrected": "] thought \u0027the gate ho]c] ur] rrjorr]jrjg",
-    "ms": 45.0937,
-    "correctionMs": 2.7385,
+    "ms": 18.9064,
+    "correctionMs": 0.6842,
     "passes": 1,
     "cpuMs": 31.25
   },
@@ -1930,10 +2194,10 @@
     "category": "low_contrast",
     "raw": "rr e rru*\u0027 -lc]eijrrjere i; closecl:Take the river path, arjcJ c]orjnt stop irr\naryorje.",
     "corrected": "rr e rru*\u0027 -lc]eijrrjere i; closecl:Take the river path, arjcJ c]orjnt stop irr\naryorje.",
-    "ms": 43.1967,
-    "correctionMs": 3.0661,
+    "ms": 20.353,
+    "correctionMs": 0.8288,
     "passes": 1,
-    "cpuMs": 46.875
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -1941,8 +2205,8 @@
     "category": "busy",
     "raw": "1 . Something\u0027s moving behind th\na",
     "corrected": "1 . Something\u0027s moving behind th\na",
-    "ms": 33.2036,
-    "correctionMs": 1.5381,
+    "ms": 17.5211,
+    "correctionMs": 0.7871,
     "passes": 1,
     "cpuMs": 31.25
   },
@@ -1952,10 +2216,10 @@
     "category": "busy",
     "raw": "What do yo\u00E5 megn, Lef! \u0022ere? When?",
     "corrected": "What do yo\u00E5 megn, Lef! \u0022ere? When?",
-    "ms": 318.5016,
-    "correctionMs": 1.2113,
+    "ms": 199.0119,
+    "correctionMs": 0.6753,
     "passes": 3,
-    "cpuMs": 328.125
+    "cpuMs": 218.75
   },
   {
     "mode": "enhanced",
@@ -1963,10 +2227,10 @@
     "category": "busy",
     "raw": "The ca\nn wants everyone\nutes.",
     "corrected": "The ca\nn wants everyone\nutes.",
-    "ms": 24.8533,
-    "correctionMs": 0.9393,
+    "ms": 19.789,
+    "correctionMs": 0.8056,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -1974,10 +2238,10 @@
     "category": "busy",
     "raw": "N\nddy leaves the Hollow\nout payin\nat\u0027s\nrule, friend.",
     "corrected": "N\nddy leaves the Hollow\nout payin\nat\u0027s\nrule, friend.",
-    "ms": 27.3952,
-    "correctionMs": 2.0181,
+    "ms": 20.292,
+    "correctionMs": 0.7875,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -1985,10 +2249,10 @@
     "category": "busy",
     "raw": "30\nQnr-lp:.. jvittl\nand n\nhat\u0027\u0022ehind",
     "corrected": "30\nQnr-lp:.. jvittl\nand n\nhat\u0027\u0022ehind",
-    "ms": 36.2648,
-    "correctionMs": 1.6152,
+    "ms": 20.6131,
+    "correctionMs": 1.16,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -1996,8 +2260,8 @@
     "category": "busy",
     "raw": "Don\u0027t touch the Iant\n! It\u0027s the only thing keeping\nem away:",
     "corrected": "Don\u0027t touch the Iant\n! It\u0027s the only thing keeping\nem away:",
-    "ms": 20.8794,
-    "correctionMs": 0.8449,
+    "ms": 18.2766,
+    "correctionMs": 0.7058,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2007,8 +2271,8 @@
     "category": "busy",
     "raw": "y-two people in the\nback?\nttack.forty-two! And\nu",
     "corrected": "y-two people in the\nback?\nttack.forty-two! And\nu",
-    "ms": 21.0434,
-    "correctionMs": 0.8878,
+    "ms": 19.0713,
+    "correctionMs": 0.7409,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2018,10 +2282,10 @@
     "category": "busy",
     "raw": "Bring 3 moonpetals*\u00E5hd Uf2ifr019nails, andTIlsee what]can do.",
     "corrected": "Bring 3 moonpetals*\u00E5hd Uf2ifr019nails, andTIlsee what]can do.",
-    "ms": 36.1366,
-    "correctionMs": 1.4802,
+    "ms": 22.0547,
+    "correctionMs": 0.6805,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2029,10 +2293,10 @@
     "category": "glass",
     "raw": "You always were a terrible/iar, Orin.",
     "corrected": "You always were a terrible/iar, Orin.",
-    "ms": 23.3117,
-    "correctionMs": 0.7681,
+    "ms": 17.0468,
+    "correctionMs": 0.8176,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2040,10 +2304,10 @@
     "category": "glass",
     "raw": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up.",
     "corrected": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up.",
-    "ms": 26.7576,
-    "correctionMs": 0.7895,
+    "ms": 17.8913,
+    "correctionMs": 0.7139,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2051,10 +2315,10 @@
     "category": "glass",
     "raw": "Run, Mirelle! Run and don\u0027t look back!",
     "corrected": "Run, Mirelle! Run and don\u0027t look back!",
-    "ms": 20.7553,
-    "correctionMs": 1.2372,
+    "ms": 18.3509,
+    "correctionMs": 0.7062,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 31.25
   },
   {
     "mode": "enhanced",
@@ -2062,10 +2326,10 @@
     "category": "glass",
     "raw": "Kaelith... you came back. After all this time, you actually came back.",
     "corrected": "Kaelith... you came back. After all this time, you actually came back.",
-    "ms": 42.5577,
-    "correctionMs": 2.456,
+    "ms": 18.387,
+    "correctionMs": 1.3563,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2073,10 +2337,10 @@
     "category": "glass",
     "raw": "\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0022",
     "corrected": "\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0022",
-    "ms": 21.7481,
-    "correctionMs": 0.8567,
+    "ms": 17.8241,
+    "correctionMs": 0.7688,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "enhanced",
@@ -2084,10 +2348,10 @@
     "category": "glass",
     "raw": "Hmm. You\u0027re not from around here, are you?",
     "corrected": "Hmm. You\u0027re not from around here, are you?",
-    "ms": 27.0757,
-    "correctionMs": 0.7166,
+    "ms": 19.0694,
+    "correctionMs": 0.8986,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2095,10 +2359,10 @@
     "category": "glass",
     "raw": "The Sunspire was never a tower. It was a warning.",
     "corrected": "The Sunspire was never a tower. It was a warning.",
-    "ms": 22.4121,
-    "correctionMs": 0.9452,
+    "ms": 16.8114,
+    "correctionMs": 0.7004,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2106,8 +2370,8 @@
     "category": "glass",
     "raw": "They call it Wyrmblood fever. No one has ever recovered from it.",
     "corrected": "They call it Wyrmblood fever. No one has ever recovered from it.",
-    "ms": 20.4546,
-    "correctionMs": 2.7893,
+    "ms": 17.0598,
+    "correctionMs": 0.749,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2117,8 +2381,8 @@
     "category": "stylized",
     "raw": "It isn\u0027t magic. It\u0027s just a very old machine that nobody\nunderstands anymore.",
     "corrected": "It isn\u0027t magic. It\u0027s just a very old machine that nobody\nunderstands anymore.",
-    "ms": 23.5691,
-    "correctionMs": 3.0565,
+    "ms": 16.4956,
+    "correctionMs": 0.9837,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2128,10 +2392,10 @@
     "category": "stylized",
     "raw": "I thought the gate would hold until morning.",
     "corrected": "I thought the gate would hold until morning.",
-    "ms": 237.6952,
-    "correctionMs": 1.0549,
+    "ms": 173.6272,
+    "correctionMs": 1.1357,
     "passes": 3,
-    "cpuMs": 281.25
+    "cpuMs": 203.125
   },
   {
     "mode": "enhanced",
@@ -2139,10 +2403,10 @@
     "category": "stylized",
     "raw": "The road to Eldenmere is closed. Take the river path, and don\u0027t\nstop for anyone.",
     "corrected": "The road to Eldenmere is closed. Take the river path, and don\u0027t\nstop for anyone.",
-    "ms": 21.5845,
-    "correctionMs": 0.9393,
+    "ms": 17.001,
+    "correctionMs": 0.8109,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2150,10 +2414,10 @@
     "category": "stylized",
     "raw": "If Valdris falls, the whole valley burns. Is that what you want?",
     "corrected": "If Valdris falls, the whole valley burns. Is that what you want?",
-    "ms": 39.6202,
-    "correctionMs": 2.2887,
+    "ms": 16.2796,
+    "correctionMs": 0.7738,
     "passes": 1,
-    "cpuMs": 46.875
+    "cpuMs": 0
   },
   {
     "mode": "enhanced",
@@ -2161,10 +2425,10 @@
     "category": "stylized",
     "raw": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
     "corrected": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
-    "ms": 38.6693,
-    "correctionMs": 0.7359,
+    "ms": 16.7949,
+    "correctionMs": 0.7303,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2172,8 +2436,8 @@
     "category": "stylized",
     "raw": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be\nalone.",
     "corrected": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be\nalone.",
-    "ms": 16.5585,
-    "correctionMs": 0.8253,
+    "ms": 18.6904,
+    "correctionMs": 1.023,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2183,10 +2447,10 @@
     "category": "stylized",
     "raw": "Listen care ully: once the bell rings, you\u0027ll have about ninety secon s.",
     "corrected": "Listen care ully: once the bell rings, you\u0027ll have about ninety secon s.",
-    "ms": 252.8182,
-    "correctionMs": 1.9324,
+    "ms": 173.8551,
+    "correctionMs": 0.8395,
     "passes": 3,
-    "cpuMs": 250
+    "cpuMs": 187.5
   },
   {
     "mode": "enhanced",
@@ -2194,10 +2458,10 @@
     "category": "stylized",
     "raw": "I remember the smell of rain, the sound of bells, and nothing\nelse.",
     "corrected": "I remember the smell of rain, the sound of bells, and nothing\nelse.",
-    "ms": 24.1728,
-    "correctionMs": 2.1624,
+    "ms": 16.3645,
+    "correctionMs": 1.3502,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2205,10 +2469,10 @@
     "category": "parchment",
     "raw": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them away.",
     "corrected": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them away.",
-    "ms": 207.7636,
-    "correctionMs": 0.7839,
+    "ms": 144.9147,
+    "correctionMs": 1.1377,
     "passes": 3,
-    "cpuMs": 218.75
+    "cpuMs": 125
   },
   {
     "mode": "enhanced",
@@ -2216,10 +2480,10 @@
     "category": "parchment",
     "raw": "We lost forty-two people in the first attack. Forty-two! And you want to go\nback?",
     "corrected": "We lost forty-two people in the first attack. Forty-two! And you want to go\nback?",
-    "ms": 274.4107,
-    "correctionMs": 0.9395,
+    "ms": 159.7902,
+    "correctionMs": 0.8972,
     "passes": 3,
-    "cpuMs": 296.875
+    "cpuMs": 171.875
   },
   {
     "mode": "enhanced",
@@ -2227,10 +2491,10 @@
     "category": "parchment",
     "raw": "Bring me 3 moonpetals and 12 iron nails, and I\u0027ll see what I can do.",
     "corrected": "Bring me 3 moonpetals and 12 iron nails, and I\u0027ll see what I can do.",
-    "ms": 272.5785,
-    "correctionMs": 0.9504,
+    "ms": 143.6882,
+    "correctionMs": 1.1114,
     "passes": 3,
-    "cpuMs": 296.875
+    "cpuMs": 140.625
   },
   {
     "mode": "enhanced",
@@ -2238,10 +2502,10 @@
     "category": "parchment",
     "raw": "Quiet. Something \u0027s moving behind the wall.",
     "corrected": "Quiet. Something \u0027s moving behind the wall.",
-    "ms": 250.5056,
-    "correctionMs": 0.76,
+    "ms": 147.7609,
+    "correctionMs": 0.9455,
     "passes": 3,
-    "cpuMs": 234.375
+    "cpuMs": 156.25
   },
   {
     "mode": "enhanced",
@@ -2249,10 +2513,10 @@
     "category": "parchment",
     "raw": "mat do you mean, \u0022he left\u0022? Left where? When?",
     "corrected": "mat do you mean, \u0022he left\u0022? Left where? When?",
-    "ms": 210.6377,
-    "correctionMs": 0.8023,
+    "ms": 147.8839,
+    "correctionMs": 0.7669,
     "passes": 3,
-    "cpuMs": 250
+    "cpuMs": 156.25
   },
   {
     "mode": "enhanced",
@@ -2260,10 +2524,10 @@
     "category": "parchment",
     "raw": "The captain wants everyone on deck - now, not in five minutes.",
     "corrected": "The captain wants everyone on deck - now, not in five minutes.",
-    "ms": 197.4712,
-    "correctionMs": 0.857,
+    "ms": 147.5749,
+    "correctionMs": 0.7643,
     "passes": 3,
-    "cpuMs": 187.5
+    "cpuMs": 140.625
   },
   {
     "mode": "enhanced",
@@ -2271,10 +2535,10 @@
     "category": "parchment",
     "raw": "Nobody leaves the Hollow without paying. That\u0027s the rule, friend.",
     "corrected": "Nobody leaves the Hollow without paying. That\u0027s the rule, friend.",
-    "ms": 218.8632,
-    "correctionMs": 2.7155,
+    "ms": 148.164,
+    "correctionMs": 0.8354,
     "passes": 3,
-    "cpuMs": 203.125
+    "cpuMs": 156.25
   },
   {
     "mode": "enhanced",
@@ -2282,10 +2546,10 @@
     "category": "parchment",
     "raw": "So this is how it ends... with a key, a door, and no idea what\u0027s behind it.",
     "corrected": "So this is how it ends... with a key, a door, and no idea what\u0027s behind it.",
-    "ms": 232.4006,
-    "correctionMs": 15.5026,
+    "ms": 150.911,
+    "correctionMs": 0.8543,
     "passes": 3,
-    "cpuMs": 250
+    "cpuMs": 156.25
   },
   {
     "mode": "enhanced",
@@ -2293,10 +2557,10 @@
     "category": "colored",
     "raw": "Hmm. You\u0027re not from around here, are you?",
     "corrected": "Hmm. You\u0027re not from around here, are you?",
-    "ms": 19.6955,
-    "correctionMs": 1.3255,
+    "ms": 14.9965,
+    "correctionMs": 0.7247,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 31.25
   },
   {
     "mode": "enhanced",
@@ -2304,8 +2568,8 @@
     "category": "colored",
     "raw": "The Sunspire was never a tower. It was a warning.",
     "corrected": "The Sunspire was never a tower. It was a warning.",
-    "ms": 26.656,
-    "correctionMs": 0.671,
+    "ms": 16.0215,
+    "correctionMs": 0.7089,
     "passes": 1,
     "cpuMs": 31.25
   },
@@ -2315,8 +2579,8 @@
     "category": "colored",
     "raw": "They call it Wyrmblood fever. No one has ever recovered from it.",
     "corrected": "They call it Wyrmblood fever. No one has ever recovered from it.",
-    "ms": 22.5827,
-    "correctionMs": 0.7243,
+    "ms": 15.2396,
+    "correctionMs": 1.4222,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2326,8 +2590,8 @@
     "category": "colored",
     "raw": "You always were a terrible liar, Orin.",
     "corrected": "You always were a terrible liar, Orin.",
-    "ms": 23.4363,
-    "correctionMs": 1.0594,
+    "ms": 15.1831,
+    "correctionMs": 0.7375,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2337,10 +2601,10 @@
     "category": "colored",
     "raw": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they\ncatch up.",
     "corrected": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they\ncatch up.",
-    "ms": 20.7025,
-    "correctionMs": 0.9065,
+    "ms": 15.8486,
+    "correctionMs": 0.7516,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2348,10 +2612,10 @@
     "category": "colored",
     "raw": "Run, Mirelle! Run and don\u0027t look back!",
     "corrected": "Run, Mirelle! Run and don\u0027t look back!",
-    "ms": 29.6556,
-    "correctionMs": 1.3989,
+    "ms": 15.3726,
+    "correctionMs": 0.6897,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2359,10 +2623,10 @@
     "category": "colored",
     "raw": "Kaelith... you came back. After all this time, you actually came back.",
     "corrected": "Kaelith... you came back. After all this time, you actually came back.",
-    "ms": 28.4335,
-    "correctionMs": 1.0287,
+    "ms": 17.6165,
+    "correctionMs": 0.7982,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2370,10 +2634,10 @@
     "category": "colored",
     "raw": "\u0022Stay behind me,\u0022 she said. \u0027Whatever happens, do not look at its eyes.\u0022",
     "corrected": "\u0022Stay behind me,\u0022 she said. \u0027Whatever happens, do not look at its eyes.\u0022",
-    "ms": 24.3702,
-    "correctionMs": 0.8648,
+    "ms": 15.9523,
+    "correctionMs": 0.8897,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2381,10 +2645,10 @@
     "category": "soft",
     "raw": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
     "corrected": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
-    "ms": 17.7653,
-    "correctionMs": 0.8728,
+    "ms": 15.0259,
+    "correctionMs": 0.9903,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "enhanced",
@@ -2392,10 +2656,10 @@
     "category": "soft",
     "raw": "Listen carefully: once the bell rings, you\u0027ll have about ninety seconds.",
     "corrected": "Listen carefully: once the bell rings, you\u0027ll have about ninety seconds.",
-    "ms": 18.9551,
-    "correctionMs": 1.3312,
+    "ms": 14.8823,
+    "correctionMs": 1.3974,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2403,8 +2667,8 @@
     "category": "soft",
     "raw": "I remember the smell of rain, the sound of bells, and nothing else.",
     "corrected": "I remember the smell of rain, the sound of bells, and nothing else.",
-    "ms": 20.8029,
-    "correctionMs": 1.938,
+    "ms": 14.5994,
+    "correctionMs": 0.8788,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2414,8 +2678,8 @@
     "category": "soft",
     "raw": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands anymore.",
     "corrected": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands anymore.",
-    "ms": 24.6199,
-    "correctionMs": 3.1403,
+    "ms": 17.7225,
+    "correctionMs": 1.0975,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2425,10 +2689,10 @@
     "category": "soft",
     "raw": "I thought the gate would hold until morning.",
     "corrected": "I thought the gate would hold until morning.",
-    "ms": 29.4195,
-    "correctionMs": 0.8303,
+    "ms": 14.5736,
+    "correctionMs": 0.7929,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2436,8 +2700,8 @@
     "category": "soft",
     "raw": "The road to Eldenmere is closed. Take the river path, and don\u0027t stop for\nanyone.",
     "corrected": "The road to Eldenmere is closed. Take the river path, and don\u0027t stop for\nanyone.",
-    "ms": 18.6443,
-    "correctionMs": 0.9363,
+    "ms": 15.6047,
+    "correctionMs": 0.829,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2447,8 +2711,8 @@
     "category": "soft",
     "raw": "If Valdris falls, the whole valley burns. Is that what you want?",
     "corrected": "If Valdris falls, the whole valley burns. Is that what you want?",
-    "ms": 17.0029,
-    "correctionMs": 0.7677,
+    "ms": 15.1914,
+    "correctionMs": 0.8186,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2458,8 +2722,8 @@
     "category": "soft",
     "raw": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
     "corrected": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
-    "ms": 18.9805,
-    "correctionMs": 0.8643,
+    "ms": 14.7722,
+    "correctionMs": 1.0612,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2469,10 +2733,10 @@
     "category": "pixel",
     "raw": "The captain wants everyone on deck - now, not in Five\nminutes.",
     "corrected": "The captain wants everyone on deck - now, not in Five\nminutes.",
-    "ms": 9.6773,
-    "correctionMs": 1.4014,
+    "ms": 7.9298,
+    "correctionMs": 0.7835,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "enhanced",
@@ -2480,10 +2744,10 @@
     "category": "pixel",
     "raw": "Nobody leaves the Hollow without paying. That\u0027s the rule,",
     "corrected": "Nobody leaves the Hollow without paying. That\u0027s the rule,",
-    "ms": 14.0521,
-    "correctionMs": 1.4957,
+    "ms": 8.1223,
+    "correctionMs": 0.7064,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "enhanced",
@@ -2491,10 +2755,10 @@
     "category": "pixel",
     "raw": "So this is how it ends... with a key, a door, and no idea\n\u0022hat\u0027s behind it.",
     "corrected": "So this is how it ends... with a key, a door, and no idea\n\u0022hat\u0027s behind it.",
-    "ms": 10.5105,
-    "correctionMs": 0.9434,
+    "ms": 7.9568,
+    "correctionMs": 0.9088,
     "passes": 1,
-    "cpuMs": 0
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2502,10 +2766,10 @@
     "category": "pixel",
     "raw": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them\naway.",
     "corrected": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them\naway.",
-    "ms": 8.7661,
-    "correctionMs": 0.8259,
+    "ms": 8.2887,
+    "correctionMs": 0.7735,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "enhanced",
@@ -2513,8 +2777,8 @@
     "category": "pixel",
     "raw": "We lost Forty-two people in the First attack. Forty-two! And\nyou want to go back?",
     "corrected": "We lost Forty-two people in the First attack. Forty-two! And\nyou want to go back?",
-    "ms": 13.0291,
-    "correctionMs": 0.919,
+    "ms": 9.7441,
+    "correctionMs": 0.7938,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2524,8 +2788,8 @@
     "category": "pixel",
     "raw": "Bring me 3 moonpetals and 12 iron nails, and I\u0027ll see \u0022hat I\ncan do.",
     "corrected": "Bring me 3 moonpetals and 12 iron nails, and I\u0027ll see \u0022hat I\ncan do.",
-    "ms": 8.7564,
-    "correctionMs": 2.8856,
+    "ms": 7.2791,
+    "correctionMs": 0.8898,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2535,10 +2799,10 @@
     "category": "pixel",
     "raw": "Quiet. Something\u0027s moving behind the wall.",
     "corrected": "Quiet. Something\u0027s moving behind the wall.",
-    "ms": 9.5282,
-    "correctionMs": 0.6888,
+    "ms": 6.4668,
+    "correctionMs": 1.0469,
     "passes": 1,
-    "cpuMs": 15.625
+    "cpuMs": 0
   },
   {
     "mode": "enhanced",
@@ -2546,10 +2810,10 @@
     "category": "pixel",
     "raw": "What do you mean, \u0022he left\u0022? Left \u0022here? When?",
     "corrected": "What do you mean, \u0022he left\u0022? Left \u0022here? When?",
-    "ms": 8.1315,
-    "correctionMs": 1.5813,
+    "ms": 7.3251,
+    "correctionMs": 0.7023,
     "passes": 1,
-    "cpuMs": 0
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2557,8 +2821,8 @@
     "category": "named",
     "raw": "Orin\nRun, Mirelle! Run and don\u0027t look back!",
     "corrected": "Orin\nRun, Mirelle! Run and don\u0027t look back!",
-    "ms": 27.1661,
-    "correctionMs": 2.5013,
+    "ms": 14.7468,
+    "correctionMs": 0.6618,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2568,10 +2832,10 @@
     "category": "named",
     "raw": "Sister Ilse\nKaelith... you came back. After all this time, you actually came back.",
     "corrected": "Sister Ilse\nKaelith... you came back. After all this time, you actually came back.",
-    "ms": 22.8653,
-    "correctionMs": 1.7247,
+    "ms": 15.6401,
+    "correctionMs": 1.0076,
     "passes": 1,
-    "cpuMs": 0
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2579,8 +2843,8 @@
     "category": "named",
     "raw": "Kaelith\n\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0027",
     "corrected": "Kaelith\n\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0027",
-    "ms": 21.3309,
-    "correctionMs": 0.8633,
+    "ms": 17.241,
+    "correctionMs": 0.7557,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2590,8 +2854,8 @@
     "category": "named",
     "raw": "Captain Voss\nHmm. You\u0027re not from around here, are you?",
     "corrected": "Captain Voss\nHmm. You\u0027re not from around here, are you?",
-    "ms": 19.0328,
-    "correctionMs": 0.8421,
+    "ms": 15.5317,
+    "correctionMs": 0.7259,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2601,10 +2865,10 @@
     "category": "named",
     "raw": "Orin\nThe Sunspire was never a tower. It was a warning.",
     "corrected": "Orin\nThe Sunspire was never a tower. It was a warning.",
-    "ms": 31.5431,
-    "correctionMs": 0.6726,
+    "ms": 14.7014,
+    "correctionMs": 0.6818,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2612,8 +2876,8 @@
     "category": "named",
     "raw": "Captain Voss\nThey call it Wyrmblood fever. No one has ever recovered from it.",
     "corrected": "Captain Voss\nThey call it Wyrmblood fever. No one has ever recovered from it.",
-    "ms": 24.0872,
-    "correctionMs": 2.2717,
+    "ms": 16.1846,
+    "correctionMs": 1.1589,
     "passes": 1,
     "cpuMs": 15.625
   },
@@ -2623,10 +2887,10 @@
     "category": "named",
     "raw": "Orin\nYou always were a terrible liar, Orin.",
     "corrected": "Orin\nYou always were a terrible liar, Orin.",
-    "ms": 33.2811,
-    "correctionMs": 0.6843,
+    "ms": 14.9907,
+    "correctionMs": 1.0197,
     "passes": 1,
-    "cpuMs": 31.25
+    "cpuMs": 15.625
   },
   {
     "mode": "enhanced",
@@ -2634,9 +2898,273 @@
     "category": "named",
     "raw": "Sister Ilse\nFine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up.",
     "corrected": "Sister Ilse\nFine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up.",
-    "ms": 32.2622,
-    "correctionMs": 1.6854,
+    "ms": 17.7025,
+    "correctionMs": 0.7496,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "enhanced",
+    "file": "large_0.png",
+    "category": "large",
+    "raw": "The road to Eldenmere is closed. Take the river path, and don\u0027t\nstop for anyone.",
+    "corrected": "The road to Eldenmere is closed. Take the river path, and don\u0027t\nstop for anyone.",
+    "ms": 57.4064,
+    "correctionMs": 0.8026,
+    "passes": 1,
+    "cpuMs": 62.5
+  },
+  {
+    "mode": "enhanced",
+    "file": "large_1.png",
+    "category": "large",
+    "raw": "If Valdris falls, the whole valley burns. Is that what you want?",
+    "corrected": "If Valdris falls, the whole valley burns. Is that what you want?",
+    "ms": 54.6488,
+    "correctionMs": 0.8222,
+    "passes": 1,
+    "cpuMs": 62.5
+  },
+  {
+    "mode": "enhanced",
+    "file": "large_2.png",
+    "category": "large",
+    "raw": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
+    "corrected": "My grandfather built this ship. I\u0027ll be damned if I let you sink it.",
+    "ms": 54.0868,
+    "correctionMs": 0.8457,
+    "passes": 1,
+    "cpuMs": 62.5
+  },
+  {
+    "mode": "enhanced",
+    "file": "large_3.png",
+    "category": "large",
+    "raw": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
+    "corrected": "I can\u0027t promise you\u0027ll be safe, but I can promise you won\u0027t be alone.",
+    "ms": 53.4255,
+    "correctionMs": 0.8176,
+    "passes": 1,
+    "cpuMs": 62.5
+  },
+  {
+    "mode": "enhanced",
+    "file": "large_4.png",
+    "category": "large",
+    "raw": "Listen carefully: once the bell rings, you\u0027ll have about ninety\nseconds.",
+    "corrected": "Listen carefully: once the bell rings, you\u0027ll have about ninety\nseconds.",
+    "ms": 52.0283,
+    "correctionMs": 0.7868,
+    "passes": 1,
+    "cpuMs": 62.5
+  },
+  {
+    "mode": "enhanced",
+    "file": "large_5.png",
+    "category": "large",
+    "raw": "I remember the smell of rain, the sound of bells, and nothing else.",
+    "corrected": "I remember the smell of rain, the sound of bells, and nothing else.",
+    "ms": 57.1141,
+    "correctionMs": 0.9552,
+    "passes": 1,
+    "cpuMs": 62.5
+  },
+  {
+    "mode": "enhanced",
+    "file": "large_6.png",
+    "category": "large",
+    "raw": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands\nanymore.",
+    "corrected": "It isn\u0027t magic. It\u0027s just a very old machine that nobody understands\nanymore.",
+    "ms": 55.9135,
+    "correctionMs": 0.7946,
+    "passes": 1,
+    "cpuMs": 62.5
+  },
+  {
+    "mode": "enhanced",
+    "file": "large_7.png",
+    "category": "large",
+    "raw": "I thought the gate would hold until morning.",
+    "corrected": "I thought the gate would hold until morning.",
+    "ms": 52.0445,
+    "correctionMs": 0.7106,
+    "passes": 1,
+    "cpuMs": 46.875
+  },
+  {
+    "mode": "enhanced",
+    "file": "yellow_0.png",
+    "category": "yellow",
+    "raw": "Bring me 3 moonpetals and 12 iron nails, \u2022and I\u0027ll se\u00E9jwhat@\u00E9$l",
+    "corrected": "Bring me 3 moonpetals and 12 iron nails, \u2022and I\u0027ll se\u00E9jwhat@\u00E9$l",
+    "ms": 19.533,
+    "correctionMs": 0.764,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "enhanced",
+    "file": "yellow_1.png",
+    "category": "yellow",
+    "raw": "Quiet. Something\u0027s moving benind the wall.",
+    "corrected": "Quiet. Something\u0027s moving benind the wall.",
+    "ms": 17.0466,
+    "correctionMs": 0.9494,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "enhanced",
+    "file": "yellow_2.png",
+    "category": "yellow",
+    "raw": "Whatdo you mean, \u0022he \u0027left\u0027? Left where? When?",
+    "corrected": "Whatdo you mean, \u0022he \u0027left\u0027? Left where? When?",
+    "ms": 18.1564,
+    "correctionMs": 1.1729,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "enhanced",
+    "file": "yellow_3.png",
+    "category": "yellow",
+    "raw": "The captain wants\u00E6veryone on deck - now, hot in five minutes.",
+    "corrected": "The captain wants\u00E6veryone on deck - now, hot in five minutes.",
+    "ms": 17.8061,
+    "correctionMs": 0.9575,
+    "passes": 1,
+    "cpuMs": 46.875
+  },
+  {
+    "mode": "enhanced",
+    "file": "yellow_4.png",
+    "category": "yellow",
+    "raw": "Nobody leaves the Hollow withoutpqying. That\u0027s therule, friend.",
+    "corrected": "Nobody leaves the Hollow withoutpqying. That\u0027s therule, friend.",
+    "ms": 18.5556,
+    "correctionMs": 0.6927,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "enhanced",
+    "file": "yellow_5.png",
+    "category": "yellow",
+    "raw": "So this is how it ends..\nbehind it.\na and no idea what\u0027s",
+    "corrected": "So this is how it ends..\nbehind it.\na and no idea what\u0027s",
+    "ms": 18.3734,
+    "correctionMs": 0.7478,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "enhanced",
+    "file": "yellow_6.png",
+    "category": "yellow",
+    "raw": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them away.",
+    "corrected": "Don\u0027t touch the lantern! It\u0027s the only thing keeping them away.",
+    "ms": 17.9068,
+    "correctionMs": 0.8892,
     "passes": 1,
     "cpuMs": 31.25
+  },
+  {
+    "mode": "enhanced",
+    "file": "yellow_7.png",
+    "category": "yellow",
+    "raw": "We,lost forty-two people in the first attack. Forty-two! And you\nwant to go back? .",
+    "corrected": "We,lost forty-two people in the first attack. Forty-two! And you\nwant to go back? .",
+    "ms": 23.6753,
+    "correctionMs": 0.895,
+    "passes": 1,
+    "cpuMs": 0
+  },
+  {
+    "mode": "enhanced",
+    "file": "paragraph_0.png",
+    "category": "paragraph",
+    "raw": "They call it Wyrmblood fever. No one has ever recovered from it. The Sunspire was\nnever a tower. It was a warning. I remember the smell of rain, the sound of bells,\nand nothing else.",
+    "corrected": "They call it Wyrmblood fever. No one has ever recovered from it. The Sunspire was\nnever a tower. It was a warning. I remember the smell of rain, the sound of bells,\nand nothing else.",
+    "ms": 21.6694,
+    "correctionMs": 1.5294,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "enhanced",
+    "file": "paragraph_1.png",
+    "category": "paragraph",
+    "raw": "You always were a terrible liar, Orin. Bring me 3 moonpetals and 12 iron nails, and\nI\u0027ll see what I can do. Nobody leaves the Hollow without paying. That\u0027s the rule,\nfriend.",
+    "corrected": "You always were a terrible liar, Orin. Bring me 3 moonpetals and 12 iron nails, and\nI\u0027ll see what I can do. Nobody leaves the Hollow without paying. That\u0027s the rule,\nfriend.",
+    "ms": 210.7556,
+    "correctionMs": 1.7343,
+    "passes": 3,
+    "cpuMs": 218.75
+  },
+  {
+    "mode": "enhanced",
+    "file": "paragraph_2.png",
+    "category": "paragraph",
+    "raw": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up. My\ngrandfather built this ship. I\u0027ll be damned if I let you sink it. Quiet. Something\u0027s\nmoving behind the wall.",
+    "corrected": "Fine. Keep your secrets. Just don\u0027t expect me to bury you when they catch up. My\ngrandfather built this ship. I\u0027ll be damned if I let you sink it. Quiet. Something\u0027s\nmoving behind the wall.",
+    "ms": 22.2293,
+    "correctionMs": 1.0165,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "enhanced",
+    "file": "paragraph_3.png",
+    "category": "paragraph",
+    "raw": "Run, Mirelle! Run and don\u0027t look back! So this is how it ends... with a key, a door, and no idea\nwhat\u0027s behind it. Run, Mirelle! Run and don\u0027t look back!",
+    "corrected": "Run, Mirelle! Run and don\u0027t look back! So this is how it ends... with a key, a door, and no idea\nwhat\u0027s behind it. Run, Mirelle! Run and don\u0027t look back!",
+    "ms": 20.5665,
+    "correctionMs": 0.9434,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "enhanced",
+    "file": "paragraph_4.png",
+    "category": "paragraph",
+    "raw": "Kaelith... you came back. After all this time, you actually came back. So this is how\nit ends... with a key, a door, and no idea what\u0027s behind it. They call it Wyrmblood\nfever. No one has ever recovered from it.",
+    "corrected": "Kaelith... you came back. After all this time, you actually came back. So this is how\nit ends... with a key, a door, and no idea what\u0027s behind it. They call it Wyrmblood\nfever. No one has ever recovered from it.",
+    "ms": 22.4028,
+    "correctionMs": 1.7982,
+    "passes": 1,
+    "cpuMs": 31.25
+  },
+  {
+    "mode": "enhanced",
+    "file": "paragraph_5.png",
+    "category": "paragraph",
+    "raw": "\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0022 I can\u0027t\npromise you\u0027ll be safe, but I can promise you won\u0027t be alone. We lost forty-two\npeople in the first attack. Forty-two! And you want to go back?",
+    "corrected": "\u0022Stay behind me,\u0022 she said. \u0022Whatever happens, do not look at its eyes.\u0022 I can\u0027t\npromise you\u0027ll be safe, but I can promise you won\u0027t be alone. We lost forty-two\npeople in the first attack. Forty-two! And you want to go back?",
+    "ms": 22.7556,
+    "correctionMs": 1.6379,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "enhanced",
+    "file": "paragraph_6.png",
+    "category": "paragraph",
+    "raw": "Hmm. You\u0027re not from around here, are you? Nobody leaves the Hollow without\npaying. That\u0027s the rule, friend. Fine. Keep your secrets. Just don\u0027t expect me to bury\nyou when they catch up.",
+    "corrected": "Hmm. You\u0027re not from around here, are you? Nobody leaves the Hollow without\npaying. That\u0027s the rule, friend. Fine. Keep your secrets. Just don\u0027t expect me to bury\nyou when they catch up.",
+    "ms": 21.6743,
+    "correctionMs": 1.0335,
+    "passes": 1,
+    "cpuMs": 15.625
+  },
+  {
+    "mode": "enhanced",
+    "file": "paragraph_7.png",
+    "category": "paragraph",
+    "raw": "The Sunspire was never a tower. It was a warning. I thought the gate would hold\nuntil morning. You always were a terrible liar, Orin.",
+    "corrected": "The Sunspire was never a tower. It was a warning. I thought the gate would hold\nuntil morning. You always were a terrible liar, Orin.",
+    "ms": 206.107,
+    "correctionMs": 1.1238,
+    "passes": 3,
+    "cpuMs": 203.125
   }
 ]
