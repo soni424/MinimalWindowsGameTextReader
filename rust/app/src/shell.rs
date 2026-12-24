@@ -86,8 +86,6 @@ struct Shell {
     main: Surface,
     small: Option<Surface>,
     notice: Option<Notice>,
-    /// The main window has the keyboard.
-    active: bool,
     over_maximize: bool,
     pressed_maximize: bool,
     /// Where the main window is while neither maximised nor minimised.
@@ -164,7 +162,7 @@ impl Shell {
             log::note(&format!("Status: {}", self.said));
             let (text, mood) = self.app.message.clone();
             // In a game nobody sees our window, so problems and switches are shown there for a moment.
-            if self.app.settings.notices && mood != Mood::Calm && !self.active && !self.app.no_integrations && !overlay::is_open() {
+            if self.app.settings.notices && mood != Mood::Calm && !self.app.active && !self.app.no_integrations && !overlay::is_open() {
                 self.app.effects.push(Effect::Notice(text, mood));
             }
         }
@@ -190,7 +188,7 @@ impl Shell {
     fn draw(&mut self, window: HWND) {
         let (app, fonts, theme, animate) = (&mut self.app, &self.fonts, self.theme, self.animate);
         if window == self.main.window {
-            let frame = Frame { maximized: unsafe { IsZoomed(window).as_bool() }, active: self.active, over_maximize: self.over_maximize };
+            let frame = Frame { maximized: unsafe { IsZoomed(window).as_bool() }, active: app.active, over_maximize: self.over_maximize };
             for caption in self.main.draw(fonts, theme, animate, |ui| views::main_window(app, ui, &frame)).into_iter().flatten() {
                 // Posted, so the window is not changed while it is being drawn.
                 let (message, what) = match caption {
@@ -739,7 +737,10 @@ unsafe extern "system" fn main_procedure(window: HWND, message: u32, w: WPARAM, 
         WM_ACTIVATE => {
             let active = w.0 as u32 & 0xFFFF != WA_INACTIVE;
             handle(|s| {
-                s.active = active;
+                s.app.active = active;
+                if active {
+                    s.app.wake_voice();
+                }
                 let events = s.main.focus_changed(active);
                 s.raise.extend(events);
                 if !active && s.app.recording.take().is_some() {
@@ -939,7 +940,8 @@ pub fn run(options: Options) -> i32 {
     // The earliest versions kept their settings beside the program.
     let beside = std::env::current_exe().ok().and_then(|p| p.parent().map(|p| vec![p.join("config.json"), p.join("_internal").join("config.json")])).unwrap_or_default();
     let output = if options.silent { Output::Nowhere } else { Output::Speakers };
-    let app = App::new(file, if shared { &beside } else { &[] }, output, options.no_integrations, |e| deliver(News::Speech(e)), |r| deliver(News::Eyes(r)));
+    let mut app = App::new(file, if shared { &beside } else { &[] }, output, options.no_integrations, |e| deliver(News::Speech(e)), |r| deliver(News::Eyes(r)));
+    app.quiet_start = options.startup;
     let fonts = match Fonts::new() {
         Ok(f) => f,
         Err(e) => {
@@ -956,7 +958,7 @@ pub fn run(options: Options) -> i32 {
     MAIN.store(window.0 as isize, Ordering::Release);
     let main = surface(window, "Game Text Reader");
     let theme = current_theme(app.settings.theme);
-    SHELL.with(|s| *s.borrow_mut() = Some(Shell { app, fonts, theme, animate: true, main, small: None, notice: None, active: false, over_maximize: false, pressed_maximize: false, normal: Some(place), capturing: None, said: "Ready".into(), logging: false, raise: Vec::new(), quitting: false }));
+    SHELL.with(|s| *s.borrow_mut() = Some(Shell { app, fonts, theme, animate: true, main, small: None, notice: None, over_maximize: false, pressed_maximize: false, normal: Some(place), capturing: None, said: "Ready".into(), logging: false, raise: Vec::new(), quitting: false }));
     unsafe {
         // Makes Windows ask again for the size of the title bar, which is ours now.
         let _ = SetWindowPos(window, None, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);

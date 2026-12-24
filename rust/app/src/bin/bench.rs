@@ -16,6 +16,7 @@ fn main() {
         "draw" => draw(Path::new(output)),
         "preview" => preview(data, Path::new(output)),
         "views" => views(),
+        "unload" => unload(&args[1]),
         other => panic!("unknown command {other}"),
     };
     if !result.is_null() {
@@ -241,6 +242,19 @@ fn draw(output: &Path) -> Value {
 }
 
 /// Draws a Markdown file as the preview shows it, in both appearances.
+/// Loads a voice, lets it go and loads it again, pausing so the memory can be read from outside.
+fn unload(id: &str) -> Value {
+    let speech = gtr::speech::Speech::new(gtr::audio::Output::Nowhere, |_| {});
+    let pause = |what: &str| { println!("{what}"); std::thread::sleep(std::time::Duration::from_millis(2200)) };
+    pause("nothing");
+    for _ in 0..3 {
+        speech.prepare(id);
+        pause("loaded");
+        speech.unload();
+        pause("unloaded");
+    }
+    serde_json::Value::Null
+}
 /// How long one picture of each view takes.
 fn views() -> Value {
     use gtr::{app::{App, Page, Tab}, audio::Output, ui::{canvas::Canvas, text::Fonts, *}, views::*};

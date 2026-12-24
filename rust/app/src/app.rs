@@ -137,6 +137,13 @@ pub struct App {
     pub eyes: Eyes,
     pub voices: Vec<VoiceInfo>,
     pub voices_loaded: bool,
+    /// The chosen voice is in memory. Natural voices need about 70 MB, so an unused one is let go after a while.
+    voice_ready: bool,
+    voice_used: Instant,
+    /// Started by Windows: load the voice when it is first needed.
+    pub quiet_start: bool,
+    /// The main window has the keyboard.
+    pub active: bool,
 
     pub page: Page,
     pub tab: Tab,
@@ -179,6 +186,9 @@ pub struct App {
     pub no_integrations: bool,
 }
 
+/// How long an unused voice stays in memory.
+const VOICE_REST: Duration = Duration::from_secs(600);
+
 /// Turns byte positions of a text into UTF-16 positions.
 fn units(text: &str, byte: usize) -> u32 {
     text[..byte].encode_utf16().count() as u32
@@ -195,6 +205,10 @@ impl App {
             eyes: Eyes::new(on_eyes),
             voices: Vec::new(),
             voices_loaded: false,
+            voice_ready: false,
+            voice_used: Instant::now(),
+            quiet_start: false,
+            active: false,
             page: Page::Reader,
             tab: Tab::Edit,
             editor,
@@ -268,7 +282,15 @@ impl App {
         if self.toast.as_ref().is_some_and(|t| t.until <= now) {
             self.toast = None;
         }
-        [self.save_at, self.toast.as_ref().map(|t| t.until)].into_iter().flatten().min().map(|t| t.saturating_duration_since(now))
+        if self.reading.is_some() || self.auto.is_some() || self.active {
+            self.voice_used = now;
+        } else if self.voice_ready && now >= self.voice_used + VOICE_REST {
+            self.voice_ready = false;
+            self.speech.unload();
+            log::note("The voice was unloaded");
+        }
+        let rest = self.voice_ready.then_some(self.voice_used + VOICE_REST);
+        [self.save_at, self.toast.as_ref().map(|t| t.until), rest].into_iter().flatten().min().map(|t| t.saturating_duration_since(now))
     }
     /// Passes the current text treatment to the capture thread.
     pub fn treat(&mut self) {
@@ -309,7 +331,15 @@ impl App {
             }
             None => self.say_status("The voice you used before is not installed any more. Pick another one under Voice.", Mood::Problem),
         }
-        if !self.settings.voice.is_empty() {
+        if !self.quiet_start {
+            self.wake_voice();
+        }
+    }
+    /// Loads the voice before it is needed, so the first words come without a wait.
+    pub fn wake_voice(&mut self) {
+        self.voice_used = Instant::now();
+        if !self.voice_ready && !self.settings.voice.is_empty() {
+            self.voice_ready = true;
             self.speech.prepare(&self.settings.voice);
         }
     }
@@ -317,8 +347,9 @@ impl App {
         voice::find(&self.voices, &self.settings.voice).map_or_else(|| if self.voices_loaded { "Choose a voice".into() } else { "Loading voices…".into() }, |v| short_voice_name(&v.name))
     }
     pub fn set_voice(&mut self, id: String) {
-        self.speech.prepare(&id);
         self.settings.voice = id;
+        self.voice_ready = false;
+        self.wake_voice();
         self.changed();
     }
     pub fn set_volume(&mut self, volume: f64) {
@@ -412,10 +443,18 @@ impl App {
     }
     /// Another window came to the front.
     pub fn front_changed(&mut self) {
-        let Some(program) = Target::foreground().and_then(|t| t.program()) else { return };
-        if !["explorer.exe", "searchhost.exe", "shellexperiencehost.exe", "startmenuexperiencehost.exe", "taskmgr.exe", "applicationframehost.exe", "lockapp.exe"].contains(&program.to_ascii_lowercase().as_str()) {
-            self.game = Some(program);
+        let Some(target) = Target::foreground() else { return };
+        let Some(program) = target.program() else { return };
+        if ["explorer.exe", "searchhost.exe", "shellexperiencehost.exe", "startmenuexperiencehost.exe", "taskmgr.exe", "applicationframehost.exe", "lockapp.exe"].contains(&program.to_ascii_lowercase().as_str()) {
+            return;
         }
+        // A known game, or a window that fills a screen as games do.
+        let known = self.settings.profiles.iter().any(|p| p.game.as_ref().is_some_and(|g| g.eq_ignore_ascii_case(&program)));
+        let fills = target.bounds().is_some_and(|b| self.monitors.iter().any(|m| b.covers(&m.bounds)));
+        if known || fills {
+            self.wake_voice();
+        }
+        self.game = Some(program);
     }
     /// Uses the profile of the game in front, if there is one and Auto-Read is not busy with another.
     fn follow_game(&mut self) {
@@ -643,6 +682,7 @@ impl App {
     }
     fn begin(&mut self, request: Request, automatic: bool) {
         let (document, purpose) = (request.document.clone(), request.purpose);
+        self.voice_ready = true;
         let id = self.speech.say(request);
         self.reading = Some(Reading { id, document, purpose, started: false, paused: false, word: None, jumps: 0, automatic });
         self.mark_word();
@@ -825,7 +865,7 @@ impl App {
     pub fn toggle_auto(&mut self) {
         if self.auto.is_some() {
             self.stop_auto();
-            return self.say_status("Auto-Read is off.", Mood::Calm);
+            return self.say_status("Auto-Read is off.", Mood::Good);
         }
         self.follow_game();
         if let Err(problem) = self.area() {
@@ -927,6 +967,7 @@ impl App {
     // ---- shortcuts ----
 
     pub fn action(&mut self, index: usize) {
+        self.wake_voice();
         match ACTIONS.get(index).map(|a| a.0) {
             Some("fixed") => self.read_box(),
             Some("snippet") => self.effects.push(Effect::SelectSnippet),
