@@ -29,16 +29,22 @@ try {
     $notices = [System.Collections.Generic.List[string]]::new()
     $notices.Add("Game Text Reader contains these libraries.`r`n")
     $packages = @{}
+    $apache = $null
     (cargo metadata --format-version 1 --locked --filter-platform x86_64-pc-windows-msvc | ConvertFrom-Json).packages | ForEach-Object { $packages["$($_.name) v$($_.version)"] = $_ }
     $used = cargo tree -p game-text-reader --edges normal --prefix none --target x86_64-pc-windows-msvc | ForEach-Object { ($_ -replace ' \(.*$', '').Trim() } | Sort-Object -Unique
     foreach ($name in $used) {
         $p = $packages[$name]
         if (!$p -or !$p.source) { continue }
         $notices.Add("`r`n$('=' * 78)`r`n$name  -  $($p.license)`r`n$($p.repository)`r`n")
-        Get-ChildItem (Split-Path $p.manifest_path) -File | Where-Object { $_.Name -match '^(LICEN[CS]E|COPYING|UNLICENSE)' } | ForEach-Object { $notices.Add("`r`n" + (Get-Content $_.FullName -Raw)) }
+        $texts = Get-ChildItem (Split-Path $p.manifest_path) -File | Where-Object { $_.Name -match '^(LICEN[CS]E|COPYING|UNLICENSE)' }
+        if (!$apache) { $apache = $texts | Where-Object { $_.Name -match 'APACHE' } | Select-Object -First 1 }
+        if ($texts) { $texts | ForEach-Object { $notices.Add("`r`n" + (Get-Content $_.FullName -Raw)) } }
+        elseif ($p.license -match 'Apache-2.0') { $notices.Add("`r`nUsed under the Apache License 2.0, which is printed at the end of this file.`r`n") }
+        else { throw "$name comes without the text of its licence ($($p.license))." }
     }
     $notices.Add("`r`n$('=' * 78)`r`nEnglish word lists from SymSpell  -  MIT`r`nhttps://github.com/wolfgarbe/SymSpell`r`n")
     $notices.Add("`r`n" + (Get-Content core\data\SYMSPELL-LICENSE.txt -Raw))
+    $notices.Add("`r`n$('=' * 78)`r`nApache License 2.0`r`n`r`n" + (Get-Content $apache.FullName -Raw))
     [IO.File]::WriteAllText((Join-Path $folder 'THIRD-PARTY-NOTICES.txt'), ($notices -join ''))
 
     if (!$SkipTests) { Invoke-Step 'A walk through the packed program' { & "$PSScriptRoot\bench\ui-smoke.ps1" -Exe (Join-Path $folder 'GameTextReader.exe') } }

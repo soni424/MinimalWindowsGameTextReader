@@ -350,7 +350,7 @@ pub fn correct(raw: &str, options: &Options) -> Correction {
         // First what stands alone, because the rules about neighbouring words rely on it.
         let apostrophes = contractions(&text.text, options);
         apply_all(&mut text, &mut changes, apostrophes);
-        let sure = analyze(&text.text, options).into_iter().filter(|c| c.automatic).chain(lost_spaces(&text.text)).chain(digits_in_words(&text.text, options)).collect();
+        let sure = analyze(&text.text, options).into_iter().filter(|c| c.automatic).chain(lost_spaces(&text.text)).chain(spaces_before_stops(&text.text)).chain(digits_in_words(&text.text, options)).collect();
         apply_all(&mut text, &mut changes, sure);
         if options.strength != Strength::Conservative {
             let repairs = dictionary_repairs(&text.text, options);
@@ -610,6 +610,11 @@ fn lost_spaces(text: &str) -> Vec<Candidate> {
     static JOINED: LazyLock<Regex> = LazyLock::new(|| build(r"[a-z]{2}\.(?<t>)[A-Z](?:[a-z]|['’ ])", false));
     JOINED.captures_iter(text).map(|c| c.name("t").expect("part of the pattern").start()).map(|at| Candidate { start: at, end: at, replacement: " ".into(), reason: "missing space after a sentence", confidence: 0.97, automatic: true }).collect()
 }
+/// "to rest ." - only before full stops and commas; some languages want a space before other marks.
+fn spaces_before_stops(text: &str) -> Vec<Candidate> {
+    static LOOSE: LazyLock<Regex> = LazyLock::new(|| build(r"[A-Za-z0-9](?<t>[ \t]+)[.,](?:\s|$)", false));
+    LOOSE.captures_iter(text).map(|c| c.name("t").expect("part of the pattern")).map(|m| Candidate { start: m.start(), end: m.end(), replacement: String::new(), reason: "no space before punctuation", confidence: 0.98, automatic: true }).collect()
+}
 fn spacing(text: &str) -> Vec<Candidate> {
     static BEFORE: LazyLock<Regex> = LazyLock::new(|| build(r"([ \t]+)[,.;:!?]", false));
     static EXTRA: LazyLock<Regex> = LazyLock::new(|| build(r"[ \t]{2,}", false));
@@ -718,6 +723,13 @@ mod tests {
             let numbers = "Phase2, Area1, the 10th and 20th, 1080p, B52s, MP3s, R2D2, room3, 4ever, v1.2, 100th";
             assert_eq!(run(numbers, strength, &[], &[]).text, numbers);
             assert_eq!(run("Meet p1ace.", strength, &[], &["p1ace"]).text, "Meet p1ace.");
+        }
+    }
+    #[test]
+    fn a_loose_full_stop_moves_to_its_word() {
+        assert_eq!(run("A place to rest . Then , at last , home .", Strength::Conservative, &[], &[]).text, "A place to rest. Then, at last, home.");
+        for kept in ["Wait ... what ?", "It costs .50 or so.", "Quoi ! Vraiment ?"] {
+            assert_eq!(run(kept, Strength::Conservative, &[], &[]).text, kept);
         }
     }
     #[test]

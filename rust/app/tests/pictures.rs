@@ -111,6 +111,23 @@ fn dialogs_menus_and_states_can_be_drawn() {
     s.picture("compact-watching");
 }
 #[test]
+fn short_messages_fit_their_window() {
+    use gtr::{ui::{canvas::Canvas, text::Fonts, *}, views::{notice, notice_size}};
+    let fonts = Fonts::new().unwrap();
+    for (n, (text, mood)) in [("Auto-Read is on.", Mood::Good), ("The picture was a single colour. If the game runs in exclusive fullscreen, switch it to borderless window.", Mood::Problem)].into_iter().enumerate() {
+        let (w, h) = notice_size(&fonts, text);
+        let (wide, high) = ((w * 1.25).ceil() as usize, (h * 1.25).ceil() as usize);
+        let (mut pixels, mut memory) = (vec![0; wide * high], Memory::default());
+        let mut ui = Ui::new(Canvas::new(&mut pixels, wide, high, 1.25), fonts.clone(), DARK, Input::default(), &mut memory, false);
+        notice(&mut ui, text, mood);
+        let shown = ui.finish().nodes;
+        assert!(shown[0].area.bottom() <= h && shown[0].area.right() <= w + 1.0, "{:?} in {w} x {h}", shown[0].area);
+        if let Ok(folder) = std::env::var("GTR_PICTURES") {
+            gtr::image::save(&std::path::Path::new(&folder).join(format!("notice-{n}.png")), &pixels, wide, high).unwrap();
+        }
+    }
+}
+#[test]
 fn the_box_overlay_and_notices_can_be_drawn() {
     // A made-up game scene: a sky, some hills and a dialogue box.
     let (w, h) = (1600usize, 900usize);

@@ -1,5 +1,6 @@
 """A stand-in for a game: a borderless window with dialogue that appears letter by letter over a moving scene.
-`fake_game.py <x> <y> <width> <height> <log> [letters per second] [seconds between lines] [plain|scene] [seconds before the first line]`
+`fake_game.py <x> <y> <width> <height> <log> [letters per second] [seconds between lines] [plain|scene] [seconds before the first line]
+[font] [pixels]`
 The log gets one line per event: time in seconds, event, text."""
 import ctypes, random, sys, time, tkinter as tk
 
@@ -27,7 +28,7 @@ canvas.pack()
 random.seed(4)
 hills = [canvas.create_oval(px, height * 0.3, px + 260, height * 1.4, fill=random.choice(["#2c4a3a", "#345844", "#28403a"]), outline="") for px in range(-100, width, 90)] if scene else []
 canvas.create_rectangle(0, height * 0.55, width, height, fill="#14181f", outline="")
-text = canvas.create_text(40, int(height * 0.62), anchor="nw", fill="#f4f0e4", font=("Segoe UI", -30), width=width - 80)
+text = canvas.create_text(40, int(height * 0.62), anchor="nw", fill="#f4f0e4", font=(sys.argv[10] if len(sys.argv) > 10 else "Segoe UI", -int(sys.argv[11]) if len(sys.argv) > 11 else -30), width=width - 80)
 
 
 def move():

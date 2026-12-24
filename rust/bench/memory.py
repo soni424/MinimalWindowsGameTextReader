@@ -1,5 +1,5 @@
 """Memory and threads of the program at rest with different voices: `memory.py <exe> [voice name ...]`. An empty name picks the default."""
-import ctypes, json, subprocess, sys, tempfile, time
+import ctypes, json, os, subprocess, sys, tempfile, time
 from ctypes import wintypes as w
 from pathlib import Path
 
@@ -29,7 +29,7 @@ if __name__ == "__main__":
         (folder / "config.json").write_text(json.dumps({"voice": voice, "window": {"width": 1375, "height": 875}}))
         p = subprocess.Popen([sys.argv[1], "--settings", str(folder / "config.json"), "--no-integrations", "--silent"])
         try:
-            time.sleep(4)
+            time.sleep(float(os.environ.get("SETTLE", 4)))
             ws, private = memory(p.pid)
             print(f"{voice or 'default':32} working set {ws:6} MB  private {private:6} MB  threads {threads(p.pid)}", flush=True)
         finally:

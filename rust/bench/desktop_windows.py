@@ -125,6 +125,8 @@ try:
         time.sleep(0.15)
         window.picture(notice[0]).save(pictures / "notice.png")
     check("a switch made with a shortcut is shown over the game", bool(notice))
+    said = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", f". '{here / 'drive.ps1'}'; Show-Controls $A::FromHandle([IntPtr]{notice[0]})"], capture_output=True, encoding="utf-8", errors="replace").stdout if notice else ""
+    check("the message says what happened", "Auto-Read is on" in said, said)
     check("the message goes away by itself", until(lambda: not next((f for f in window.windows(app.pid) if f[1] == "GameTextReader.Float"), None), 6))
     user.PostMessageW(hwnd, user.RegisterWindowMessageW("GameTextReader.Show"), 0, 0)
     check("starting it again brings the window back", until(lambda: find("Main")[3]))

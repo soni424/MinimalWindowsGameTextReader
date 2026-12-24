@@ -135,7 +135,9 @@ impl<'a> Button<'a> {
         if self.label.is_empty() {
             ui.icon(self.icon, 16, area, ink.fade(dim));
         } else {
-            if !self.hint.is_empty() {
+            // The label matters more than the hint when there is no room for both.
+            let needed = fonts.width(self.label, STRONG) + fonts.width(self.hint, SMALL) + if self.icon.is_empty() { 8.0 } else { 32.0 };
+            if !self.hint.is_empty() && needed <= inner.w {
                 let hint = inner.take_right(fonts.width(self.hint, SMALL), 8.0);
                 ui.canvas.text(&fonts, self.hint, SMALL, &hint, 1.0, ink.fade(dim * 0.75));
             } else {

@@ -34,6 +34,9 @@ struct Letters {
     ahead: [(usize, usize, usize, usize); 2],
     ahead_ink: usize,
     letter_ink: usize,
+    /// Right behind the last letter, where even a full stop or a thin "r" means that the line goes on.
+    near: (usize, usize, usize, usize),
+    near_ink: usize,
 }
 
 impl Watch {
@@ -109,7 +112,7 @@ impl Letters {
         if (ink - paper).abs() < 16 {
             return None;
         }
-        let mut letters = Letters { ink: Vec::new(), paper: Vec::new(), bright, level: ((ink * 6 + paper * 4) / 10) as u8, ahead: [(0, 0, 0, 0); 2], ahead_ink: 0, letter_ink: 0 };
+        let mut letters = Letters { ink: Vec::new(), paper: Vec::new(), bright, level: ((ink * 6 + paper * 4) / 10) as u8, ahead: [(0, 0, 0, 0); 2], ahead_ink: 0, letter_ink: 0, near: (0, 0, 0, 0), near_ink: 0 };
         let edge = ((ink + paper * 3) / 4) as u8;
         for word in &words {
             for i in pixels(clamp(word, 0.0)) {
@@ -130,18 +133,23 @@ impl Letters {
         let left = words.iter().map(|w| w[0]).fold(f32::MAX, f32::min);
         letters.ahead = [clamp(&[last[2] + height * 0.15, last[1], g.width as f32, last[3]], 0.0), clamp(&[left, last[3] + height * 0.25, g.width as f32, last[3] + height * 1.8], 0.0)];
         letters.ahead_ink = letters.ink_ahead(g);
+        letters.near = clamp(&[last[2], last[1] - height * 0.5, last[2] + height * 1.1, last[3] + height * 0.3], 0.0);
+        letters.near_ink = letters.ink_in(g, letters.near);
         (letters.ink.len() >= 20 && letters.paper.len() >= 20).then_some(letters)
     }
     fn is_ink(&self, value: u8) -> bool {
         if self.bright { value >= self.level } else { value <= self.level }
     }
+    fn ink_in(&self, g: &Gray, (l, t, r, b): (usize, usize, usize, usize)) -> usize {
+        (t..b).map(|y| g.data[y * g.width + l.min(r)..y * g.width + r].iter().filter(|v| self.is_ink(**v)).count()).sum()
+    }
     fn ink_ahead(&self, g: &Gray) -> usize {
-        self.ahead.iter().map(|&(l, t, r, b)| (t..b).map(|y| g.data[y * g.width + l.min(r)..y * g.width + r].iter().filter(|v| self.is_ink(**v)).count()).sum::<usize>()).sum()
+        self.ahead.iter().map(|&a| self.ink_in(g, a)).sum()
     }
     fn still_there(&self, g: &Gray) -> bool {
         let part = |list: &[u32], ink: bool| list.iter().filter(|&&i| self.is_ink(g.data[i as usize]) == ink).count() as f32 / list.len() as f32;
         // Letters must stay letters and the gaps between them must stay gaps; a flash or a new line breaks one of the two.
-        part(&self.ink, true) >= 0.88 && part(&self.paper, false) >= 0.80 && self.ink_ahead(g) <= self.ahead_ink + self.letter_ink.max(6)
+        part(&self.ink, true) >= 0.88 && part(&self.paper, false) >= 0.80 && self.ink_ahead(g) <= self.ahead_ink + self.letter_ink.max(6) && self.ink_in(g, self.near) <= self.near_ink + 2 + self.near_ink / 4
     }
 }
 
@@ -193,6 +201,26 @@ mod tests {
         let blank = watch.look(&picture(|_, _| 20, 0).0);
         assert!(blank.empty && !blank.same_text);
         assert!(watch.look(&g).same_text, "the same text came back");
+    }
+    #[test]
+    fn a_full_stop_or_thin_letter_behind_the_last_one_is_noticed() {
+        let mut watch = Watch::default();
+        let (g, lines) = picture(|_, _| 20, 12);
+        watch.look(&g);
+        watch.remember(&g, &lines);
+        let end = 10 + 11 * 5 + 2;
+        for (name, x, y, w, h) in [("full stop", end + 3, 30, 2, 2), ("apostrophe", end + 2, 10, 1, 5), ("comma", end + 3, 31, 1, 4), ("thin letter", end + 3, 20, 1, 12)] {
+            let mut grown = picture(|_, _| 20, 12).0;
+            for row in y..y + h {
+                grown.data[row * 320 + x..][..w].fill(240);
+            }
+            assert!(!watch.look(&grown).same_text, "{name}");
+        }
+        assert!(watch.look(&g).same_text);
+        // A prompt arrow at the end of the box is not a letter.
+        let mut arrow = picture(|_, _| 20, 12).0;
+        arrow.data[30 * 320 + 300..][..4].fill(240);
+        assert!(watch.look(&arrow).same_text);
     }
     #[test]
     fn a_different_size_starts_over() {
