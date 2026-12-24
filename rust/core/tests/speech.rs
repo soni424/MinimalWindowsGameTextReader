@@ -77,7 +77,8 @@ fn scripts_are_neither_read_nor_do_they_move_the_words_after_them() {
     let document = prepare(source, true);
     assert_eq!(document.spoken, "Before after. last.");
     assert_eq!(document.words.iter().map(|w| units(source, w.source)).collect::<Vec<_>>(), ["Before", "after", "last"]);
-    assert_eq!(mask_unsafe_blocks(source).len(), source.len());
+    assert_eq!(mask_unsafe_blocks(source, false).len(), source.len());
+    assert_eq!(mask_unsafe_blocks(source, true).len(), source.len());
 }
 #[test]
 fn abbreviations_and_decimals_do_not_end_a_sentence() {

@@ -276,6 +276,11 @@ impl Layout {
         let ink: IUnknown = Ink(color.rgb).into();
         let _ = unsafe { self.inner.SetDrawingEffect(&ink, range(r)) };
     }
+    /// Aligns every line: 0 left, 0.5 in the middle, 1 right.
+    pub fn align(&self, part: f32) {
+        let how = if part == 0.0 { DWRITE_TEXT_ALIGNMENT_LEADING } else if part < 1.0 { DWRITE_TEXT_ALIGNMENT_CENTER } else { DWRITE_TEXT_ALIGNMENT_TRAILING };
+        let _ = unsafe { self.inner.SetTextAlignment(how) };
+    }
     pub fn underline(&self, r: &Range<u32>) {
         let _ = unsafe { self.inner.SetUnderline(true, range(r)) };
     }
@@ -283,9 +288,9 @@ impl Layout {
         let _ = unsafe { self.inner.SetStrikethrough(true, range(r)) };
     }
     /// Reserves room inside the text for something drawn separately, such as a formula.
-    pub fn reserve(&self, position: u32, number: usize, width: f32, height: f32, baseline: f32) {
+    pub fn reserve(&self, r: &Range<u32>, number: usize, width: f32, height: f32, baseline: f32) {
         let gap: IDWriteInlineObject = Gap { number, width, height, baseline }.into();
-        let _ = unsafe { self.inner.SetInlineObject(&gap, DWRITE_TEXT_RANGE { startPosition: position, length: 1 }) };
+        let _ = unsafe { self.inner.SetInlineObject(&gap, range(r)) };
     }
     /// The text position nearest to a point.
     pub fn at(&self, x: f32, y: f32) -> u32 {

@@ -76,12 +76,11 @@ pub fn looks_like_markdown(text: &str) -> bool {
     MARKDOWN.is_match(text)
 }
 
-/// Blanks script-like blocks, keeping line breaks and byte positions, so they are neither narrated nor shown.
-pub fn mask_unsafe_blocks(source: &str) -> std::borrow::Cow<'_, str> {
+/// Where script-like blocks are. They are neither narrated nor shown.
+fn unsafe_blocks(source: &str) -> Vec<Range<usize>> {
     const TAGS: [&str; 5] = ["script", "style", "iframe", "object", "form"];
     let lower = source.to_ascii_lowercase();
-    let mut masked: Option<Vec<u8>> = None;
-    let mut at = 0;
+    let (mut found, mut at) = (Vec::new(), 0);
     while let Some(open) = lower[at..].find('<').map(|i| at + i) {
         at = open + 1;
         let Some(tag) = TAGS.iter().find(|t| lower[at..].starts_with(**t) && !lower[at + t.len()..].starts_with(|c: char| c.is_alphanumeric() || c == '_')) else { continue };
@@ -89,25 +88,33 @@ pub fn mask_unsafe_blocks(source: &str) -> std::borrow::Cow<'_, str> {
         let mut from = body;
         while let Some(close) = lower[from..].find("</").map(|i| from + i) {
             from = close + 2;
-            let Some(rest) = lower[from..].strip_prefix(tag) else { continue };
-            let trimmed = rest.trim_start();
-            if trimmed.starts_with('>') {
-                let end = lower.len() - trimmed.len() + 1;
-                for byte in &mut masked.get_or_insert_with(|| source.as_bytes().to_vec())[open..end] {
-                    if !matches!(*byte, b'\r' | b'\n') {
-                        *byte = b' ';
-                    }
-                }
-                at = end;
+            let Some(rest) = lower[from..].strip_prefix(tag).map(str::trim_start) else { continue };
+            if rest.starts_with('>') {
+                at = lower.len() - rest.len() + 1;
+                found.push(open..at);
                 break;
             }
         }
     }
-    match masked {
-        // Whole characters were replaced by spaces, so this cannot fail; the fallback hides everything rather than nothing.
-        Some(bytes) => String::from_utf8(bytes).unwrap_or_default().into(),
-        None => source.into(),
+    found
+}
+/// Blanks script-like blocks, keeping line breaks and byte positions. With `comment` they become an empty HTML comment,
+/// because a long run of spaces would mean "code" in Markdown.
+pub fn mask_unsafe_blocks(source: &str, comment: bool) -> std::borrow::Cow<'_, str> {
+    let blocks = unsafe_blocks(source);
+    if blocks.is_empty() {
+        return source.into();
     }
+    let mut bytes = source.as_bytes().to_vec();
+    for block in blocks {
+        bytes[block.clone()].iter_mut().filter(|b| !matches!(b, b'\r' | b'\n')).for_each(|b| *b = b' ');
+        if comment {
+            bytes[block.start..block.start + 4].copy_from_slice(b"<!--");
+            bytes[block.end - 3..block.end].copy_from_slice(b"-->");
+        }
+    }
+    // Whole characters were replaced, so this cannot fail; the fallback hides everything rather than nothing.
+    String::from_utf8(bytes).unwrap_or_default().into()
 }
 
 pub fn cardinal(value: u32) -> String {
@@ -139,7 +146,7 @@ type Mapped = (char, u32);
 const NONE: u32 = u32::MAX;
 
 pub fn prepare(source: &str, markdown: bool) -> Document {
-    let masked = if markdown { mask_unsafe_blocks(source) } else { source.into() };
+    let masked = if markdown { mask_unsafe_blocks(source, false) } else { source.into() };
     let mut out = Output::default();
     let mut position = Utf16::new(source);
     let (mut fence, mut math, mut at) = (false, false, 0);

@@ -14,6 +14,7 @@ fn main() {
         "pipeline" => pipeline(),
         "voices" => voices(),
         "draw" => draw(Path::new(output)),
+        "preview" => preview(data, Path::new(output)),
         other => panic!("unknown command {other}"),
     };
     if !result.is_null() {
@@ -235,5 +236,35 @@ fn draw(output: &Path) -> Value {
     for _ in 0..50 { d.draw(&fonts, &layout, 5.0, 0.0, Color::new(0x101010), false); }
     println!("{} letters: arranged in {made} ms, walked in {walk:.2} ms, drawn in {:.2} ms", long.len(), ms(clock) / 50.0);
     image::save(output, &pixels, w, h).unwrap();
+    Value::Null
+}
+
+/// Draws a Markdown file as the preview shows it, in both appearances.
+fn preview(file: &Path, output: &Path) -> Value {
+    use gtr::ui::{canvas::*, rich::Preview, text::Fonts, *};
+    let source = std::fs::read_to_string(file).unwrap();
+    let spoken = gtr_core::speech_text::prepare(&source, true);
+    let (scale, w, h) = (1.25f32, 1000usize, 5200usize);
+    let mut pixels = vec![0u32; 2 * w * h];
+    let fonts = Fonts::new().unwrap();
+    for (n, theme) in [DARK, LIGHT].into_iter().enumerate() {
+        let mut half = vec![0u32; w * h];
+        let mut memory = Memory::default();
+        let mut view = Preview::default();
+        view.set(gtr_core::markdown::parse(&source, &spoken));
+        view.set_mark(Some(40));
+        for _ in 0..2 {
+            let clock = Instant::now();
+            let mut ui = Ui::new(Canvas::new(&mut half, w, h, scale), fonts.clone(), theme, Input::default(), &mut memory, false);
+            let area = ui.size().pad(20.0, 16.0);
+            view.show(&mut ui, id("preview"), &area, 16.0);
+            ui.finish();
+            println!("{} ms", ms(clock));
+        }
+        for y in 0..h {
+            pixels[y * 2 * w + n * w..][..w].copy_from_slice(&half[y * w..(y + 1) * w]);
+        }
+    }
+    image::save(output, &pixels, 2 * w, h).unwrap();
     Value::Null
 }

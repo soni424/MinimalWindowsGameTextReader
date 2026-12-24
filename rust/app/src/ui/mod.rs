@@ -5,6 +5,8 @@
 //! drift apart. Nothing is drawn while nothing changes.
 pub mod canvas;
 pub mod edit;
+pub mod math;
+pub mod rich;
 pub mod text;
 pub mod widgets;
 
