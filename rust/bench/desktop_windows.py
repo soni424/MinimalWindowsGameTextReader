@@ -102,7 +102,8 @@ try:
     check("the snippet has the right text", text() == line, repr(text()))
 
     script = f". '{here / 'drive.ps1'}'; Press-Control (Find-App {app.pid}) 'Change'"
-    subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script])
+    pressed = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script], capture_output=True, encoding="utf-8", errors="replace")
+    check("the button for the box can be pressed", pressed.returncode == 0, pressed.stderr[:200])
     overlay = until(lambda: (o := find("Overlay")) and o[3] and o)
     check("the box editor opens", bool(overlay))
     time.sleep(0.3)
