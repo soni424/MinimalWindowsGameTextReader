@@ -1,7 +1,3 @@
 work/
 config.json
 ocr_debug.log*
-csharp/**/bin/
-csharp/**/obj/
-csharp/artifacts/
-csharp/TestResults/

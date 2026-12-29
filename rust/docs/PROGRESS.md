@@ -1,8 +1,6 @@
 # Rust rewrite: progress
 
-Working branch: `feat/rust-rewrite`. The C# app in `csharp/` is the reference and the fallback; do not edit it, and do
-install new builds of version 3 with `install.ps1`, never with `csharp/install.ps1`, which would bring version 2 back. The C# files that show as modified in
-`git status` were changed before this work started and are not part of it.
+The C# app was the reference for this work. Its source was removed on 30 December 2026 and is in the Git history at `v3.0.0`.
 
 ## Stages
 
@@ -57,7 +55,7 @@ i5-13420H, RTX 5050 Laptop, 32 GB, Windows 11 26300, 2560x1600@60 + 1920x1080@16
 | Auto-Read Fast | 18 of 19, 585 ms, 8.1 % |
 | Auto-Read Instant | 19 of 19 plus 3 partial reads, 211 ms, 16.6 % |
 
-Reproduce with `bench/` (`make_dataset.py`, `csharp-baseline`, `score.py`, `startup.ps1`, `measure.ps1`).
+Reproduce with `bench/` (`make_dataset.py`, `score.py`, `startup.ps1`, `measure.ps1`); the C# measuring project is also at `v3.0.0`.
 
 ## Problems found in the C# app
 
